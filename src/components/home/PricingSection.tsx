@@ -90,27 +90,27 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
   ];
 
   return (
-    <section id="pricing" className="py-24 relative overflow-hidden bg-[#090d16]">
+    <section id="pricing" className="py-14 sm:py-16 md:py-20 relative overflow-hidden bg-[#090d16]">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3">
             <Zap className="w-3.5 h-3.5 text-sky-400" />
             Transparent Investment Architecture
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
             One-Time Setup + Predictable Monthly Maintenance
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300">
             Every deployment includes an upfront engineering setup fee to build and customize your autonomous AI systems, followed by an ongoing monthly fee covering telephony minutes, infrastructure, and continuous optimization.
           </p>
 
           {/* Billing Cycle Toggle */}
-          <div className="mt-8 flex items-center justify-center gap-3">
+          <div className="mt-5 flex items-center justify-center gap-3">
             <span className={`text-xs font-semibold ${billingCycle === 'monthly' ? 'text-white' : 'text-slate-400'}`}>
               Monthly Maintenance
             </span>
@@ -135,7 +135,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch mb-8 sm:mb-10">
           {plans.map((plan) => {
             const currentMonthly = billingCycle === 'annual' ? plan.annualMonthlyPrice : plan.monthlyPrice;
 

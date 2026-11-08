@@ -103,28 +103,28 @@ export default function VoiceAgentDemo({ onOpenBookingModal }: VoiceAgentDemoPro
   };
 
   return (
-    <section id="voice-agents" className="py-24 relative overflow-hidden bg-[#070b14]">
+    <section id="voice-agents" className="py-14 sm:py-16 md:py-20 relative overflow-hidden bg-[#070b14]">
       {/* Background radial highlight */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Mic className="w-3.5 h-3.5" />
             Human-Realistic Telephony
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
             AI Voice Calling Agents That Sound Indistinguishable From Humans
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300">
             Handle thousands of concurrent inbound customer calls, qualify leads within 45 seconds of website form submission, and book calendar slots straight into your CRM with zero hold times.
           </p>
         </div>
 
         {/* Industry Selector Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
           {(Object.keys(industryDemos) as Industry[]).map((indKey) => {
             const item = industryDemos[indKey];
             const isActive = activeIndustry === indKey;

@@ -54,25 +54,25 @@ export default function TestimonialsAndFaq() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section className="py-24 relative overflow-hidden bg-[#070b14]">
+    <section className="py-14 sm:py-16 md:py-20 relative overflow-hidden bg-[#070b14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Case Studies Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Star className="w-3.5 h-3.5 fill-sky-400" />
             Verified Case Studies
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
             Proven Results Across Demanding Industries
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300">
             Real companies solving real operational bottlenecks and driving explosive revenue growth.
           </p>
         </div>
 
         {/* 3 Case Study Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 sm:mb-14">
           {caseStudies.map((cs, idx) => (
             <div
               key={idx}
@@ -105,7 +105,7 @@ export default function TestimonialsAndFaq() {
 
         {/* FAQ Section */}
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-10">
+          <div className="text-center mb-6 sm:mb-8">
             <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">
               Frequently Asked Questions
             </h3>

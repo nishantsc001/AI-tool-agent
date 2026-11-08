@@ -7,11 +7,13 @@
   --border-color: rgba(255, 255, 255, 0.1);
 }
 
+html,
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow-x: hidden;
+  max-width: 100vw;
   selection-background-color: #6366f1;
   selection-color: #ffffff;
 }

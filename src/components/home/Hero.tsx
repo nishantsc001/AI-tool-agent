@@ -11,7 +11,7 @@ interface HeroProps {
 
 export default function Hero({ onOpenDemo, onOpenVoiceSimulator }: HeroProps) {
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <section className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 md:pt-32 md:pb-16 overflow-hidden">
       {/* Background glow effects */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none -z-10" />
       <div className="absolute top-1/3 left-1/4 w-[400px] h-[350px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />

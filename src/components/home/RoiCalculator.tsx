@@ -28,22 +28,22 @@ export default function RoiCalculator({ onOpenBooking }: RoiCalculatorProps) {
   const hoursSavedMonthly = Math.round((monthlyLeads * 0.35 * 20) / 60);
 
   return (
-    <section id="roi-calculator" className="py-24 relative overflow-hidden bg-[#090d16]">
+    <section id="roi-calculator" className="py-14 sm:py-16 md:py-20 relative overflow-hidden bg-[#090d16]">
       {/* Background glow */}
       <div className="absolute top-1/2 right-1/4 w-[600px] h-[400px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Calculator className="w-3.5 h-3.5" />
             Interactive ROI Calculator
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
             Calculate Your Revenue Expansion with Synthetix AI
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300">
             See how much revenue your business leaves on the table due to delayed follow-ups, missed after-hours calls, and manual outreach bottlenecks.
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function RoiCalculator({ onOpenBooking }: RoiCalculatorProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Controls / Sliders (Left 6 cols) */}
-          <div className="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 bg-[#0e1628]/90 shadow-2xl flex flex-col justify-between space-y-8">
+          <div className="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 bg-[#0e1628]/90 shadow-2xl flex flex-col justify-between space-y-6">
             <h3 className="text-lg font-bold text-white border-b border-white/10 pb-4">
               Your Current Business Metrics
             </h3>

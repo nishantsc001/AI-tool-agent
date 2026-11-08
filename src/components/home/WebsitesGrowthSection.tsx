@@ -7,28 +7,28 @@ export default function WebsitesGrowthSection() {
   const [activeTab, setActiveTab] = useState<'websites' | 'seo' | 'ads-capi'>('ads-capi');
 
   return (
-    <section id="websites-growth" className="py-24 relative overflow-hidden bg-[#090d16]">
+    <section id="websites-growth" className="py-14 sm:py-16 md:py-20 relative overflow-hidden bg-[#090d16]">
       {/* Background glow */}
       <div className="absolute top-1/3 right-0 w-[500px] h-[400px] bg-indigo-600/10 rounded-full blur-[130px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3">
             <Globe className="w-3.5 h-3.5 text-sky-400" />
-            Websites & Growth Integrations
+            Websites &amp; Growth Integrations
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Websites Engineered for Conversion + Programmatic SEO & Ads Closed-Loop
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
+            Websites Engineered for Conversion + Programmatic SEO &amp; Ads Closed-Loop
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300">
             A beautiful website is useless if it doesn&apos;t convert. We build lightning-fast web infrastructure that powers programmatic SEO, feeds verified customer value back to Meta and Google Ads, and drives optimum ROAS.
           </p>
         </div>
 
         {/* Feature Navigation Tabs */}
-        <div className="flex justify-center mb-12 px-2">
+        <div className="flex justify-center mb-8 px-2">
           <div className="flex flex-wrap items-center justify-center p-1.5 rounded-2xl bg-white/5 border border-white/10 gap-2 max-w-full">
             <button
               onClick={() => setActiveTab('ads-capi')}

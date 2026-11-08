@@ -65,7 +65,7 @@ export default function CustomerIntakeSection() {
   };
 
   return (
-    <section id="contact-intake" className="py-24 relative overflow-hidden bg-[#070b14] border-t border-white/10">
+    <section id="contact-intake" className="py-14 sm:py-16 md:py-20 relative overflow-hidden bg-[#070b14] border-t border-white/10">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 left-1/4 w-[600px] h-[500px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[400px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
@@ -73,24 +73,24 @@ export default function CustomerIntakeSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             Project Discovery &amp; Custom Architecture
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
             Request Your Tailored AI Growth Setup
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300">
             Tell us about your business, current lead volume, and operational challenges. Our solutions team will audit your funnel and return a tailored AI Voice &amp; CRM architecture proposal within 24 hours.
           </p>
         </div>
 
         {/* 2-Column Grid: Left Contact Info / Right Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           
           {/* Left Column: Direct Access & Trust Cards (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
             
             {/* Direct Contact Card */}
             <div className="glass-panel rounded-3xl p-7 border border-white/10 bg-[#0d1526]/90 shadow-2xl space-y-5">

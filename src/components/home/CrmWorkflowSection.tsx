@@ -32,22 +32,22 @@ export default function CrmWorkflowSection() {
   };
 
   return (
-    <section id="crm-workflows" className="py-24 relative overflow-hidden bg-[#070b14]">
+    <section id="crm-workflows" className="py-14 sm:py-16 md:py-20 relative overflow-hidden bg-[#070b14]">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-0 w-[500px] h-[450px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold uppercase tracking-wider mb-3">
             <Workflow className="w-3.5 h-3.5 text-purple-400" />
             Autonomous Prospecting &amp; CRM Engine
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
             Reach Every Prospect Across Every Channel in Under 45 Seconds
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300">
             Combine human-realistic voice calls, WhatsApp messages, SMS, and email into an unstoppable autonomous outreach engine that warms up cold leads and closes qualified meetings automatically.
           </p>
         </div>
