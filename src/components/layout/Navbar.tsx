@@ -80,6 +80,12 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
             >
               Pricing
             </a>
+            <a
+              href="#contact-intake"
+              className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
+              Contact &amp; Quote
+            </a>
           </nav>
 
           {/* CTA Actions */}
@@ -153,6 +159,20 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
             className="block py-2 text-sm text-slate-200 font-medium hover:text-sky-400"
           >
             ROI Calculator
+          </a>
+          <a
+            href="#pricing"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-sm text-slate-200 font-medium hover:text-sky-400"
+          >
+            Pricing &amp; Maintenance
+          </a>
+          <a
+            href="#contact-intake"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-sm text-slate-200 font-medium hover:text-sky-400"
+          >
+            Contact &amp; Custom Quote
           </a>
           <div className="pt-2 flex flex-col gap-2">
             <button

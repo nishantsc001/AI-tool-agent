@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Sparkles, Zap, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Check, Sparkles, Zap, ArrowRight, ShieldCheck, Wrench, RefreshCw, Layers } from 'lucide-react';
 
 interface PricingSectionProps {
   onSelectPlan: (planName: string) => void;
@@ -15,17 +15,23 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
       id: 'starter',
       name: 'Starter / AI Receptionist',
       badge: 'Inbound Perfection',
-      description: 'Ideal for local clinics, practices & agencies that need zero missed calls after hours.',
-      priceMonthly: 790,
-      priceAnnual: 630,
-      features: [
-        '24/7 Inbound AI Voice Receptionist',
-        'Sub-480ms Human-grade Neural Speech',
-        'Instant Google / Outlook Calendar Booking',
-        'Automated Call Transcripts & Summaries',
-        'Standard Email & SMS Notification Triggers',
-        '500 AI Voice Minutes / month included',
-        'Standard Email Support'
+      description: 'Ideal for local dental clinics, healthcare practices & firms that need zero missed calls after hours.',
+      setupFee: 1490,
+      monthlyPrice: 490,
+      annualMonthlyPrice: 390,
+      setupIncludes: [
+        'Custom Business Knowledge Base & FAQ Training',
+        'Google / Outlook Calendar Booking Integration',
+        'Direct SIP Telephony Provisioning (US/Local Line)',
+        'Standard Email & SMS Alert Webhooks Setup'
+      ],
+      maintenanceIncludes: [
+        '500 AI Voice Calling Minutes / month included',
+        'Sub-480ms Human-Realistic Neural Voice Engine',
+        '24/7 Zero-Downtime Server & Telephony Hosting',
+        'Automated Call Transcripts & Sentiment Logging',
+        'Ongoing Security & Carrier Compliance Updates',
+        'Email & Support Desk Maintenance'
       ],
       popular: false
     },
@@ -33,19 +39,25 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
       id: 'growth',
       name: 'Growth Engine',
       badge: 'Most Popular • 3.8x ROAS',
-      description: 'The complete autonomous acquisition machine: Outbound speed-to-lead, Next.js site & CAPI closed loop.',
-      priceMonthly: 1890,
-      priceAnnual: 1510,
-      features: [
-        'Everything in Starter +',
-        'Sub-45s Outbound Speed-to-Lead Voice Dialer',
-        'Custom High-Converting Next.js Website Engine',
-        'Programmatic SEO Setup (200+ local buyer landers)',
+      description: 'The complete autonomous revenue machine: Outbound speed-to-lead, Next.js site, programmatic SEO & CAPI loop.',
+      setupFee: 2990,
+      monthlyPrice: 990,
+      annualMonthlyPrice: 790,
+      setupIncludes: [
+        'Everything in Starter Setup +',
+        'Sub-45s Outbound Speed-to-Lead Dialing System',
+        'High-Converting Next.js Web Engine Architecture',
+        'Programmatic SEO Setup (200+ local landing pages)',
         'Closed-Loop Ads Tracking (Meta CAPI + Google OCT)',
-        'Omnichannel Workflows (Voice + WhatsApp + SMS + Email)',
-        '2,500 AI Voice Minutes / month included',
-        'Full Hub & CRM Pipeline Dashboard Access',
-        'Dedicated 72-Hour Onboarding Architect'
+        'Omnichannel CRM Pipeline (Voice + WhatsApp + SMS + Email)'
+      ],
+      maintenanceIncludes: [
+        '2,500 AI Voice Calling Minutes / month included',
+        'Continuous Meta CAPI & Google OCT Data Sync',
+        'Weekly AI Prompt Refinement & Objection Tuning',
+        'Full Operations Dashboard & CRM Pipeline Access',
+        'Speed-to-Lead Telephony Line Monitoring',
+        'Priority SLA Support & Bi-Weekly Strategy Review'
       ],
       popular: true
     },
@@ -53,18 +65,25 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
       id: 'enterprise',
       name: 'Enterprise Autonomous Scale',
       badge: 'Full White-Glove',
-      description: 'Custom fine-tuned voice models, custom EHR/Salesforce integrations & high-volume concurrency.',
-      priceMonthly: 3990,
-      priceAnnual: 3190,
-      features: [
-        'Everything in Growth Engine +',
+      description: 'Custom fine-tuned voice models, bidirectional EHR/Salesforce sync & high-volume concurrent lines.',
+      setupFee: 5990,
+      monthlyPrice: 1990,
+      annualMonthlyPrice: 1590,
+      setupIncludes: [
+        'Everything in Growth Engine Setup +',
+        'Studio-Grade Brand Voice Cloning (Custom Actor/Founder)',
+        'Deep Bidirectional EHR / Salesforce / HubSpot API Sync',
+        'Custom Multi-Location Telephony Routing & Warm Transfer',
+        'HIPAA Business Associate Agreement (BAA) Architecture',
+        'Private Cloud Knowledge Retrieval (RAG) Architecture'
+      ],
+      maintenanceIncludes: [
+        '10,000 AI Voice Calling Minutes / month included',
         'Infinite Concurrent Inbound & Outbound Calling',
-        'Custom Brand Voice Cloning (Studio Quality)',
-        'Deep Bidirectional EHR / Salesforce / HubSpot Sync',
-        'Private Knowledge Retrieval & Fine-Tuned Agent Prompts',
-        '10,000 AI Voice Minutes / month included',
-        'Custom Multi-Location Telephony Routing',
-        '99.98% SLA Guarantee & Dedicated Private Slack Channel'
+        'Dedicated Solutions Engineer & Custom LLM Fine-Tuning',
+        '99.98% SLA Telephony Uptime Guarantee',
+        'Private Slack Channel with Engineering Team',
+        'Monthly Executive Growth & Conversion Audits'
       ],
       popular: false
     }
@@ -81,19 +100,19 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
             <Zap className="w-3.5 h-3.5 text-sky-400" />
-            Transparent Investment Plans
+            Transparent Investment Architecture
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Predictable Pricing. Exponential Returns.
+            One-Time Setup + Predictable Monthly Maintenance
           </h2>
           <p className="text-base sm:text-lg text-slate-300">
-            Choose the level of autonomous growth your business needs. Deployable within 72 hours with zero long-term lock-ins.
+            Every deployment includes an upfront engineering setup fee to build and customize your autonomous AI systems, followed by an ongoing monthly fee covering telephony minutes, infrastructure, and continuous optimization.
           </p>
 
           {/* Billing Cycle Toggle */}
           <div className="mt-8 flex items-center justify-center gap-3">
             <span className={`text-xs font-semibold ${billingCycle === 'monthly' ? 'text-white' : 'text-slate-400'}`}>
-              Monthly
+              Monthly Maintenance
             </span>
             <button
               onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'annual' : 'monthly')}
@@ -107,7 +126,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               />
             </button>
             <span className={`text-xs font-semibold flex items-center gap-1.5 ${billingCycle === 'annual' ? 'text-white' : 'text-slate-400'}`}>
-              <span>Annual</span>
+              <span>Annual Maintenance</span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 Save 20%
               </span>
@@ -116,14 +135,14 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-14">
           {plans.map((plan) => {
-            const price = billingCycle === 'annual' ? plan.priceAnnual : plan.priceMonthly;
+            const currentMonthly = billingCycle === 'annual' ? plan.annualMonthlyPrice : plan.monthlyPrice;
 
             return (
               <div
                 key={plan.id}
-                className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 ${
+                className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                   plan.popular
                     ? 'glass-panel border-2 border-indigo-500 bg-gradient-to-b from-[#111c38] to-[#0d1526] shadow-2xl shadow-indigo-500/20 scale-[1.02] lg:-translate-y-2'
                     : 'glass-panel border border-white/10 bg-[#0d1424]/80 hover:border-white/20'
@@ -143,25 +162,64 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     </p>
                   </div>
 
-                  {/* Price */}
-                  <div className="mb-6 pb-6 border-b border-white/10 flex items-baseline gap-1">
-                    <span className="text-4xl sm:text-5xl font-black text-white font-mono">
-                      ${price.toLocaleString()}
-                    </span>
-                    <span className="text-xs text-slate-400">/ month</span>
+                  {/* Dual Price Display: Setup Fee + Monthly Recurring */}
+                  <div className="mb-6 p-4 rounded-2xl bg-black/40 border border-white/10 space-y-3">
+                    {/* Setup Fee */}
+                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                      <div className="flex items-center gap-1.5 text-xs text-sky-400 font-semibold">
+                        <Wrench className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                        <span>One-Time Setup Fee:</span>
+                      </div>
+                      <span className="text-lg font-bold text-white font-mono">
+                        ${plan.setupFee.toLocaleString()}
+                      </span>
+                    </div>
+
+                    {/* Monthly Recurring */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
+                        <RefreshCw className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>Monthly Maintenance:</span>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-xl font-black text-emerald-400 font-mono">
+                          ${currentMonthly.toLocaleString()}
+                        </span>
+                        <span className="text-[11px] text-slate-400">/mo</span>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Features List */}
-                  <div className="space-y-3 mb-8">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                      What&apos;s Included:
+                  {/* Section A: What One-Time Setup Includes */}
+                  <div className="space-y-2 mb-5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                      <Wrench className="w-3 h-3" />
+                      One-Time Engineering Setup:
                     </p>
-                    {plan.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
+                    <div className="space-y-1.5">
+                      {plan.setupIncludes.map((feat, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs text-slate-300">
+                          <Check className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Section B: What Monthly Maintenance Covers */}
+                  <div className="space-y-2 mb-8 pt-4 border-t border-white/10">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                      <RefreshCw className="w-3 h-3" />
+                      Monthly Retainer &amp; Telephony:
+                    </p>
+                    <div className="space-y-1.5">
+                      {plan.maintenanceIncludes.map((feat, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs text-slate-300">
+                          <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -171,8 +229,8 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     onClick={() => onSelectPlan(plan.name)}
                     className={`w-full py-3.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                       plan.popular
-                        ? 'bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600 hover:opacity-95 text-white shadow-xl shadow-indigo-600/30'
-                        : 'bg-white/10 hover:bg-white/15 text-white border border-white/10'
+                        ? 'bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600 hover:opacity-95 text-white shadow-xl shadow-indigo-600/30 active:scale-[0.98]'
+                        : 'bg-white/10 hover:bg-white/15 text-white border border-white/10 active:scale-[0.98]'
                     }`}
                   >
                     <span>Get Started with {plan.name.split('/')[0]}</span>
@@ -180,7 +238,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   </button>
 
                   <p className="text-[10px] text-center text-slate-500 mt-2">
-                    72-Hour Custom Deployment • Cancel Anytime
+                    72-Hour Custom Deployment • Cancel Monthly Anytime
                   </p>
                 </div>
               </div>
@@ -188,24 +246,40 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
           })}
         </div>
 
-        {/* Enterprise Bottom Strip */}
-        <div className="mt-16 p-6 rounded-2xl glass-panel border border-white/10 bg-[#0c1322] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+        {/* Value Proposition Explainer: Why Setup + Monthly? */}
+        <div className="p-6 sm:p-8 rounded-3xl glass-panel border border-white/10 bg-[#0c1322] grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-wider">
+              <Layers className="w-4 h-4" />
+              Why the Two-Part Investment Structure?
             </div>
-            <div>
-              <h4 className="text-sm font-bold text-white">Need a Custom Multi-Location or Healthcare Solution?</h4>
-              <p className="text-xs text-slate-400">We construct bespoke enterprise workflows with HIPAA Business Associate Agreements (BAA).</p>
-            </div>
+            <h4 className="text-xl font-bold text-white">
+              Built for Enterprise Performance, Maintained with Zero Effort on Your End
+            </h4>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              We do not sell cookie-cutter chatbot subscriptions. Our engineering team conducts deep prompt calibration, creates proprietary voice personas, and hooks directly into your calendar, EHR, or CRM.
+            </p>
           </div>
 
-          <button
-            onClick={() => onSelectPlan('Custom Enterprise BAA')}
-            className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-sky-300 border border-sky-500/20 transition-colors whitespace-nowrap"
-          >
-            Schedule Architect Call →
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1.5">
+              <span className="font-bold text-sky-400 flex items-center gap-1.5">
+                <Wrench className="w-3.5 h-3.5" /> Upfront Setup
+              </span>
+              <p className="text-slate-300 text-[11px] leading-relaxed">
+                Covers custom prompt engineering, voice cloning, calendar sync, programmatic SEO, and Meta/Google CAPI loop configuration.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1.5">
+              <span className="font-bold text-emerald-400 flex items-center gap-1.5">
+                <RefreshCw className="w-3.5 h-3.5" /> Monthly Maintenance
+              </span>
+              <p className="text-slate-300 text-[11px] leading-relaxed">
+                Covers SIP carrier minutes, sub-480ms speech server hosting, weekly prompt optimization, ad offline sync, and dedicated support.
+              </p>
+            </div>
+          </div>
         </div>
 
       </div>

@@ -9,6 +9,7 @@ import CrmWorkflowSection from '../components/home/CrmWorkflowSection';
 import RoiCalculator from '../components/home/RoiCalculator';
 import PricingSection from '../components/home/PricingSection';
 import TestimonialsAndFaq from '../components/home/TestimonialsAndFaq';
+import CustomerIntakeSection from '../components/home/CustomerIntakeSection';
 import Footer from '../components/layout/Footer';
 import BookDemoModal from '../components/home/BookDemoModal';
 import FloatingContactWidget from '../components/layout/FloatingContactWidget';
@@ -58,6 +59,9 @@ export default function HomePage() {
 
         {/* Case Studies & FAQ */}
         <TestimonialsAndFaq />
+
+        {/* Customer Information & Project Intake Form */}
+        <CustomerIntakeSection />
       </main>
 
       {/* Footer */}
