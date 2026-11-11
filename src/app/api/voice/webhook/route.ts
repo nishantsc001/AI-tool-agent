@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
 export async function GET() {
   return NextResponse.json({
-    service: 'Synthetix AI Voice Webhook Receiver',
+    service: 'Apex & Core Autonomous Voice Webhook Receiver',
     status: 'online',
     version: '1.0.0'
   });

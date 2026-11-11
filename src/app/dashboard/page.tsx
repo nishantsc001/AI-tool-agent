@@ -160,7 +160,7 @@ export default function DashboardPage() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-sm font-bold text-white tracking-tight">Synthetix AI Operations Hub</h1>
+                  <h1 className="text-sm font-bold text-white tracking-tight">Apex &amp; Core Systems Telemetry Console</h1>
                   <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     Telephony Live
@@ -1244,7 +1244,7 @@ export default function DashboardPage() {
                   >
                     <div className="flex justify-between items-center text-[10px] text-slate-400">
                       <span className={line.speaker === 'agent' ? 'font-bold text-sky-400' : 'font-bold text-slate-300'}>
-                        {line.speaker === 'agent' ? 'Synthetix AI Voice' : selectedCall.contactName}
+                        {line.speaker === 'agent' ? 'Apex Autonomous Voice Agent' : selectedCall.contactName}
                       </span>
                       <span className="font-mono">{line.timestamp}</span>
                     </div>

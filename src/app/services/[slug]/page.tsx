@@ -1,0 +1,25 @@
+import React, { Suspense } from 'react';
+import ServiceDetailClient from './ServiceDetailClient';
+
+export async function generateStaticParams() {
+  return [
+    { slug: 'web-platforms' },
+    { slug: 'voice-telephony' },
+    { slug: 'crm-database' },
+    { slug: 'attribution-engineering' },
+  ];
+}
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export default async function ServiceDetailPage({ params }: PageProps) {
+  const resolvedParams = await params;
+
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] p-8">Loading service details...</div>}>
+      <ServiceDetailClient slug={resolvedParams.slug} />
+    </Suspense>
+  );
+}

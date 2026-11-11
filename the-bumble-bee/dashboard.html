@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The BumBle Bee — Children's Book Production Studio Dashboard (Completed)</title>
+  <style>
+    :root {
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-700: #b45309;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    header {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .header-title h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #78350f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-title p {
+      color: #92400e;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-playbook {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ea580c;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 2px 4px rgba(234, 88, 12, 0.3);
+      transition: background 0.2s;
+    }
+    .btn-playbook:hover { background: #c2410c; }
+
+    .btn-canva {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #7d2ae8;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 2px 4px rgba(125, 42, 232, 0.3);
+      transition: background 0.2s;
+    }
+    .btn-canva:hover { background: #6b21a8; }
+
+    .badge-certified {
+      background: #15803d;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 4px rgba(21, 128, 61, 0.25);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .stat-value { font-size: 22px; font-weight: 700; color: var(--slate-900); margin-top: 4px; }
+
+    .phases-nav {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .phases-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--slate-800); }
+    .phase-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .phase-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .page-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    .page-number { font-weight: 800; font-size: 15px; color: #b45309; }
+    .page-type { font-size: 11px; background: #f8fafc; color: #64748b; padding: 2px 8px; border-radius: 4px; }
+    
+    .media-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #6b21a8;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .media-box a {
+      color: #7d2ae8;
+      text-decoration: underline;
+    }
+    .status-row {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .mini-badge-ok {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">
+      <h1>🐝 THE BUMBLE BEE: Studio Dashboard</h1>
+      <p>Working Title: <em>The BumBle Bee and the Lost Rainbow</em> • Format: 8.5" × 8.5" Square • Target: Amazon KDP</p>
+    </div>
+    <div class="header-actions">
+      <a href="./interactive-playbook/index.html" target="_blank" class="btn-playbook">▶️ Launch Video Playbook</a>
+      <a href="https://canva.link/jgqqlnzq9h86k6d" target="_blank" class="btn-canva">🎨 Open in Canva</a>
+      <span class="badge-certified">✓ 100% Certified</span>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Interior Pages</div>
+      <div class="stat-value">24 / 24 Certified</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Video Playbook</div>
+      <div class="stat-value" style="color: #ea580c;">Animated & Sound Ready</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Canva Master Design</div>
+      <div class="stat-value">DAHae6NrPuo</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Overall Studio Status</div>
+      <div class="stat-value" style="color: #15803d;">All 9 Phases Done</div>
+    </div>
+  </div>
+
+  <div class="phases-nav">
+    <div class="phases-title">Production Roadmap (Complete):</div>
+    <div class="phase-list">
+      <div class="phase-pill">✓ 1. Story Concept</div>
+      <div class="phase-pill">✓ 2. Final Manuscript</div>
+      <div class="phase-pill">✓ 3. Character Bible</div>
+      <div class="phase-pill">✓ 4. Style Guide</div>
+      <div class="phase-pill">✓ 5. Storyboard & Prompts</div>
+      <div class="phase-pill">✓ 6. Asset Production</div>
+      <div class="phase-pill">✓ 7. Canva Assembly</div>
+      <div class="phase-pill">✓ 8. Cover Design</div>
+      <div class="phase-pill">✓ 9. Publishing Export & Validation</div>
+    </div>
+  </div>
+
+  <div id="pagesContainer" class="main-grid">
+    <!-- Populated by JavaScript from book-config.json -->
+  </div>
+
+  <script>
+    async function loadConfig() {
+      try {
+        const response = await fetch('./project-config/book-config.json');
+        const data = await response.json();
+        const container = document.getElementById('pagesContainer');
+        container.innerHTML = '';
+
+        data.pages.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'page-card';
+          
+          card.innerHTML = `
+            <div class="page-header">
+              <span class="page-number">Page ${p.pageNumber}</span>
+              <span class="page-type">${p.pageType}</span>
+            </div>
+            <div class="media-box">
+              <span>Canva Page: ${p.canvaPageId || 'PBC1...'}</span>
+              <a href="https://canva.link/jgqqlnzq9h86k6d" target="_blank">Edit in Canva ↗</a>
+            </div>
+            <div class="status-row">
+              <span class="mini-badge-ok">Text: Final</span>
+              <span class="mini-badge-ok">Art: Approved</span>
+              <span class="mini-badge-ok">Canva: Assembled</span>
+              <span class="mini-badge-ok">KDP: ${p.exportStatus}</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Could not load config dynamically', err);
+      }
+    }
+    loadConfig();
+  </script>
+</body>
+</html>

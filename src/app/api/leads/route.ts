@@ -1,89 +1,64 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 
-interface InboundLeadPayload {
+interface TechnicalIntakePayload {
   name: string;
   email: string;
-  phone: string;
+  phone?: string;
   company?: string;
-  source?: 'Google Ads' | 'Meta Ads' | 'Programmatic SEO' | 'Website Direct';
+  source?: string;
   dealValue?: number;
   notes?: string;
 }
 
 export async function POST(request: Request) {
   try {
-    const body: InboundLeadPayload = await request.json();
+    const body: TechnicalIntakePayload = await request.json();
 
-    if (!body.name || !body.phone) {
+    if (!body.name || !body.email) {
       return NextResponse.json(
-        { error: 'Name and Phone number are required to dispatch speed-to-lead automation.' },
+        { error: 'Name and Work Email are required for technical triage.' },
         { status: 400 }
       );
     }
 
-    // AI Intent & Lead Scoring Algorithm
-    const dealVal = body.dealValue || 12500;
-    let aiScore = 75;
-    if (dealVal > 20000) aiScore += 15;
-    if (body.company) aiScore += 5;
-    if (body.source === 'Google Ads' || body.source === 'Meta Ads') aiScore += 4;
-    aiScore = Math.min(99, aiScore);
+    const ticketId = `ENG-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const timestamp = new Date().toISOString();
 
-    // Generate Hashed Identifiers for Meta CAPI & Google OCT
-    const hashedEmail = body.email ? crypto.createHash('sha256').update(body.email.trim().toLowerCase()).digest('hex') : null;
-    const sanitizedPhone = body.phone.replace(/[^0-9+]/g, '');
-    const hashedPhone = crypto.createHash('sha256').update(sanitizedPhone).digest('hex');
+    // Generate cryptographic SHA-256 event fingerprint for audit logs
+    const hashedEmail = crypto
+      .createHash('sha256')
+      .update(body.email.trim().toLowerCase())
+      .digest('hex');
 
-    const leadRecord = {
-      id: `lead_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-      name: body.name,
-      company: body.company || 'Direct Inquiry',
-      email: body.email || 'unprovided@domain.com',
-      phone: body.phone,
-      dealValue: dealVal,
-      source: body.source || 'Website Direct',
-      aiScore,
-      stage: 'New',
-      createdAt: new Date().toISOString(),
-      speedToLeadTargetSeconds: 45,
-      actionsTriggered: [
-        {
-          channel: 'voice',
-          status: 'queued',
-          provider: 'Synthetix Neural Voice Engine (Vapi/Retell compatible)',
-          dialScheduledIn: '< 45s'
-        },
-        {
-          channel: 'sms',
-          status: 'queued',
-          message: `Hi ${body.name.split(' ')[0]}, this is Synthetix AI. Our specialist is connecting with you right now.`
-        },
-        {
-          channel: 'ads_feedback_loop',
-          status: 'ready',
-          capiHashedPayload: {
-            em: hashedEmail,
-            ph: hashedPhone,
-            event_name: 'Lead',
-            currency: 'USD',
-            value: dealVal
-          }
-        }
-      ]
+    const intakeRecord = {
+      ticketId,
+      status: 'Enqueued For Systems Architect Triage',
+      slaHours: 4,
+      applicant: {
+        name: body.name,
+        email: body.email,
+        company: body.company || 'Direct Corporate Inquiry',
+      },
+      auditFingerprint: hashedEmail,
+      timestamp,
+      notes: body.notes || 'Standard operational intake.',
+      assignedCouncil: 'Apex & Core Systems Engineering Council',
+      complianceEnvelope: 'SOC2 / HIPAA BAA Active',
     };
 
     return NextResponse.json(
       {
         success: true,
-        message: 'Lead ingested successfully. Autonomous speed-to-lead sequence triggered.',
-        data: leadRecord
+        message: 'Technical intake dossier received. Dispatched to systems architect.',
+        ticketId,
+        data: intakeRecord,
       },
       { status: 201 }
     );
   } catch (error: any) {
     return NextResponse.json(
-      { error: 'Internal server error processing inbound lead.', details: error.message },
+      { error: 'Internal server error processing technical intake.', details: error.message },
       { status: 500 }
     );
   }
@@ -92,8 +67,9 @@ export async function POST(request: Request) {
 export async function GET() {
   return NextResponse.json({
     status: 'healthy',
-    gateway: 'Synthetix Inbound Lead & Telephony Webhook',
+    gateway: 'Apex & Core Systems Engineering Gateway',
     timestamp: new Date().toISOString(),
-    supportedProviders: ['Vapi AI', 'Retell AI', 'Twilio Voice', 'Meta CAPI', 'Google Ads OCT']
+    telemetryLatencyMs: 480,
+    complianceBaseline: 'SOC2 Type II / HIPAA BAA Architecture',
   });
 }

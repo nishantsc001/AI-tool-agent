@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The BumBle Bee — Interactive Animated Video Play Book</title>
+  <style>
+    :root {
+      --primary: #f59e0b;
+      --primary-dark: #b45309;
+      --accent: #ea580c;
+      --sky-light: #e0f2fe;
+      --text: #1e293b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+
+    /* Studio Header */
+    header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fbbf24;
+      letter-spacing: 0.5px;
+    }
+    .brand span {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .header-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: #475569; }
+    .btn-active { background: #f59e0b; color: #78350f; border-color: #fbbf24; }
+    .btn-primary { background: #ea580c; color: white; border-color: #f97316; }
+    .btn-primary:hover { background: #c2410c; }
+
+    /* Video Playbook Stage */
+    .stage-container {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 10;
+      background: #0284c7;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+      border: 3px solid #fcd34d;
+    }
+    canvas#stageCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Subtitle & Narration Banner */
+    .narration-bar {
+      position: absolute;
+      bottom: 60px;
+      left: 20px;
+      right: 20px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+    .narration-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fef08a;
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+    .narration-text .highlight {
+      background: #ea580c;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    /* Stage Bottom Control Bar */
+    .stage-controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7));
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 30;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #f8fafc;
+      font-size: 20px;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.15); transform: scale(1.1); }
+    .ctrl-btn:active { transform: scale(0.95); }
+    .scene-title-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(180, 83, 9, 0.4);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Scene Scrubber Bar */
+    .timeline-scrubber {
+      flex-grow: 1;
+      margin: 0 16px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    /* Scene Selector Thumbnails */
+    .scene-drawer {
+      width: 100%;
+      max-width: 960px;
+      margin-top: 14px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .drawer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .scene-grid {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #f59e0b #1e293b;
+    }
+    .scene-thumb {
+      flex: 0 0 110px;
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .scene-thumb:hover { border-color: #f59e0b; transform: translateY(-2px); }
+    .scene-thumb.active { border-color: #ea580c; background: #3b2010; box-shadow: 0 0 8px rgba(234, 88, 12, 0.5); }
+    .thumb-num { font-size: 11px; font-weight: 800; color: #fbbf24; }
+    .thumb-title { font-size: 11px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Interactive Tap Hint */
+    .tap-hint {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 25;
+      pointer-events: none;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span style="font-size: 26px;">🐝</span>
+      <div>
+        <h1>THE BUMBLE BEE: Interactive Video Playbook</h1>
+        <span>Animated Storybook with Emotional Audio & Interactive Play</span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button id="btnMovieMode" class="btn btn-primary" title="Play through all scenes like an animated movie">
+        🎬 Watch Movie
+      </button>
+      <button id="btnSoundToggle" class="btn btn-active" title="Toggle Sound & Music">
+        🔊 Sound: ON
+      </button>
+      <button id="btnVoiceToggle" class="btn btn-active" title="Toggle Storyteller Voice">
+        🗣️ Read to Me: ON
+      </button>
+    </div>
+  </header>
+
+  <!-- Video Playbook Stage -->
+  <div class="stage-container" id="stageContainer">
+    <canvas id="stageCanvas"></canvas>
+
+    <div class="tap-hint">
+      <span>✨ Tap characters & meadow to play!</span>
+    </div>
+
+    <!-- Live Subtitle & Narration -->
+    <div class="narration-bar" id="narrationBar">
+      <div class="narration-text" id="narrationText">
+        High above Cloverdale Meadow, the morning sun rose like a warm, golden pancake...
+      </div>
+      <button id="btnReplayVoice" class="btn" style="padding: 4px 8px; font-size: 11px;">
+        🔄 Hear Again
+      </button>
+    </div>
+
+    <!-- Video Stage Controls -->
+    <div class="stage-controls">
+      <div class="ctrl-group">
+        <button id="btnPrev" class="ctrl-btn" title="Previous Page">⏮️</button>
+        <button id="btnPlayPause" class="ctrl-btn" title="Play / Pause">▶️</button>
+        <button id="btnNext" class="ctrl-btn" title="Next Page">⏭️</button>
+      </div>
+
+      <div class="timeline-scrubber">
+        <div class="progress-bar-bg" id="progressBarBg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="scene-title-badge" id="sceneBadge">Scene 1 / 11</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene Thumbnails Selector -->
+  <div class="scene-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title">📖 Jump to Story Scene (Pages 1–24):</span>
+      <span style="font-size: 12px; color: #94a3b8;">Click any scene to explore</span>
+    </div>
+    <div class="scene-grid" id="sceneGrid">
+      <!-- Generated via JS -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PROCEDURAL WEB AUDIO SYNTHESIZER (MUSIC & EMOTIONAL SOUND FX)
+    // =========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.musicGain = null;
+        this.sfxGain = null;
+        this.bgMusicTimer = null;
+        this.currentMood = 'joy';
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+
+          // Master volume controls
+          this.musicGain = this.ctx.createGain();
+          this.musicGain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+          this.musicGain.connect(this.ctx.destination);
+
+          this.sfxGain = this.ctx.createGain();
+          this.sfxGain.gain.setValueAtTime(0.35, this.ctx.currentTime);
+          this.sfxGain.connect(this.ctx.destination);
+
+          this.startMusicLoop();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      setMood(mood) {
+        this.currentMood = mood;
+      }
+
+      // Gentle procedural background music generator that adapts to emotional tone
+      startMusicLoop() {
+        if (this.bgMusicTimer) clearInterval(this.bgMusicTimer);
+        let noteIndex = 0;
+
+        const pentatonicScales = {
+          joy: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25], // C Major Pentatonic (bright morning)
+          spooky: [220.00, 246.94, 261.63, 293.66, 329.63, 349.23], // A Minor (brambles/chill)
+          river: [293.66, 329.63, 369.99, 440.00, 493.88, 587.33], // D Mixolydian (bouncy water)
+          tender: [349.23, 392.00, 440.00, 523.25, 659.25], // F Major (heartfelt warmth / scarf)
+          fanfare: [523.25, 659.25, 783.99, 880.00, 1046.50], // C High (triumphant rainbow)
+          lullaby: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63] // Cozy bedtime music box
+        };
+
+        this.bgMusicTimer = setInterval(() => {
+          if (!this.enabled || !this.ctx) return;
+          const scale = pentatonicScales[this.currentMood] || pentatonicScales.joy;
+          const freq = scale[noteIndex % scale.length];
+          noteIndex++;
+
+          // Synthesize a soft bell/celesta note
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = this.currentMood === 'lullaby' ? 'sine' : (this.currentMood === 'tender' ? 'triangle' : 'sine');
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+
+          gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.08, this.ctx.currentTime + 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 1.4);
+
+          osc.connect(gain);
+          gain.connect(this.musicGain);
+
+          osc.start();
+          osc.stop(this.ctx.currentTime + 1.5);
+        }, 800);
+      }
+
+      // --- SOUND EFFECTS ---
+      playBuzz() {
+        if (!this.enabled || !this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(160, this.ctx.currentTime);
+        // Vibrato
+        osc.frequency.linearRampToValueAtTime(220, this.ctx.currentTime + 0.1);
+        osc.frequency.linearRampToValueAtTime(170, this.ctx.currentTime + 0.25);
+
+        gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.3);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(800, this.ctx.currentTime);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.35);
+      }
+
+      playBoing() {
+        if (!this.enabled || !this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(200, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(650, this.ctx.currentTime + 0.2);
+
+        gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.4);
+
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.45);
+      }
+
+      playSparkle() {
+        if (!this.enabled || !this.ctx) return;
+        const notes = [1046.5, 1318.5, 1567.98, 2093.0];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + i * 0.05);
+
+          gain.gain.setValueAtTime(0.15, this.ctx.currentTime + i * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + i * 0.05 + 0.3);
+
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(this.ctx.currentTime + i * 0.05);
+          osc.stop(this.ctx.currentTime + i * 0.05 + 0.35);
+        });
+      }
+
+      playSneeze() {
+        if (!this.enabled || !this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(400, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.15);
+
+        gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.2);
+
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.25);
+      }
+
+      playRibbit() {
+        if (!this.enabled || !this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, this.ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(90, this.ctx.currentTime + 0.12);
+
+        gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.18);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(350, this.ctx.currentTime);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.2);
+      }
+
+      playWarmChord() {
+        if (!this.enabled || !this.ctx) return;
+        const chord = [349.23, 440.00, 523.25, 659.25]; // F Major 7th (Pure kindness warmth)
+        chord.forEach(freq => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+
+          gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.09, this.ctx.currentTime + 0.3);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 2.5);
+
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 2.6);
+        });
+      }
+
+      playRainbowFanfare() {
+        if (!this.enabled || !this.ctx) return;
+        const arpeggio = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+        arpeggio.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.08);
+
+          gain.gain.setValueAtTime(0.12, this.ctx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + idx * 0.08 + 0.6);
+
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(this.ctx.currentTime + idx * 0.08);
+          osc.stop(this.ctx.currentTime + idx * 0.08 + 0.7);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // =========================================================================
+    // 2. STORY SCENES DATA & SCRIPT
+    // =========================================================================
+    const scenes = [
+      {
+        id: 1,
+        pages: "Pages 3–4",
+        title: "Morning in Cloverdale",
+        mood: "joy",
+        text: "High above Cloverdale Meadow, the morning sun rose like a warm pancake! Bumble was full of big buzz and bouncy joy. Whoops-a-buzz! She tumbled headfirst into a giant buttercup!",
+        actionPrompt: "Tap Bumble to tumble into the buttercup!",
+        render: (ctx, t, state) => drawScene1(ctx, t, state)
+      },
+      {
+        id: 2,
+        pages: "Pages 5–6",
+        title: "The Colors Fade Away",
+        mood: "spooky",
+        text: "Bumble sneezed—Achoo! But wait... the flower wasn't golden anymore! A cold gray shadow crept across the valley. Even the ladybug's shiny red dots faded away like mist!",
+        actionPrompt: "Tap the fading flower to feel the chilly breeze!",
+        render: (ctx, t, state) => drawScene2(ctx, t, state)
+      },
+      {
+        id: 3,
+        pages: "Pages 7–8",
+        title: "The Brave Little Bee",
+        mood: "joy",
+        text: "Elder Beatrice warned that the Prismatic Sun-Stone atop Whispering Crag had gone dark. The other bees hid inside, but Bumble touched her warm orange scarf and said: 'I will go!'",
+        actionPrompt: "Tap Bumble's orange scarf to help her find courage!",
+        render: (ctx, t, state) => drawScene3(ctx, t, state)
+      },
+      {
+        id: 4,
+        pages: "Pages 9–11",
+        title: "Rescuing Milo the Mouse",
+        mood: "spooky",
+        text: "Deep in the Whispering Brambles, a tiny voice squeaked: 'Eee-eek!' Milo the Field Mouse was tangled in thorny briars! With gentle tugs, Bumble snipped the vines and popped him free. Plop!",
+        actionPrompt: "Tap the thorny briars to snip Milo free!",
+        render: (ctx, t, state) => drawScene4(ctx, t, state)
+      },
+      {
+        id: 5,
+        pages: "Pages 12–14",
+        title: "Finley's Bark Boat",
+        mood: "river",
+        text: "The Silver Stream churned wild and gray! Bumble's wings were soaked. Out popped Finley the Tree Frog in a jaunty lily cap! 'Need a ride?' Bumble's golden pollen glow lit their way across!",
+        actionPrompt: "Tap Finley to make him hop and steer the canoe!",
+        render: (ctx, t, state) => drawScene5(ctx, t, state)
+      },
+      {
+        id: 6,
+        pages: "Page 15",
+        title: "Foggy Mushroom Forest",
+        mood: "spooky",
+        text: "Giant glowing mushrooms rose through the mist like colorful umbrellas! Milo listened with his big ears, while Finley bounded high from cap to cap. 'Follow us!' they cheered.",
+        actionPrompt: "Tap the glowing mushrooms to hear musical chimes!",
+        render: (ctx, t, state) => drawScene6(ctx, t, state)
+      },
+      {
+        id: 7,
+        pages: "Pages 16–17",
+        title: "The Smothered Sun-Stone",
+        mood: "spooky",
+        text: "At last, they reached the windy peak of Whispering Crag! But the legendary Lotus Sun-Stone was completely smothered under a heavy, soggy blanket of cold swamp moss!",
+        actionPrompt: "Tap the moss pile to see who is hiding inside!",
+        render: (ctx, t, state) => drawScene7(ctx, t, state)
+      },
+      {
+        id: 8,
+        pages: "Page 18",
+        title: "Oliver the Shivering Mole",
+        mood: "spooky",
+        text: "Out crawled Oliver the Cloud-Mole with chattering teeth: 'Ch-ch-chatter! Please don't be cross... I was so freezing cold, and the stone was warm. I only wanted a blanket!'",
+        actionPrompt: "Tap Oliver to hear his chattering teeth!",
+        render: (ctx, t, state) => drawScene8(ctx, t, state)
+      },
+      {
+        id: 9,
+        pages: "Page 19",
+        title: "The Scarf of Kindness",
+        mood: "tender",
+        text: "Bumble didn't scold him. Tenderly, she unwrapped her bright orange scarf and tied it warm and snug around Oliver's neck. Oliver smiled with starry eyes: 'It's so... warm!'",
+        actionPrompt: "Tap Bumble to gift the warm scarf to Oliver!",
+        render: (ctx, t, state) => drawScene9(ctx, t, state)
+      },
+      {
+        id: 10,
+        pages: "Pages 20–21",
+        title: "The Rainbow Explodes!",
+        mood: "fanfare",
+        text: "Together, all four friends pushed the moss: 'One... two... HEAVE!' Morning sunlight struck the crystal facets—FLASH! A blinding, glorious rainbow exploded into the sky!",
+        actionPrompt: "Tap the Sun-Stone to blast radiant rainbow light!",
+        render: (ctx, t, state) => drawScene10(ctx, t, state)
+      },
+      {
+        id: 11,
+        pages: "Pages 22–24",
+        title: "Kindness & Sweet Dreams",
+        mood: "lullaby",
+        text: "The meadow erupted in joy! Oliver, Milo, Finley, and Bumble celebrated over sweet honeydew tea. That night, Bumble curled cozy in her sunflower bed. 'Goodnight, little bee.'",
+        actionPrompt: "Tap the twinkling star on the horizon!",
+        render: (ctx, t, state) => drawScene11(ctx, t, state)
+      }
+    ];
+
+    // =========================================================================
+    // 3. CANVAS STAGE & ARTISTIC VECTOR ANIMATION ENGINE
+    // =========================================================================
+    const canvas = document.getElementById('stageCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0;
+
+    function resizeCanvas() {
+      const container = document.getElementById('stageContainer');
+      width = canvas.width = container.clientWidth;
+      height = canvas.height = container.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    let currentSceneIdx = 0;
+    let isPlayingMovie = false;
+    let movieTimer = null;
+    let voiceEnabled = true;
+    let time = 0;
+
+    // Interactive state per scene
+    const interactiveState = {
+      bumbleTumbled: false,
+      flowerGrayLevel: 1.0,
+      miloFreed: false,
+      finleyHopped: false,
+      scarfGiven: false,
+      mossHeaved: false,
+      rainbowBurst: false,
+      particles: []
+    };
+
+    // Particle generator for golden pollen & sparkles
+    function spawnParticles(x, y, color = '#fbbf24', count = 15) {
+      for (let i = 0; i < count; i++) {
+        interactiveState.particles.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.7) * 6,
+          radius: Math.random() * 4 + 2,
+          color: color,
+          life: 1.0,
+          decay: Math.random() * 0.03 + 0.02
+        });
+      }
+    }
+
+    function updateParticles() {
+      for (let i = interactiveState.particles.length - 1; i >= 0; i--) {
+        const p = interactiveState.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          interactiveState.particles.splice(i, 1);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. SCENE DRAWING FUNCTIONS (CHARACTER PUPPET ANIMATIONS)
+    // =========================================================================
+
+    // Helper: Draw Bumble the Bumblebee
+    function drawBumble(ctx, x, y, scale = 1, options = {}) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const bob = Math.sin(time * 6) * 6;
+      ctx.translate(0, bob);
+
+      if (options.rotation) {
+        ctx.rotate(options.rotation);
+      }
+
+      // 1. Gossamer Iridescent Wings (Fluttering)
+      const wingFlutter = Math.sin(time * 30) * 0.4;
+      ctx.save();
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.7)';
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.9)';
+      ctx.lineWidth = 2;
+
+      // Left Wing
+      ctx.save();
+      ctx.translate(-15, -25);
+      ctx.rotate(-0.3 + wingFlutter);
+      ctx.beginPath();
+      ctx.ellipse(0, -25, 14, 28, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Right Wing
+      ctx.save();
+      ctx.translate(15, -25);
+      ctx.rotate(0.3 - wingFlutter);
+      ctx.beginPath();
+      ctx.ellipse(0, -25, 14, 28, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+      // 2. Plump Striped Body (3 Golden, 2 Dark Brown Stripes)
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 36, 46, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b'; // Golden Yellow base
+      ctx.fill();
+
+      // Brown Stripes
+      ctx.save();
+      ctx.clip(); // clip to body shape
+      ctx.fillStyle = '#451a03'; // Deep Espresso Brown
+      ctx.fillRect(-40, -18, 80, 14); // Stripe 1
+      ctx.fillRect(-40, 10, 80, 14);  // Stripe 2
+      ctx.restore();
+
+      // Fuzzy Body Outline
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // 3. Cute Head
+      ctx.beginPath();
+      ctx.arc(0, -38, 26, 0, Math.PI * 2);
+      ctx.fillStyle = '#451a03';
+      ctx.fill();
+      ctx.stroke();
+
+      // Antennae
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      // Left Antenna
+      ctx.beginPath();
+      ctx.moveTo(-8, -60);
+      ctx.quadraticCurveTo(-18, -75, -22, -70);
+      ctx.stroke();
+      // Right Antenna
+      ctx.beginPath();
+      ctx.moveTo(8, -60);
+      ctx.quadraticCurveTo(18, -75, 22, -70);
+      ctx.stroke();
+
+      // Eyes (Large Amber-Brown with double catchlights)
+      // Left Eye
+      ctx.beginPath();
+      ctx.ellipse(-10, -38, 7, 10, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#78350f';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-12, -41, 3, 0, Math.PI * 2); // Primary catchlight
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-8, -35, 1.5, 0, Math.PI * 2); // Secondary catchlight
+      ctx.fill();
+
+      // Right Eye
+      ctx.beginPath();
+      ctx.ellipse(10, -38, 7, 10, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#78350f';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(8, -41, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(12, -35, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Rosy Cheeks
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.4)';
+      ctx.beginPath();
+      ctx.arc(-18, -30, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(18, -30, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Smile
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, -30, 6, 0.2, Math.PI - 0.2);
+      ctx.stroke();
+
+      // 4. Signature Tangerine Orange Scarf (if not transferred)
+      if (!options.noScarf) {
+        ctx.fillStyle = '#ea580c';
+        ctx.strokeStyle = '#c2410c';
+        ctx.lineWidth = 2;
+        // Scarf neck ring
+        ctx.beginPath();
+        ctx.ellipse(0, -18, 22, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Fluttering Fringed Tail
+        const scarfWave = Math.sin(time * 8) * 6;
+        ctx.beginPath();
+        ctx.moveTo(12, -18);
+        ctx.quadraticCurveTo(28 + scarfWave, -10, 36 + scarfWave, 6);
+        ctx.lineTo(24 + scarfWave, 10);
+        ctx.quadraticCurveTo(16, -10, 8, -18);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // Helper: Draw Milo the Field Mouse
+    function drawMilo(ctx, x, y, scale = 1, options = {}) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      // Tail
+      ctx.strokeStyle = '#fbcfe8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-10, 30);
+      ctx.quadraticCurveTo(-35, 20 + Math.sin(time * 5) * 6, -30, -5);
+      ctx.stroke();
+
+      // Body (Plump fawn coat)
+      ctx.beginPath();
+      ctx.ellipse(0, 10, 24, 30, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#d97706';
+      ctx.fill();
+
+      // Creamy Tummy
+      ctx.beginPath();
+      ctx.ellipse(4, 14, 15, 20, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fill();
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(6, -20, 18, 0, Math.PI * 2);
+      ctx.fillStyle = '#d97706';
+      ctx.fill();
+
+      // Oversized Translucent Pink Ears
+      const earTwitch = Math.sin(time * 12) * 2;
+      ctx.fillStyle = '#fbcfe8';
+      ctx.strokeStyle = '#f472b6';
+      ctx.lineWidth = 2;
+      // Left Ear
+      ctx.beginPath();
+      ctx.arc(-10 + earTwitch, -36, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Right Ear
+      ctx.beginPath();
+      ctx.arc(16 - earTwitch, -38, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Eye & Button Nose
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(12, -22, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(22, -18, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Acorn Satchel
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.ellipse(-2, 10, 8, 10, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#15803d'; // green grass strap
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(8, -10);
+      ctx.lineTo(-6, 20);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // Helper: Draw Finley the Tree Frog
+    function drawFinley(ctx, x, y, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const hop = Math.sin(time * 8) * 8;
+      ctx.translate(0, hop);
+
+      // Body (Jade green)
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 22, 26, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+
+      // Lemon belly
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 14, 16, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#fef08a';
+      ctx.fill();
+
+      // Bulbous Amber Eyes
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(-12, -22, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(12, -22, 10, 0, Math.PI * 2);
+      ctx.fill();
+      // Pupils (horizontal)
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-17, -23, 10, 3);
+      ctx.fillRect(7, -23, 10, 3);
+
+      // Comical wide grin
+      ctx.strokeStyle = '#065f46';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, -10, 12, 0.1, Math.PI - 0.1);
+      ctx.stroke();
+
+      // Water-Lily Pad Cap
+      ctx.fillStyle = '#059669';
+      ctx.save();
+      ctx.translate(4, -30);
+      ctx.rotate(0.3);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 18, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    // Helper: Draw Oliver the Star-Nosed Cloud-Mole
+    function drawOliver(ctx, x, y, scale = 1, options = {}) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const shiver = options.isCold ? (Math.random() - 0.5) * 4 : 0;
+      ctx.translate(shiver, 0);
+
+      // Plush Charcoal Body
+      ctx.beginPath();
+      ctx.ellipse(0, 10, 30, 34, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#334155';
+      ctx.fill();
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(0, -18, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#334155';
+      ctx.fill();
+
+      // Pink Star Nose (cute star-tentacled button)
+      ctx.fillStyle = '#f472b6';
+      ctx.beginPath();
+      ctx.arc(0, -12, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes (Squinting, violet-gray)
+      ctx.strokeStyle = '#818cf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(-8, -24, 4, Math.PI, 0); // squint
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(8, -24, 4, Math.PI, 0);
+      ctx.stroke();
+
+      // Broad Paddle Paws
+      ctx.fillStyle = '#475569';
+      ctx.beginPath();
+      ctx.ellipse(-26, 12, 12, 8, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(26, 12, 12, 8, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gifting Orange Scarf
+      if (options.hasScarf) {
+        ctx.fillStyle = '#ea580c';
+        ctx.strokeStyle = '#c2410c';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, -4, 24, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Dangling tail
+        ctx.beginPath();
+        ctx.fillRect(8, -4, 12, 22);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // --- SCENE 1: Sunrise & Buttercup Tumble ---
+    function drawScene1(ctx, t, state) {
+      // Sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, height);
+      sky.addColorStop(0, '#fef08a');
+      sky.addColorStop(0.5, '#bae6fd');
+      sky.addColorStop(1, '#86efac');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, width, height);
+
+      // Smiling Sun
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(100, 90, 50, 0, Math.PI * 2);
+      ctx.fill();
+      // Sun rays
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+      ctx.lineWidth = 4;
+      for (let i = 0; i < 8; i++) {
+        const ang = t * 0.5 + i * (Math.PI / 4);
+        ctx.beginPath();
+        ctx.moveTo(100 + Math.cos(ang) * 58, 90 + Math.sin(ang) * 58);
+        ctx.lineTo(100 + Math.cos(ang) * 75, 90 + Math.sin(ang) * 75);
+        ctx.stroke();
+      }
+
+      // Giant Buttercup Flower
+      ctx.fillStyle = '#15803d'; // Stem
+      ctx.fillRect(width / 2 - 10, height - 200, 20, 200);
+
+      // Petals
+      const petalColors = ['#fde047', '#facc15', '#eab308'];
+      for (let i = 0; i < 5; i++) {
+        const ang = i * (Math.PI * 2 / 5);
+        ctx.fillStyle = petalColors[i % 3];
+        ctx.beginPath();
+        ctx.ellipse(width / 2 + Math.cos(ang) * 50, height - 220 + Math.sin(ang) * 35, 45, 60, ang, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Bumble Character
+      if (!state.bumbleTumbled) {
+        drawBumble(ctx, width * 0.45 + Math.sin(t * 3) * 30, height * 0.45, 1.2);
+      } else {
+        // Tumbled upside down in flower!
+        drawBumble(ctx, width / 2, height - 250, 1.2, { rotation: Math.PI });
+      }
+    }
+
+    // --- SCENE 2: The Colors Fade ---
+    function drawScene2(ctx, t, state) {
+      // Graying landscape
+      const grayLevel = state.flowerGrayLevel;
+      ctx.fillStyle = `rgb(${160 * grayLevel + 100 * (1 - grayLevel)}, ${200 * grayLevel + 110 * (1 - grayLevel)}, ${230 * grayLevel + 120 * (1 - grayLevel)})`;
+      ctx.fillRect(0, 0, width, height);
+
+      // Fading Meadow Buttercup
+      ctx.fillStyle = '#64748b'; // Gray stem
+      ctx.fillRect(width / 2 - 8, height - 180, 16, 180);
+
+      // Half-gray petals
+      for (let i = 0; i < 5; i++) {
+        const ang = i * (Math.PI * 2 / 5);
+        ctx.fillStyle = i < 3 ? '#94a3b8' : '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(width / 2 + Math.cos(ang) * 45, height - 200 + Math.sin(ang) * 30, 40, 50, ang, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Puzzled Bumble
+      drawBumble(ctx, width * 0.35, height * 0.48, 1.1);
+
+      // Sad Ladybug losing spots
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.ellipse(width * 0.7, height - 80, 18, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // --- SCENE 3: Hive Gate & The Brave Vow ---
+    function drawScene3(ctx, t) {
+      // Golden Hive Interior
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(0, 0, width, height);
+
+      // Honeycomb hex background
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 3;
+      for (let x = 40; x < width; x += 80) {
+        for (let y = 40; y < height; y += 70) {
+          ctx.strokeRect(x, y, 60, 50);
+        }
+      }
+
+      // Glowing Nectar Scroll
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(width * 0.55, height * 0.35, 120, 160);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.strokeRect(width * 0.55, height * 0.35, 120, 160);
+
+      // Bumble standing brave on mossy stone
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.ellipse(width * 0.3, height * 0.75, 50, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawBumble(ctx, width * 0.3, height * 0.62, 1.15);
+    }
+
+    // --- SCENE 4: Brambles & Milo Rescue ---
+    function drawScene4(ctx, t, state) {
+      // Dark Bramble forest
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, 0, width, height);
+
+      // Tangled briar vines
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(0, height * 0.3);
+      ctx.quadraticCurveTo(width * 0.5, height * 0.1, width, height * 0.4);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(width * 0.2, height);
+      ctx.quadraticCurveTo(width * 0.6, height * 0.4, width * 0.8, height);
+      ctx.stroke();
+
+      // Milo (Trapped or Freed)
+      if (!state.miloFreed) {
+        drawMilo(ctx, width * 0.6, height * 0.55, 1.2);
+        // Vines wrapping around him
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(width * 0.55, height * 0.45, 50, 60);
+      } else {
+        drawMilo(ctx, width * 0.65, height * 0.72, 1.2);
+      }
+
+      drawBumble(ctx, width * 0.4, height * 0.5, 1.0);
+    }
+
+    // --- SCENE 5: Silver Stream & Finley ---
+    function drawScene5(ctx, t) {
+      // Rushing water background
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(0, 0, width, height);
+
+      // Foam waves
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      for (let i = 0; i < 6; i++) {
+        const waveX = (t * 120 + i * 180) % (width + 200) - 100;
+        ctx.beginPath();
+        ctx.ellipse(waveX, height * 0.5 + i * 35, 60, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Curled Bark Boat
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.ellipse(width * 0.5, height * 0.65, 80, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Finley piloting boat
+      drawFinley(ctx, width * 0.55, height * 0.55, 1.1);
+
+      // Milo passenger
+      drawMilo(ctx, width * 0.43, height * 0.62, 0.8);
+
+      // Bumble glowing like a lantern
+      ctx.save();
+      const glow = ctx.createRadialGradient(width * 0.35, height * 0.4, 5, width * 0.35, height * 0.4, 60);
+      glow.addColorStop(0, 'rgba(253, 224, 71, 0.8)');
+      glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(width * 0.35, height * 0.4, 60, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      drawBumble(ctx, width * 0.35, height * 0.4, 0.9);
+    }
+
+    // --- SCENE 6: Foggy Mushroom Forest ---
+    function drawScene6(ctx, t) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, width, height);
+
+      // Giant Toadstools
+      const mushrooms = [
+        { x: width * 0.25, y: height * 0.65, r: 65, color: '#8b5cf6' },
+        { x: width * 0.55, y: height * 0.55, r: 85, color: '#06b6d4' },
+        { x: width * 0.82, y: height * 0.7, r: 60, color: '#ec4899' }
+      ];
+
+      mushrooms.forEach(m => {
+        // Stalk
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(m.x - 14, m.y, 28, height - m.y);
+        // Cap
+        ctx.fillStyle = m.color;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, Math.PI, 0);
+        ctx.fill();
+        // Bioluminescent spots
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(m.x - 20, m.y - 30, 8, 0, Math.PI * 2);
+        ctx.arc(m.x + 22, m.y - 25, 7, 0, Math.PI * 2);
+        ctx.arc(m.x, m.y - 45, 9, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Finley hopping on middle mushroom
+      drawFinley(ctx, width * 0.55, height * 0.43, 0.9);
+      // Milo on left ground
+      drawMilo(ctx, width * 0.15, height * 0.82, 0.9);
+      // Bumble flying
+      drawBumble(ctx, width * 0.4, height * 0.35, 0.9);
+    }
+
+    // --- SCENE 7: Smothered Sun-Stone ---
+    function drawScene7(ctx, t) {
+      // High mountain clouds
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(0, 0, width, height);
+
+      // Lotus Sun-Stone Base
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(width * 0.5, height * 0.6, 90, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Heavy Moss Mound covering it
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.ellipse(width * 0.5, height * 0.55, 95, 60, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Friends looking puzzled
+      drawBumble(ctx, width * 0.28, height * 0.45, 0.9);
+      drawMilo(ctx, width * 0.7, height * 0.72, 0.85);
+      drawFinley(ctx, width * 0.8, height * 0.75, 0.85);
+    }
+
+    // --- SCENE 8: Oliver Shivering ---
+    function drawScene8(ctx, t) {
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(0, 0, width, height);
+
+      // Stone peak
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(0, height * 0.65, width, height * 0.35);
+
+      // Shivering Oliver
+      drawOliver(ctx, width * 0.5, height * 0.6, 1.3, { isCold: true, hasScarf: false });
+
+      // Bumble landing gently
+      drawBumble(ctx, width * 0.3, height * 0.5, 1.0);
+    }
+
+    // --- SCENE 9: Scarf of Kindness ---
+    function drawScene9(ctx, t, state) {
+      // Warm glow background
+      const warmBg = ctx.createRadialGradient(width * 0.5, height * 0.55, 20, width * 0.5, height * 0.55, 250);
+      warmBg.addColorStop(0, '#fef08a');
+      warmBg.addColorStop(1, '#475569');
+      ctx.fillStyle = warmBg;
+      ctx.fillRect(0, 0, width, height);
+
+      // Stone plateau
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, height * 0.7, width, height * 0.3);
+
+      // Bumble tying the scarf
+      drawBumble(ctx, width * 0.38, height * 0.58, 1.0, { noScarf: true });
+
+      // Oliver receiving the warm scarf!
+      drawOliver(ctx, width * 0.55, height * 0.62, 1.25, { isCold: false, hasScarf: true });
+    }
+
+    // --- SCENE 10: Rainbow Explodes! ---
+    function drawScene10(ctx, t) {
+      // Radiant rainbow burst background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+
+      // Prismatic Rainbow Rays
+      const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7'];
+      const cx = width / 2;
+      const cy = height * 0.45;
+
+      for (let i = 0; i < 24; i++) {
+        const ang1 = (i / 24) * Math.PI * 2 + t * 0.2;
+        const ang2 = ((i + 1) / 24) * Math.PI * 2 + t * 0.2;
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, width * 0.8, ang1, ang2);
+        ctx.fill();
+      }
+
+      // Lotus Sun-Stone glowing
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 60, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cheering Friends below
+      drawOliver(ctx, width * 0.5, height * 0.78, 1.0, { hasScarf: true });
+      drawBumble(ctx, width * 0.35, height * 0.72, 0.9, { noScarf: true });
+      drawMilo(ctx, width * 0.65, height * 0.82, 0.8);
+      drawFinley(ctx, width * 0.75, height * 0.84, 0.8);
+    }
+
+    // --- SCENE 11: Cozy Sunflower Bedtime ---
+    function drawScene11(ctx, t) {
+      // Dark indigo starlight sky
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, width, height);
+
+      // Twinkling Stars
+      ctx.fillStyle = '#ffffff';
+      for (let i = 0; i < 30; i++) {
+        const starX = (i * 73) % width;
+        const starY = (i * 47) % (height * 0.6);
+        const twinkle = Math.sin(t * 3 + i) * 0.5 + 0.5;
+        ctx.globalAlpha = twinkle;
+        ctx.fillRect(starX, starY, 2.5, 2.5);
+      }
+      ctx.globalAlpha = 1.0;
+
+      // Special Teaser Star
+      const teaserGlow = Math.sin(t * 5) * 4 + 8;
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(width * 0.85, 80, teaserGlow, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Giant Sunflower Bed
+      const bedX = width * 0.45;
+      const bedY = height * 0.65;
+      // Sunflower petals
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2;
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(bedX + Math.cos(ang) * 90, bedY + Math.sin(ang) * 55, 30, 45, ang, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Brown center mattress
+      ctx.fillStyle = '#451a03';
+      ctx.beginPath();
+      ctx.ellipse(bedX, bedY, 80, 50, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bumble sleeping peacefully under a green leaf blanket
+      drawBumble(ctx, bedX - 10, bedY - 15, 0.85, { noScarf: true });
+
+      // Green Leaf Blanket
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.ellipse(bedX + 15, bedY + 10, 45, 25, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // =========================================================================
+    // 5. MASTER ANIMATION LOOP
+    // =========================================================================
+    function animate() {
+      time += 0.03;
+      ctx.clearRect(0, 0, width, height);
+
+      // Render current scene
+      const scene = scenes[currentSceneIdx];
+      if (scene && scene.render) {
+        scene.render(ctx, time, interactiveState);
+      }
+
+      updateParticles();
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // 6. NARRATION & VOICE SPEECH SYNTHESIS
+    // =========================================================================
+    function speakNarration(text) {
+      if (!voiceEnabled || !window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.88; // friendly and clear for children
+      utterance.pitch = 1.15; // warm, engaging storyteller pitch
+
+      const narrationTextElem = document.getElementById('narrationText');
+      narrationTextElem.innerHTML = text;
+
+      // Highlight words as they are spoken
+      utterance.onboundary = (event) => {
+        if (event.name === 'word') {
+          const charIndex = event.charIndex;
+          const word = text.substr(charIndex).split(/\s+/)[0];
+          const before = text.substring(0, charIndex);
+          const after = text.substring(charIndex + word.length);
+          narrationTextElem.innerHTML = `${before}<span class="highlight">${word}</span>${after}`;
+        }
+      };
+
+      utterance.onend = () => {
+        narrationTextElem.innerHTML = text;
+        if (isPlayingMovie) {
+          // Advance to next scene in movie mode
+          setTimeout(() => {
+            if (isPlayingMovie && currentSceneIdx < scenes.length - 1) {
+              loadScene(currentSceneIdx + 1);
+            } else if (isPlayingMovie) {
+              stopMovieMode();
+            }
+          }, 1500);
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================================
+    // 7. SCENE MANAGEMENT & USER INTERACTION
+    // =========================================================================
+    function loadScene(index) {
+      currentSceneIdx = Math.max(0, Math.min(index, scenes.length - 1));
+      const scene = scenes[currentSceneIdx];
+
+      // Update Header & Scrubber UI
+      document.getElementById('sceneBadge').innerText = `Scene ${scene.id} / ${scenes.length}`;
+      const pct = ((currentSceneIdx) / (scenes.length - 1)) * 100;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      // Update Thumbnails
+      document.querySelectorAll('.scene-thumb').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentSceneIdx);
+      });
+
+      // Update Sound mood
+      sound.setMood(scene.mood);
+
+      // Play specific scene intro sound
+      if (scene.id === 1) sound.playBuzz();
+      if (scene.id === 4) sound.playBoing();
+      if (scene.id === 5) sound.playRibbit();
+      if (scene.id === 9) sound.playWarmChord();
+      if (scene.id === 10) sound.playRainbowFanfare();
+
+      // Read narration
+      speakNarration(scene.text);
+    }
+
+    // Build Thumbnail Drawer
+    const sceneGrid = document.getElementById('sceneGrid');
+    scenes.forEach((s, idx) => {
+      const thumb = document.createElement('div');
+      thumb.className = `scene-thumb ${idx === 0 ? 'active' : ''}`;
+      thumb.innerHTML = `
+        <div class="thumb-num">Scene ${s.id}</div>
+        <div class="thumb-title">${s.title}</div>
+        <div style="font-size:10px; color:#94a3b8;">${s.pages}</div>
+      `;
+      thumb.onclick = () => {
+        sound.init();
+        loadScene(idx);
+      };
+      sceneGrid.appendChild(thumb);
+    });
+
+    // Tap/Click Interactions on Stage Canvas
+    canvas.addEventListener('click', (e) => {
+      sound.init();
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      // Spawn magical playful sparkles
+      spawnParticles(clickX, clickY, '#f59e0b', 20);
+      sound.playSparkle();
+
+      // Trigger scene specific interactive events
+      if (currentSceneIdx === 0) {
+        interactiveState.bumbleTumbled = !interactiveState.bumbleTumbled;
+        sound.playBoing();
+      } else if (currentSceneIdx === 1) {
+        interactiveState.flowerGrayLevel = Math.max(0, interactiveState.flowerGrayLevel - 0.3);
+        sound.playSneeze();
+      } else if (currentSceneIdx === 3) {
+        interactiveState.miloFreed = true;
+        sound.playBoing();
+      } else if (currentSceneIdx === 4) {
+        sound.playRibbit();
+      } else if (currentSceneIdx === 8) {
+        interactiveState.scarfGiven = true;
+        sound.playWarmChord();
+      } else if (currentSceneIdx === 9) {
+        sound.playRainbowFanfare();
+        spawnParticles(clickX, clickY, '#ec4899', 30);
+      }
+    });
+
+    // Navigation Controls
+    document.getElementById('btnNext').onclick = () => {
+      sound.init();
+      loadScene(currentSceneIdx + 1);
+    };
+    document.getElementById('btnPrev').onclick = () => {
+      sound.init();
+      loadScene(currentSceneIdx - 1);
+    };
+
+    // Scrubber click
+    document.getElementById('progressBarBg').onclick = (e) => {
+      sound.init();
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      const targetIdx = Math.round(pos * (scenes.length - 1));
+      loadScene(targetIdx);
+    };
+
+    // Movie Mode Toggle
+    const btnMovieMode = document.getElementById('btnMovieMode');
+    btnMovieMode.onclick = () => {
+      sound.init();
+      isPlayingMovie = !isPlayingMovie;
+      if (isPlayingMovie) {
+        btnMovieMode.innerText = '⏸️ Pause Movie';
+        btnMovieMode.classList.remove('btn-primary');
+        btnMovieMode.classList.add('btn-active');
+        loadScene(currentSceneIdx);
+      } else {
+        stopMovieMode();
+      }
+    };
+
+    function stopMovieMode() {
+      isPlayingMovie = false;
+      btnMovieMode.innerText = '🎬 Watch Movie';
+      btnMovieMode.classList.add('btn-primary');
+      btnMovieMode.classList.remove('btn-active');
+    }
+
+    // Sound Toggle
+    const btnSoundToggle = document.getElementById('btnSoundToggle');
+    btnSoundToggle.onclick = () => {
+      sound.init();
+      sound.enabled = !sound.enabled;
+      btnSoundToggle.innerText = sound.enabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btnSoundToggle.classList.toggle('btn-active', sound.enabled);
+    };
+
+    // Voice Toggle
+    const btnVoiceToggle = document.getElementById('btnVoiceToggle');
+    btnVoiceToggle.onclick = () => {
+      voiceEnabled = !voiceEnabled;
+      btnVoiceToggle.innerText = voiceEnabled ? '🗣️ Read to Me: ON' : '🤫 Read to Me: OFF';
+      btnVoiceToggle.classList.toggle('btn-active', voiceEnabled);
+      if (!voiceEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      } else if (voiceEnabled) {
+        speakNarration(scenes[currentSceneIdx].text);
+      }
+    };
+
+    // Replay Voice
+    document.getElementById('btnReplayVoice').onclick = () => {
+      sound.init();
+      speakNarration(scenes[currentSceneIdx].text);
+    };
+
+    // Initialize
+    resizeCanvas();
+    animate();
+    document.getElementById('narrationText').innerText = scenes[0].text;
+  </script>
+</body>
+</html>

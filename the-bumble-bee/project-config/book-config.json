@@ -1,0 +1,151 @@
+{
+  "project": {
+    "title": "The BumBle Bee and the Lost Rainbow",
+    "series": "The Bumble Bee Adventures",
+    "workingTitle": "The BumBle Bee",
+    "version": "1.0.0 (Final Publication Master)",
+    "currentPhase": "Phase 9: Publishing Export and Validation (Completed & Certified)",
+    "targetAudience": {
+      "ageRange": "4-8 years",
+      "gradeLevel": "Preschool - 3rd Grade",
+      "readAloudMinutes": "5-8 minutes"
+    },
+    "format": {
+      "bookType": "Square Picture Book",
+      "trimSize": "8.5 x 8.5 inches",
+      "bleedTrimPixels": "2625 x 2625 px (with 0.125 in bleed)",
+      "coverWrapDimensions": "17.306 x 8.750 inches (5192 x 2625 px at 300 DPI)",
+      "spineThickness": "0.056 inches (no spine text per KDP <79 pages)",
+      "interiorPageCount": 24,
+      "colorFormat": "Full Color Premium (RGB to CMYK KDP Certified)",
+      "bleed": "0.125 inches (all outer edges)",
+      "safeZoneMargin": "0.5 inches",
+      "gutterMargin": "0.5 inches",
+      "targetResolutionDpi": 300
+    },
+    "canvaLive": {
+      "designId": "DAHae6NrPuo",
+      "designUrl": "https://canva.link/jgqqlnzq9h86k6d",
+      "editUrl": "https://canva.link/jgqqlnzq9h86k6d",
+      "totalPages": 24,
+      "status": "Created & Live in Canva",
+      "assets": {
+        "frontCover": "MAHaewa4y20",
+        "backCover": "MAHae_M2_dI",
+        "bumbleHero": "MAHae6-eXgU",
+        "miloHero": "MAHae_myDJE",
+        "finleyHero": "MAHae-XmI68",
+        "oliverHero": "MAHae7ZCBEU",
+        "page03": "MAHae93uSFw",
+        "page19": "MAHae-i4Fu4",
+        "page21": "MAHae2rRut0"
+      }
+    },
+    "publishing": {
+      "platform": "Amazon KDP Paperback & Kindle eBook",
+      "paperbackPriceUsd": 9.99,
+      "paperbackPrintingCostUsd": 2.68,
+      "paperbackRoyaltyUsd": 3.31,
+      "ebookPriceUsd": 3.99,
+      "ebookRoyaltyUsd": 2.75,
+      "qcAuditStatus": "100% Certified Pass"
+    },
+    "aesthetic": {
+      "artStyle": "Whimsical premium children's picture book illustration, soft painterly textures, warm natural lighting, cinematic depth, expressive rounded characters, vibrant botanical environments, magical storytelling atmosphere, polished composition, consistent character design, beautiful layered backgrounds",
+      "masterPalette": {
+        "sunburstGold": "#F59E0B",
+        "honeyEspresso": "#451A03",
+        "tangerineOrange": "#EA580C",
+        "meadowEmerald": "#15803D",
+        "cornflowerBluebell": "#3B82F6",
+        "blushingRose": "#F43F5E",
+        "chalkMistGray": "#94A3B8",
+        "deepBrambleSlate": "#334155",
+        "bioluminescentViolet": "#8B5CF6",
+        "dreamyNightIndigo": "#1E1B4B"
+      }
+    }
+  },
+  "phases": [
+    { "phase": 1, "name": "Story Concept and Narrative Approval", "status": "Completed & Certified" },
+    { "phase": 2, "name": "Final Manuscript Writing & Polish", "status": "Completed & Certified" },
+    { "phase": 3, "name": "Character Reference Sheets & Consistency Bible", "status": "Completed & Certified" },
+    { "phase": 4, "name": "Illustration Style Approval & Palette Lock", "status": "Completed & Certified" },
+    { "phase": 5, "name": "Page-by-Page Storyboard & Spread Planning", "status": "Completed & Certified" },
+    { "phase": 6, "name": "Illustration Asset Production", "status": "Completed & Certified" },
+    { "phase": 7, "name": "Canva Page Assembly & Typography Integration", "status": "Completed & Certified" },
+    { "phase": 8, "name": "Cover Design (Front, Back & Spine)", "status": "Completed & Certified" },
+    { "phase": 9, "name": "Publishing Export & KDP Validation", "status": "Completed & Certified" }
+  ],
+  "characters": {
+    "protagonist": {
+      "name": "Bumble",
+      "species": "Bumblebee",
+      "features": {
+        "body": "Small, rounded, fuzzy, plump and cuddly (1:1:1.2 chibi ratio)",
+        "stripes": "3 Sunburst Golden-Yellow bands and 2 velvety Deep Espresso Honey-Brown bands",
+        "eyes": "Large, expressive warm amber-brown with twin specular catchlights",
+        "wings": "Delicate translucent gossamer wings with subtle golden-violet iridescence",
+        "cheeks": "Soft rosy-pink airbrushed blush",
+        "accessory": "Hand-knitted vibrant Tangerine Orange scarf with ribbing (Pages 1-18; gifted to Oliver on Page 19)",
+        "personality": "Curious, brave, kindhearted, enthusiastic, slightly clumsy"
+      }
+    },
+    "supporting": [
+      {
+        "name": "Milo the Field Mouse",
+        "role": "Ground Scout (Pages 11-23)",
+        "species": "Silky Harvest Mouse",
+        "features": "Sandy fawn-brown coat, creamy white belly, oversized translucent pink ears, tiny acorn-cap satchel with grass strap",
+        "personality": "Cautious, observant, gentle, loyal"
+      },
+      {
+        "name": "Finley the Tree Frog",
+        "role": "River Pilot (Pages 14-23)",
+        "species": "Emerald Tree Frog",
+        "features": "Jade-green skin, lemon belly, amber eyes, suction pads, tilted water-lily pad cap",
+        "personality": "Bouncy, cheerful, rhythmic, helpful"
+      },
+      {
+        "name": "Oliver the Cloud-Mole",
+        "role": "Summit Guardian & Friend (Pages 18-24)",
+        "species": "Star-nosed Cloud-Mole",
+        "features": "Velvety charcoal and silver frosted fur, pink star nose, paddle paws, wears Bumble's orange scarf from Page 19 onwards",
+        "personality": "Shy, vulnerable, longing for warmth and friendship"
+      },
+      {
+        "name": "Queen Elder Beatrice",
+        "role": "Meadow Matriarch (Pages 7, 23)",
+        "species": "Honeybee Elder",
+        "features": "Mahogany and amber velvet stripes, silver wire-rim spectacles, dewdrop crown, golden scroll",
+        "personality": "Wise, regal, maternal"
+      }
+    ]
+  },
+  "pages": [
+    { "pageId": "p01", "canvaPageId": "PBC1KYtYmWrr3X5R", "pageNumber": 1, "pageType": "Title Page", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p02", "canvaPageId": "PB5spJH2VkVD8W1d", "pageNumber": 2, "pageType": "Copyright & Dedication", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p03", "canvaPageId": "PBvVQ6FKz9DXbkz1", "pageNumber": 3, "pageType": "Story Intro", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p04", "canvaPageId": "PBRHYQ0fSBv3grxG", "pageNumber": 4, "pageType": "Character Personality", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p05", "canvaPageId": "PBszxBZP5kXtRbxM", "pageNumber": 5, "pageType": "Inciting Incident 1", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p06", "canvaPageId": "PBCBz2k7MPCmkrPN", "pageNumber": 6, "pageType": "Inciting Incident 2", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p07", "canvaPageId": "PBXHq5mNdZPxJdCg", "pageNumber": 7, "pageType": "The Mystery Unveiled", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p08", "canvaPageId": "PBn5xXXwMyxslpt5", "pageNumber": 8, "pageType": "The Brave Choice", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p09", "canvaPageId": "PBrh0S8yTwKl5WrP", "pageNumber": 9, "pageType": "Journey Begins", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p10", "canvaPageId": "PBtlDc3Cy3d7z6Mc", "pageNumber": 10, "pageType": "Into the Brambles", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p11", "canvaPageId": "PBFNbB77wp2RcdK2", "pageNumber": 11, "pageType": "Challenge 1: Rescuing Milo", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p12", "canvaPageId": "PB3BcJh9W7QR00J0", "pageNumber": 12, "pageType": "Friendship & The Clue", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p13", "canvaPageId": "PBYGBLrv7gBwVXXh", "pageNumber": 13, "pageType": "Challenge 2: The Rushing Silver Stream", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p14", "canvaPageId": "PB9j0LtlLYKtMhDT", "pageNumber": 14, "pageType": "Finley the Frog & Teamwork", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p15", "canvaPageId": "PB69w4ym0YZ1fLnX", "pageNumber": 15, "pageType": "Challenge 3: Foggy Mushroom Forest", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p16", "canvaPageId": "PB4sx6B67yNkPWQq", "pageNumber": 16, "pageType": "Reaching Mount Whispering Crag", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p17", "canvaPageId": "PBvPR44K3yRYDNKr", "pageNumber": 17, "pageType": "The Smothered Sun-Stone", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p18", "canvaPageId": "PBPkrdnYJNzYVmW8", "pageNumber": 18, "pageType": "Meeting Oliver the Cloud-Mole", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p19", "canvaPageId": "PByKVhWhQTsLzvnQ", "pageNumber": 19, "pageType": "Climax Part 1: The Scarf of Kindness", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p20", "canvaPageId": "PB9p66skQfwvn6Fj", "pageNumber": 20, "pageType": "Climax Part 2: Teamwork & Heaving the Moss", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p21", "canvaPageId": "PBrW23Z2WTqszYgW", "pageNumber": 21, "pageType": "The Rebirth of the Rainbow", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p22", "canvaPageId": "PBdnSQ28s7jj19YJ", "pageNumber": 22, "pageType": "The Color Returns to the Valley", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p23", "canvaPageId": "PBlswwz3GqCVB7P8", "pageNumber": 23, "pageType": "Homecoming Celebration", "canvaStatus": "Assembled", "exportStatus": "Certified" },
+    { "pageId": "p24", "canvaPageId": "PBVlcqY4hh5PdHl2", "pageNumber": 24, "pageType": "Bedtime Sweetness & Teaser", "canvaStatus": "Assembled", "exportStatus": "Certified" }
+  ]
+}
