@@ -133,32 +133,18 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
-            {/* Logo Mark & Wordmark */}
+            {/* Corporate Logo */}
             <Link
               href="/"
-              className="flex items-center gap-3.5 group focus:outline-none shrink-0"
+              className="flex items-center group focus:outline-none shrink-0"
               aria-label="Apex & Core Systems Homepage"
             >
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#14171D] border border-[#232730] flex items-center justify-center p-1.5 group-hover:border-[#3B82F6] transition-colors">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/logo-icon.svg"
-                  alt="Apex & Core Systems Logo Mark"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-sm sm:text-base font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
-                  APEX &amp; CORE
-                  <span className="hidden sm:inline-block text-[#6B7280] font-light">|</span>
-                  <span className="hidden sm:inline-block text-xs font-medium text-[#9CA3AF]">
-                    Systems &amp; Advisory
-                  </span>
-                </span>
-                <span className="text-[10px] text-[#9CA3AF] sm:hidden">
-                  Systems &amp; Advisory
-                </span>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.svg"
+                alt="Apex & Core Systems"
+                className="h-9 sm:h-10 w-auto object-contain transition-opacity group-hover:opacity-90"
+              />
             </Link>
 
             {/* Desktop Navigation Menu Bar Items */}
@@ -406,19 +392,19 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
             <div>
               {/* Drawer Top */}
               <div className="flex items-center justify-between pb-4 border-b border-[#232730]">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded bg-[#14171D] border border-[#232730] p-1">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/logo-icon.svg"
-                      alt="Apex & Core Logo"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <span className="font-bold text-sm text-[#F3F4F6]">
-                    APEX &amp; CORE
-                  </span>
-                </div>
+                <Link
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center focus:outline-none"
+                  aria-label="Apex & Core Systems Homepage"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/logo.svg"
+                    alt="Apex & Core Systems"
+                    className="h-8 w-auto object-contain"
+                  />
+                </Link>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}

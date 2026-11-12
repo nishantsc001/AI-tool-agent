@@ -42,19 +42,14 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded bg-[#14171D] border border-[#232730] p-1.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/logo-icon.svg"
-                  alt="Apex & Core Logo"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <span className="font-bold text-base text-[#F3F4F6]">
-                {BRAND_INFO.name}
-              </span>
-            </div>
+            <Link href="/" className="inline-block focus:outline-none" aria-label="Apex & Core Systems Homepage">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.svg"
+                alt="Apex & Core Systems"
+                className="h-9 w-auto object-contain"
+              />
+            </Link>
 
             <p className="text-xs text-[#9CA3AF] leading-relaxed max-w-sm">
               Digital engineering and technical advisory consultancy. We build durable web

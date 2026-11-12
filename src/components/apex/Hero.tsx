@@ -92,21 +92,33 @@ export default function Hero({
           {/* Right Column: High-Impact Visual Showcase Banner Card (5 cols) */}
           <div className="lg:col-span-5">
             <div className="bg-[#14171D]/90 backdrop-blur-md border border-[#232730] rounded-lg overflow-hidden shadow-2xl">
-              <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#101318]">
+              <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#101318] flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
-                  alt="Production Telemetry & Platform Performance"
-                  className="w-full h-full object-cover"
+                  src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+                  alt="Production Engineering Infrastructure"
+                  className="w-full h-full object-cover opacity-40"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-[#14171D]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-[#14171D]/50 to-transparent" />
                 
+                {/* Official Corporate Logo Brand Centerpiece */}
+                <div className="absolute inset-0 flex items-center justify-center p-6">
+                  <div className="px-5 py-3 rounded-lg bg-[#0D0F12]/90 backdrop-blur-md border border-[#232730] shadow-2xl flex items-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/logo.svg"
+                      alt="Apex & Core Systems"
+                      className="h-9 sm:h-11 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded bg-[#0D0F12]/80 backdrop-blur-md border border-[#232730] text-[11px] font-semibold text-[#10B981] flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded bg-[#0D0F12]/85 backdrop-blur-md border border-[#232730] text-[11px] font-semibold text-[#10B981] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
                     LIVE PRODUCTION PLATFORM
                   </span>
-                  <span className="text-xs text-white/90 bg-[#0D0F12]/70 px-2 py-0.5 rounded font-mono">
+                  <span className="text-xs text-white/90 bg-[#0D0F12]/75 px-2 py-0.5 rounded font-mono">
                     TTFB &lt; 95ms
                   </span>
                 </div>
