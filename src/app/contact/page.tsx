@@ -15,7 +15,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => setIsModalOpen(true)} />
 
-      <main className="flex-1 pt-28 md:pt-36 pb-20">
+      <main className="flex-1 pt-36 md:pt-44 pb-20">
         {/* Contact Hero Banner */}
         <div className="relative py-16 md:py-24 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
           <div className="absolute inset-0 z-0 pointer-events-none">

@@ -15,7 +15,7 @@ export default function ContractPage() {
     <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => setIsModalOpen(true)} />
 
-      <main className="flex-1 pt-28 md:pt-36 pb-20">
+      <main className="flex-1 pt-36 md:pt-44 pb-20">
         {/* Header */}
         <div className="relative py-14 md:py-20 border-b border-[#232730] bg-[#101318]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

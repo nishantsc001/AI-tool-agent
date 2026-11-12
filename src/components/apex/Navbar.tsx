@@ -24,6 +24,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { BRAND_INFO, SERVICES } from '@/data/apexData';
+import AnnouncementBar from './AnnouncementBar';
 
 interface NavbarProps {
   onOpenConsultationModal: () => void;
@@ -80,6 +81,9 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200">
+      {/* 0. CONTINUOUS SCROLLING ANNOUNCEMENT MARQUEE BAR */}
+      <AnnouncementBar onOpenConsultationModal={onOpenConsultationModal} />
+
       {/* 1. TOP UTILITY STATUS STRIP (Precision 32px height) */}
       <div className="hidden lg:block bg-[#090B0E] border-b border-[#1E232E] text-xs text-[#9CA3AF] py-1.5 font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">

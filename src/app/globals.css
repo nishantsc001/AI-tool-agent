@@ -180,3 +180,41 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #374151;
 }
+
+/* Announcement Bar Infinite Marquee & Animated Gradient */
+@keyframes continuousMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-continuous {
+  display: flex;
+  width: max-content;
+  animation: continuousMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+.pause-on-hover:hover .animate-marquee-continuous {
+  animation-play-state: paused !important;
+}
+
+@keyframes vibrantGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 250% 250%;
+  animation: vibrantGradientFlow 12s ease infinite;
+}

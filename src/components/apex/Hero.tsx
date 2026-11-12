@@ -17,7 +17,7 @@ export default function Hero({
   onScrollToProcess,
 }: HeroProps) {
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
+    <section className="relative pt-36 sm:pt-44 md:pt-48 pb-20 md:pb-32 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
       {/* Enhanced High-Visibility Background Architectural Banner */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
