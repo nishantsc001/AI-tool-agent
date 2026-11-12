@@ -103,16 +103,17 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
             </ul>
           </div>
 
-          {/* Offices Links */}
+          {/* Office Location */}
           <div>
             <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase">
-              Global Offices
+              Office Location
             </div>
             <ul className="space-y-2 text-xs">
               {BRAND_INFO.offices.map((office) => (
                 <li key={office.city}>
                   <span className="text-[#D1D5DB] block font-medium">{office.city}</span>
-                  <span className="text-[#6B7280] text-[11px]">{office.address}</span>
+                  <span className="text-[#9CA3AF] text-[11px] block">{office.address}</span>
+                  <span className="text-[#6B7280] text-[11px] block">{office.region}</span>
                 </li>
               ))}
             </ul>

@@ -87,7 +87,7 @@ export default function FloatingContactWidget({ onOpenVoiceDemo }: FloatingConta
           </div>
 
           <div className="pt-1 text-[10px] text-slate-400 text-center">
-            Locations: USA (NY/SF) • India (Bengaluru)
+            Location: DLF Phase-3, Gurgaon, Haryana, India
           </div>
         </div>
       )}

@@ -85,32 +85,32 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
 
   const officesWithImages = [
     {
-      city: 'San Francisco',
-      tag: 'Global Headquarters',
-      address: '555 California St, Suite 3200',
-      region: 'CA 94104, United States',
-      imageUrl: 'https://images.unsplash.com/photo-1506146332389-18140dc7b2fb?auto=format&fit=crop&w=800&q=80',
+      city: 'Gurgaon',
+      tag: 'Corporate Headquarters & Lab',
+      address: 'DLF Phase-3',
+      region: 'Gurgaon, Haryana, India',
+      imageUrl: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=800&q=80',
     },
     {
-      city: 'New York',
-      tag: 'Advisory Studio',
-      address: '175 Varick St, 6th Floor',
-      region: 'NY 10014, United States',
+      city: 'US Client Desk',
+      tag: 'Telephony Operations',
+      address: '+1 (838) 203-7844',
+      region: 'North America Advisory & Support',
       imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
     },
     {
-      city: 'London',
-      tag: 'Systems Lab',
-      address: '1 Angel Court, Bank',
-      region: 'EC2R 7HJ, United Kingdom',
-      imageUrl: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80',
+      city: 'Direct WhatsApp Line',
+      tag: 'Real-Time Messaging',
+      address: '+91-8825122097',
+      region: 'Direct Engineer Connectivity',
+      imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
     },
     {
-      city: 'Bengaluru',
-      tag: 'Engineering Hub',
-      address: 'Outer Ring Road, Bellandur',
-      region: 'KA 560103, India',
-      imageUrl: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=800&q=80',
+      city: 'Engineering Inbox',
+      tag: 'Confidential RFP Desk',
+      address: 'nishantsc0@proton.me',
+      region: 'Encrypted Architecture Submissions',
+      imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
     },
   ];
 
@@ -359,20 +359,20 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
           </div>
         </div>
 
-        {/* Global Physical Engineering Offices Visual Gallery */}
+        {/* Physical Engineering Headquarters & Client Delivery */}
         <div className="mt-16 pt-12 border-t border-[#232730]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-xs font-semibold text-[#3B82F6] uppercase tracking-wider mb-1">
-                Physical Offices &amp; Engineering Labs
+                Engineering Headquarters &amp; Operations
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#F3F4F6]">
-                Global Presence Across Key Technology Centers
+                Location &amp; Global Client Delivery
               </h3>
             </div>
             <p className="text-xs text-[#9CA3AF] max-w-md">
-              Our engineering groups operate across North America, Europe, and Asia-Pacific to provide
-              continuous development and around-the-clock technical support.
+              Headquartered in DLF Phase-3, Gurgaon, Haryana, our systems group builds and manages production
+              digital infrastructure for clients across India, North America, and Europe.
             </p>
           </div>
 

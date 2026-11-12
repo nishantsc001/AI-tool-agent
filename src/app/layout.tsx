@@ -50,31 +50,13 @@ const jsonLd = {
     "Authoritative technical engineering consultancy diagnosing operational bottlenecks and deploying durable digital architectures.",
   "telephone": "+1-838-203-7844",
   "email": "nishantsc0@proton.me",
-  "address": [
-    {
-      "@type": "PostalAddress",
-      "addressLocality": "San Francisco",
-      "addressRegion": "CA",
-      "addressCountry": "US"
-    },
-    {
-      "@type": "PostalAddress",
-      "addressLocality": "New York",
-      "addressRegion": "NY",
-      "addressCountry": "US"
-    },
-    {
-      "@type": "PostalAddress",
-      "addressLocality": "London",
-      "addressCountry": "GB"
-    },
-    {
-      "@type": "PostalAddress",
-      "addressLocality": "Bengaluru",
-      "addressRegion": "KA",
-      "addressCountry": "IN"
-    }
-  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "DLF Phase-3",
+    "addressLocality": "Gurgaon",
+    "addressRegion": "Haryana",
+    "addressCountry": "IN"
+  },
   "knowsAbout": [
     "Systems Architecture",
     "Autonomous Voice Telephony",

@@ -108,8 +108,7 @@ export default function Footer() {
                 <div className="flex items-start gap-2 text-[11px] text-slate-300">
                   <MapPin className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
                   <div>
-                    <p><strong className="text-white">USA:</strong> New York / San Francisco</p>
-                    <p><strong className="text-white">India:</strong> Bengaluru / New Delhi</p>
+                    <p><strong className="text-white">Headquarters:</strong> DLF Phase-3, Gurgaon, Haryana, India</p>
                   </div>
                 </div>
               </li>

@@ -97,11 +97,9 @@ export const BRAND_INFO = {
   email: "nishantsc0@proton.me",
   whatsapp: "918825122097",
   whatsappDisplay: "+91-8825122097",
+  address: "DLF Phase-3, Gurgaon, Haryana, India",
   offices: [
-    { city: "San Francisco", address: "555 California St, Suite 3200", region: "CA, United States" },
-    { city: "New York", address: "175 Varick St, 6th Floor", region: "NY, United States" },
-    { city: "Bengaluru", address: "Outer Ring Road, Bellandur", region: "KA, India" },
-    { city: "London", address: "1 Angel Court, Bank", region: "EC2R 7HJ, United Kingdom" },
+    { city: "Gurgaon", address: "DLF Phase-3", region: "Haryana, India" },
   ],
   certifications: [
     "SOC2 Type II Aligned",

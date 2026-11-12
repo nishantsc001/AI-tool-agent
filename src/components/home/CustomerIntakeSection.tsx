@@ -156,13 +156,9 @@ export default function CustomerIntakeSection() {
                   Engineering &amp; Operations Presence:
                 </span>
                 <div className="grid grid-cols-2 gap-3 text-[11px]">
-                  <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                    <p className="font-bold text-white">United States</p>
-                    <p className="text-slate-400">New York • San Francisco</p>
-                  </div>
-                  <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                    <p className="font-bold text-white">India (APAC)</p>
-                    <p className="text-slate-400">Bengaluru • New Delhi</p>
+                  <div className="p-3 rounded-xl bg-black/40 border border-white/5 col-span-2">
+                    <p className="font-bold text-white">Headquarters</p>
+                    <p className="text-slate-400">DLF Phase-3, Gurgaon, Haryana, India</p>
                   </div>
                 </div>
               </div>
