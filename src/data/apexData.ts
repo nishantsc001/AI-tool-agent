@@ -277,7 +277,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Commercial Clean Energy & Solar EPC",
     scale: "Regional Commercial Developer (Southwest US)",
     imageUrl:
-      "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80",
     imageAlt: "Modern commercial solar energy installation",
     challenge:
       "Commercial solar bids submitted on their website were sitting in sales rep queues for over 4 hours. Prospective clients were researching competitors before the first phone call was made.",
