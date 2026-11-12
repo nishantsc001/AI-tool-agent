@@ -92,15 +92,16 @@ export const BRAND_INFO = {
   tagline: "Durable digital systems engineered for modern business.",
   description:
     "We are a digital engineering and technical advisory consultancy. We design and build modern web platforms, autonomous customer voice systems, and integrated data pipelines that eliminate operational friction and accelerate growth.",
-  phone: "+1 (415) 890-2673",
-  phoneDisplay: "+1 (415) 890-CORE",
-  email: "intake@apexcore.systems",
-  whatsapp: "+14158902673",
+  phone: "+1 (838) 203-7844",
+  phoneDisplay: "+1 (838) 203-7844",
+  email: "nishantsc0@proton.me",
+  whatsapp: "918825122097",
+  whatsappDisplay: "+91-8825122097",
   offices: [
     { city: "San Francisco", address: "555 California St, Suite 3200", region: "CA, United States" },
     { city: "New York", address: "175 Varick St, 6th Floor", region: "NY, United States" },
-    { city: "London", address: "1 Angel Court, Bank", region: "EC2R 7HJ, United Kingdom" },
     { city: "Bengaluru", address: "Outer Ring Road, Bellandur", region: "KA, India" },
+    { city: "London", address: "1 Angel Court, Bank", region: "EC2R 7HJ, United Kingdom" },
   ],
   certifications: [
     "SOC2 Type II Aligned",

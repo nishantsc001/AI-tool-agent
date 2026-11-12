@@ -22,7 +22,8 @@ import {
   Activity,
   Layers,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  MessageSquare,
 } from 'lucide-react';
 import { BRAND_INFO, SERVICES } from '@/data/apexData';
 
@@ -97,13 +98,23 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
           </div>
 
           {/* Right: Quick Telephony & Portal Links */}
-          <div className="flex items-center gap-5 text-[11px]">
+          <div className="flex items-center gap-4 text-[11px]">
             <a
               href={`tel:${BRAND_INFO.phone}`}
               className="text-[#D1D5DB] hover:text-white transition-colors flex items-center gap-1.5"
             >
               <PhoneCall className="w-3 h-3 text-[#3B82F6]" />
-              <span>Desk: {BRAND_INFO.phoneDisplay}</span>
+              <span>US Desk: {BRAND_INFO.phoneDisplay}</span>
+            </a>
+            <span className="text-[#333945]">|</span>
+            <a
+              href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core%20Systems,%20I%20would%20like%20to%20discuss%20a%20technical%20project.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#22C55E] hover:underline transition-colors flex items-center gap-1.5"
+            >
+              <MessageSquare className="w-3 h-3 text-[#22C55E]" />
+              <span>WhatsApp: {BRAND_INFO.whatsappDisplay}</span>
             </a>
             <span className="text-[#333945]">|</span>
             <Link

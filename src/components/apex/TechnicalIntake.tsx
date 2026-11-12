@@ -341,17 +341,20 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs text-[#9CA3AF]">Instant WhatsApp Chat</div>
+                  <div className="text-xs text-[#9CA3AF]">Instant WhatsApp Line</div>
                   <a
-                    href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core,%20I%20would%20like%20to%20discuss%20a%20project.`}
+                    href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core%20Systems,%20I%20would%20like%20to%20discuss%20a%20technical%20project.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-base font-bold text-[#F3F4F6] hover:text-[#22C55E] transition-colors"
                   >
-                    Chat on WhatsApp →
+                    {BRAND_INFO.whatsappDisplay || '+91-8825122097'}
                   </a>
                 </div>
               </div>
+              <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
+                Connect directly with our engineering team on WhatsApp for fast turnarounds.
+              </p>
             </div>
           </div>
         </div>
