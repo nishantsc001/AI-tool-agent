@@ -8,7 +8,6 @@ import {
   X,
   ChevronDown,
   ArrowRight,
-  PhoneCall,
   Globe,
   Phone,
   Database,
@@ -23,7 +22,6 @@ import {
   Layers,
   Sparkles,
   ExternalLink,
-  MessageSquare,
 } from 'lucide-react';
 import { BRAND_INFO, SERVICES } from '@/data/apexData';
 
@@ -97,31 +95,20 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
             <span className="text-[#9CA3AF]">SOC2 &amp; HIPAA Baseline</span>
           </div>
 
-          {/* Right: Quick Telephony & Portal Links */}
+          {/* Right: Operational Governance & Telemetry Links */}
           <div className="flex items-center gap-4 text-[11px]">
-            <a
-              href={`tel:${BRAND_INFO.phone}`}
-              className="text-[#D1D5DB] hover:text-white transition-colors flex items-center gap-1.5"
-            >
-              <PhoneCall className="w-3 h-3 text-[#3B82F6]" />
-              <span>US Desk: {BRAND_INFO.phoneDisplay}</span>
-            </a>
-            <span className="text-[#333945]">|</span>
-            <a
-              href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core%20Systems,%20I%20would%20like%20to%20discuss%20a%20technical%20project.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#22C55E] hover:underline transition-colors flex items-center gap-1.5"
-            >
-              <MessageSquare className="w-3 h-3 text-[#22C55E]" />
-              <span>WhatsApp: {BRAND_INFO.whatsappDisplay}</span>
-            </a>
-            <span className="text-[#333945]">|</span>
             <Link
               href="/contract"
               className="hover:text-white transition-colors"
             >
               Client SOW Standard
+            </Link>
+            <span className="text-[#333945]">|</span>
+            <Link
+              href="/terms"
+              className="hover:text-white transition-colors"
+            >
+              Terms of Engagement
             </Link>
             <span className="text-[#333945]">|</span>
             <Link
@@ -545,7 +532,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
             </div>
 
             {/* Mobile Bottom Actions */}
-            <div className="pt-6 border-t border-[#232730] space-y-3">
+            <div className="pt-6 border-t border-[#232730]">
               <button
                 type="button"
                 onClick={() => {
@@ -557,10 +544,6 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 <span>Book a Consultation</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
-
-              <div className="text-xs text-[#9CA3AF] text-center pt-2">
-                Direct Telephony: {BRAND_INFO.phoneDisplay}
-              </div>
             </div>
           </div>
         </div>
