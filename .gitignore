@@ -44,5 +44,8 @@ next-env.d.ts
 *.tar.gz
 relay-site/
 github-new-repo/
+public/exports/
+public/uploads/
+public/*.mp4
 
 

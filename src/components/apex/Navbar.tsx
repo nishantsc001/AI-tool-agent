@@ -22,6 +22,7 @@ import {
   Layers,
   Sparkles,
   ExternalLink,
+  Bot,
 } from 'lucide-react';
 import { BRAND_INFO, SERVICES } from '@/data/apexData';
 import AnnouncementBar from './AnnouncementBar';
@@ -121,6 +122,23 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
             >
               <span>Telemetry Console</span>
               <ExternalLink className="w-2.5 h-2.5" />
+            </Link>
+            <span className="text-[#333945]">|</span>
+            <Link
+              href="/shorts-studio"
+              className="text-[#38BDF8] hover:text-white flex items-center gap-1 font-semibold"
+            >
+              <span>AI Shorts Studio</span>
+              <span className="text-[9px] px-1 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">NEW</span>
+            </Link>
+            <span className="text-[#333945]">|</span>
+            <Link
+              href="/task-agents"
+              className="text-[#10B981] hover:text-white flex items-center gap-1 font-semibold"
+            >
+              <Bot className="w-3 h-3 text-[#10B981]" />
+              <span>Task Bots OS</span>
+              <span className="text-[9px] px-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">LIVE</span>
             </Link>
           </div>
         </div>
@@ -344,6 +362,20 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 )}
               </div>
 
+              {/* Menu 5.5: Task Bots Hub */}
+              <Link
+                href="/task-agents"
+                className={`px-3 py-2 text-xs font-semibold rounded transition-colors flex items-center gap-1.5 ${
+                  pathname === '/task-agents'
+                    ? 'text-[#10B981] bg-[#14171D]'
+                    : 'text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60'
+                }`}
+              >
+                <Bot className="w-3.5 h-3.5 text-[#10B981]" />
+                <span>Task Bots</span>
+                <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-mono">AI</span>
+              </Link>
+
               {/* Menu 6: Contact Link */}
               <Link
                 href="/contact"
@@ -480,11 +512,15 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                   Case Studies
                 </Link>
                 <Link
-                  href="/#estimator"
+                  href="/task-agents"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2.5 text-sm text-[#D1D5DB] hover:text-white border-b border-[#1E232E]"
+                  className="block px-3 py-2.5 text-sm font-semibold text-[#10B981] hover:text-white border-b border-[#1E232E] flex items-center justify-between"
                 >
-                  Project ROI Estimator
+                  <div className="flex items-center gap-2">
+                    <Bot className="w-4 h-4 text-[#10B981]" />
+                    <span>Task Bots &amp; Ticket Agents OS</span>
+                  </div>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">NEW</span>
                 </Link>
 
                 <div className="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-2 pt-4 pb-1">
