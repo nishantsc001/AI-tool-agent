@@ -103,37 +103,54 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
             </ul>
           </div>
 
-          {/* Projects & Special Labs */}
+          {/* AI Lab Solutions */}
           <div>
-            <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase">
-              Projects &amp; Tools
+            <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase flex items-center gap-1.5">
+              <span className="text-[#38BDF8]">AI Lab Solutions</span>
+              <span className="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 font-mono">6 ENGINES</span>
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/task-agents" className="text-[#10B981] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+                <Link href="/lab" className="text-[#38BDF8] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
+                  <span>AI Solutions Lab Hub</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/lab/audit" className="text-[#10B981] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-                  <span>Task Bots OS</span>
+                  <span>AI Business Audit Agent (Live)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/shorts-studio" className="text-[#38BDF8] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
-                  <span>AI Shorts Studio</span>
+                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                  AI Voice Receptionist (Sub-500ms)
                 </Link>
               </li>
               <li>
-                <Link href="/#case-studies" className="hover:text-white transition-colors">
-                  Client Case Studies
+                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                  AI Lead Conversion Engine (&lt;30s)
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-white transition-colors">
-                  Telemetry Console
+                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                  AI Document Processing Agent
                 </Link>
               </li>
               <li>
-                <Link href="/#estimator" className="hover:text-white transition-colors">
-                  ROI &amp; Cost Estimator
+                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                  AI Customer Support OS
+                </Link>
+              </li>
+              <li>
+                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                  AI Revenue Intelligence (Meta CAPI)
+                </Link>
+              </li>
+              <li className="pt-1.5 border-t border-[#1E232E]">
+                <Link href="/lab/admin" className="text-[#60A5FA] hover:text-white transition-colors flex items-center gap-1">
+                  <span>Admin Operations Console</span>
+                  <span className="text-[9px] font-mono text-[#6B7280]">→</span>
                 </Link>
               </li>
             </ul>

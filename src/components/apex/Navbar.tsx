@@ -123,15 +123,6 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               <span>Telemetry Console</span>
               <ExternalLink className="w-2.5 h-2.5" />
             </Link>
-            <span className="text-[#333945]">|</span>
-            <Link
-              href="/lab"
-              className="text-[#38BDF8] hover:text-white flex items-center gap-1 font-semibold"
-            >
-              <Sparkles className="w-2.5 h-2.5 text-[#38BDF8]" />
-              <span>AI Solutions Lab</span>
-              <span className="text-[9px] px-1 rounded bg-cyan-500/20 text-cyan-300 font-mono">NEW</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -355,19 +346,6 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               </div>
 
 
-              {/* Menu 5: AI Solutions Lab */}
-              <Link
-                href="/lab"
-                className={`px-3 py-2 text-xs font-semibold rounded transition-colors flex items-center gap-1.5 ${
-                  pathname?.startsWith('/lab')
-                    ? 'text-[#38BDF8] bg-[#14171D]'
-                    : 'text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60'
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-                <span>AI Lab</span>
-                <span className="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 font-mono">LIVE</span>
-              </Link>
 
               {/* Menu 6: Contact Link */}
               <Link
@@ -490,17 +468,6 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 <div className="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-2 pt-4 pb-1">
                   Navigation
                 </div>
-                <Link
-                  href="/lab"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2.5 text-sm font-semibold text-[#38BDF8] hover:text-white border-b border-[#1E232E] flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#38BDF8]" />
-                    <span>AI Solutions Lab</span>
-                  </div>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">LIVE</span>
-                </Link>
                 <Link
                   href="/#process"
                   onClick={() => setMobileMenuOpen(false)}

@@ -3,7 +3,26 @@
 import React from 'react';
 import Link from 'next/link';
 import { CASE_STUDIES } from '@/data/apexData';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Building, ShieldCheck, Bot, Sparkles, Cpu, Zap, Film } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Building,
+  ShieldCheck,
+  Bot,
+  Sparkles,
+  Cpu,
+  Zap,
+  Film,
+  Phone,
+  FileText,
+  Headphones,
+  LineChart,
+  Globe,
+  ExternalLink,
+  Sliders,
+  Activity
+} from 'lucide-react';
 
 interface CaseHistoriesProps {
   onOpenConsultationModal: () => void;
@@ -113,145 +132,391 @@ export default function CaseHistories({ onOpenConsultationModal }: CaseHistories
           ))}
         </div>
 
-        {/* Featured Projects & In-House Autonomous Platforms */}
-        <div className="mt-12 pt-10 border-t border-[#232730]">
-          <div className="max-w-3xl mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#38BDF8] mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>Special Projects &amp; Autonomous Tools</span>
+        {/* AI Lab Solutions Section */}
+        <div id="ai-lab-solutions" className="mt-16 pt-12 border-t border-[#232730]">
+          {/* Section Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14171D] border border-cyan-500/30 text-xs font-mono font-medium text-[#38BDF8] mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <span>APEX AI SOLUTIONS LAB · 6 AUTONOMOUS ENGINES</span>
+              </div>
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6]">
+                AI Lab Solutions &amp; Autonomous Engines
+              </h3>
+              <p className="mt-2 text-sm text-[#9CA3AF] leading-relaxed">
+                Working, autonomous AI software solving actual business bottlenecks. Explore our 6 flagship
+                production engines engineered for enterprise reliability, zero data leakage, and high conversion.
+              </p>
             </div>
-            <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-[#F3F4F6]">
-              Proprietary Tools &amp; Production Platforms
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
-              Explore specialized autonomous engines designed and deployed in-house to automate
-              multi-agent operations, ticket triage, and programmatic vertical media.
-            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/lab"
+                className="btn-institutional-primary text-xs px-4 py-2.5 font-bold flex items-center gap-2 shadow-md"
+              >
+                <span>Explore Full Lab</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/lab/audit"
+                className="btn-institutional-secondary text-xs px-4 py-2.5 font-mono flex items-center gap-2 border-emerald-500/40 text-emerald-400 hover:text-white"
+              >
+                <Activity className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Launch Live Audit Agent</span>
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Project Card 1: Task Bots OS */}
-            <div className="bg-[#14171D] border border-[#232730] hover:border-[#10B981]/50 rounded-sm overflow-hidden flex flex-col justify-between transition-all group">
+          {/* 6 AI Solutions Lab Engines Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Engine 1: Apex Intelligence - AI Business Audit Agent */}
+            <div className="bg-[#14171D] border border-emerald-500/30 hover:border-emerald-500/60 rounded-lg p-6 flex flex-col justify-between transition-all group shadow-lg">
               <div>
-                <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-[#101318]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
-                    alt="Task Bots OS Orchestration Console"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-[#14171D]/50 to-transparent" />
-                  
-                  <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0D0F12]/85 backdrop-blur-md border border-emerald-500/30 text-xs font-mono font-medium text-[#34D399]">
-                    <Bot className="w-3.5 h-3.5 text-[#10B981]" />
-                    <span>AUTONOMOUS AGENTS OS</span>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-2.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
+                    <Globe className="w-5 h-5" />
                   </div>
-
-                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs">
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] border border-emerald-500/30">
-                      LIVE SYSTEM
-                    </span>
-                    <span className="text-[#9CA3AF] text-[11px] font-mono">v2.4 Production</span>
-                  </div>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    Live Production MVP
+                  </span>
                 </div>
 
-                <div className="p-5 sm:p-6">
-                  <h4 className="text-lg sm:text-xl font-bold text-[#F3F4F6] group-hover:text-[#34D399] transition-colors">
-                    Task Bots OS &amp; Ticket Agents Pipeline
-                  </h4>
-                  <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
-                    Multi-agent autonomous execution framework dispatching specialized task bots for
-                    real-time ticket triage, proxy LLM payload execution, and zero-touch system sync.
-                  </p>
+                <div className="text-[11px] font-mono text-[#6B7280] uppercase tracking-wider mb-1">Engine 01 · Diagnostic Ops</div>
+                <h4 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+                  AI Business Audit Agent
+                </h4>
+                <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
+                  Real-time public web scanner discovering conversion leakages, SEO issues, security risks, and automation opportunities.
+                </p>
 
-                  <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#1E232E]">
-                    <div className="p-2 bg-[#101318] border border-[#232730] rounded text-center">
-                      <div className="text-sm font-bold text-[#34D399]">99.4%</div>
-                      <div className="text-[10px] text-[#9CA3AF] mt-0.5">Triage Accuracy</div>
-                    </div>
-                    <div className="p-2 bg-[#101318] border border-[#232730] rounded text-center">
-                      <div className="text-sm font-bold text-[#F3F4F6]">&lt;1.2s</div>
-                      <div className="text-[10px] text-[#9CA3AF] mt-0.5">Execution Latency</div>
-                    </div>
-                    <div className="p-2 bg-[#101318] border border-[#232730] rounded text-center">
-                      <div className="text-sm font-bold text-[#60A5FA]">24/7</div>
-                      <div className="text-[10px] text-[#9CA3AF] mt-0.5">Autonomous Triage</div>
-                    </div>
+                <div className="mt-4 pt-3 border-t border-[#1E232E] space-y-2 text-xs">
+                  <div className="text-[11px] font-mono text-[#6B7280] font-semibold uppercase">Key Tools &amp; Features:</div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Real-time public DOM &amp; header crawler with SSRF defense</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>100-point transparent 5-pillar scoring algorithm</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Verified DOM findings separated from AI hypotheses</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Downloadable PDF diagnostic report &amp; 14-day roadmap</span>
                   </div>
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 pt-0">
+              <div className="mt-6 pt-4 border-t border-[#1E232E] flex items-center gap-2">
                 <Link
-                  href="/task-agents"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[2px] bg-[#10B981]/15 hover:bg-[#10B981] text-emerald-300 hover:text-[#0D0F12] border border-emerald-500/30 hover:border-[#10B981] text-xs font-semibold transition-all duration-200"
+                  href="/lab/audit"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition-colors"
                 >
-                  <span>Launch Task Bots OS</span>
+                  <span>Launch Live Scanner</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/lab/audit/report/demo-dental"
+                  className="px-3 py-2 rounded bg-[#101318] border border-[#232730] hover:border-white/30 text-xs font-mono text-[#9CA3AF] hover:text-white transition-colors"
+                >
+                  Demo
+                </Link>
+              </div>
+            </div>
+
+            {/* Engine 2: Apex Voice Telecom - AI Receptionist */}
+            <div className="bg-[#14171D] border border-[#232730] hover:border-blue-500/40 rounded-lg p-6 flex flex-col justify-between transition-all group">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-2.5 rounded-md bg-blue-500/10 border border-blue-500/25 text-blue-400">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                    &lt;500ms Telephony
+                  </span>
+                </div>
+
+                <div className="text-[11px] font-mono text-[#6B7280] uppercase tracking-wider mb-1">Engine 02 · Voice Telecom</div>
+                <h4 className="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">
+                  AI Receptionist &amp; Voice Agent
+                </h4>
+                <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
+                  Autonomous conversational voice agent answering patient calls, scheduling calendar appointments, and escalating emergencies.
+                </p>
+
+                <div className="mt-4 pt-3 border-t border-[#1E232E] space-y-2 text-xs">
+                  <div className="text-[11px] font-mono text-[#6B7280] font-semibold uppercase">Key Tools &amp; Features:</div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
+                    <span>Sub-500ms voice latency with dual-channel interruptibility</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
+                    <span>After-hours patient intake and bilingual dialogue</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
+                    <span>Direct calendar sync (Google Cal, Cal.com, EHR/EMR)</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
+                    <span>Warm live-transfer emergency triage protocols</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#1E232E]">
+                <Link
+                  href="/lab"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#101318] hover:bg-[#1A1F29] border border-[#232730] text-xs font-semibold text-blue-400 hover:text-white transition-colors"
+                >
+                  <span>Explore Voice Blueprint</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
 
-            {/* Project Card 2: AI Shorts Studio */}
-            <div className="bg-[#14171D] border border-[#232730] hover:border-[#38BDF8]/50 rounded-sm overflow-hidden flex flex-col justify-between transition-all group">
+            {/* Engine 3: Apex ConvertOS - Lead Conversion */}
+            <div className="bg-[#14171D] border border-[#232730] hover:border-purple-500/40 rounded-lg p-6 flex flex-col justify-between transition-all group">
               <div>
-                <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-[#101318]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80"
-                    alt="AI Shorts Studio Video Pipeline"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-[#14171D]/50 to-transparent" />
-                  
-                  <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0D0F12]/85 backdrop-blur-md border border-blue-500/30 text-xs font-mono font-medium text-[#38BDF8]">
-                    <Film className="w-3.5 h-3.5 text-[#38BDF8]" />
-                    <span>PROGRAMMATIC VIDEO ENGINE</span>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-2.5 rounded-md bg-purple-500/10 border border-purple-500/25 text-purple-400">
+                    <Zap className="w-5 h-5" />
                   </div>
-
-                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs">
-                    <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[10px] border border-blue-500/30">
-                      STUDIO ENGINE
-                    </span>
-                    <span className="text-[#9CA3AF] text-[11px] font-mono">v3.1 Engine</span>
-                  </div>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-purple-500/15 text-purple-400 border border-purple-500/30">
+                    &lt;30s Speed-to-Lead
+                  </span>
                 </div>
 
-                <div className="p-5 sm:p-6">
-                  <h4 className="text-lg sm:text-xl font-bold text-[#F3F4F6] group-hover:text-[#38BDF8] transition-colors">
-                    AI Shorts Studio &amp; Video Pipeline
-                  </h4>
-                  <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
-                    Automated short-form video generation engine. Imports YouTube clips, generates viral
-                    hooks, slices transcripts, and composites 9:16 vertical video with kinetic subtitles.
-                  </p>
+                <div className="text-[11px] font-mono text-[#6B7280] uppercase tracking-wider mb-1">Engine 03 · Pipeline Growth</div>
+                <h4 className="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">
+                  AI Lead Conversion Engine
+                </h4>
+                <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
+                  Automated speed-to-lead engine engaging inbound prospects via WhatsApp and SMS within 30 seconds of ad form submission.
+                </p>
 
-                  <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#1E232E]">
-                    <div className="p-2 bg-[#101318] border border-[#232730] rounded text-center">
-                      <div className="text-sm font-bold text-[#38BDF8]">10x</div>
-                      <div className="text-[10px] text-[#9CA3AF] mt-0.5">Faster Output</div>
-                    </div>
-                    <div className="p-2 bg-[#101318] border border-[#232730] rounded text-center">
-                      <div className="text-sm font-bold text-[#F3F4F6]">&lt;45s</div>
-                      <div className="text-[10px] text-[#9CA3AF] mt-0.5">Generation Time</div>
-                    </div>
-                    <div className="p-2 bg-[#101318] border border-[#232730] rounded text-center">
-                      <div className="text-sm font-bold text-[#A78BFA]">9:16</div>
-                      <div className="text-[10px] text-[#9CA3AF] mt-0.5">Kinetic Subtitles</div>
-                    </div>
+                <div className="mt-4 pt-3 border-t border-[#1E232E] space-y-2 text-xs">
+                  <div className="text-[11px] font-mono text-[#6B7280] font-semibold uppercase">Key Tools &amp; Features:</div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                    <span>Sub-30-second multi-channel touchpoint dispatch</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                    <span>WhatsApp Business API, SMS, and email outreach</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                    <span>Automated qualification, BANT scoring &amp; booking</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                    <span>Two-way synchronization to HubSpot &amp; Salesforce</span>
                   </div>
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 pt-0">
+              <div className="mt-6 pt-4 border-t border-[#1E232E]">
                 <Link
-                  href="/shorts-studio"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[2px] bg-[#0284C7]/15 hover:bg-[#0284C7] text-cyan-300 hover:text-white border border-[#38BDF8]/30 hover:border-[#38BDF8] text-xs font-semibold transition-all duration-200"
+                  href="/lab"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#101318] hover:bg-[#1A1F29] border border-[#232730] text-xs font-semibold text-purple-400 hover:text-white transition-colors"
                 >
-                  <span>Launch AI Shorts Studio</span>
+                  <span>Explore Conversion Engine</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
+            </div>
+
+            {/* Engine 4: Apex DocuMatrix - Document Processing */}
+            <div className="bg-[#14171D] border border-[#232730] hover:border-amber-500/40 rounded-lg p-6 flex flex-col justify-between transition-all group">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-2.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-400">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    Multimodal OCR
+                  </span>
+                </div>
+
+                <div className="text-[11px] font-mono text-[#6B7280] uppercase tracking-wider mb-1">Engine 04 · Data Ingestion</div>
+                <h4 className="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">
+                  AI Document Processing Agent
+                </h4>
+                <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
+                  Enterprise document intelligence extracting structured schemas from complex commercial solar specs, invoices, and contracts.
+                </p>
+
+                <div className="mt-4 pt-3 border-t border-[#1E232E] space-y-2 text-xs">
+                  <div className="text-[11px] font-mono text-[#6B7280] font-semibold uppercase">Key Tools &amp; Features:</div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span>Multimodal computer-vision document parsing</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span>Strict schema validation with Zod and confidence scores</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span>Regulatory compliance checking &amp; duplicate detection</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span>Human-in-the-loop review queue for low-confidence fields</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#1E232E]">
+                <Link
+                  href="/lab"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#101318] hover:bg-[#1A1F29] border border-[#232730] text-xs font-semibold text-amber-400 hover:text-white transition-colors"
+                >
+                  <span>Explore Document Agent</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Engine 5: Apex SupportMesh - Customer Support OS */}
+            <div className="bg-[#14171D] border border-[#232730] hover:border-indigo-500/40 rounded-lg p-6 flex flex-col justify-between transition-all group">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-2.5 rounded-md bg-indigo-500/10 border border-indigo-500/25 text-indigo-400">
+                    <Headphones className="w-5 h-5" />
+                  </div>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                    Zero-Hallucination
+                  </span>
+                </div>
+
+                <div className="text-[11px] font-mono text-[#6B7280] uppercase tracking-wider mb-1">Engine 05 · Support OS</div>
+                <h4 className="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors">
+                  AI Customer Support OS
+                </h4>
+                <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
+                  Knowledge-grounded support infrastructure resolving tier-1 and tier-2 tickets autonomously with citation verification.
+                </p>
+
+                <div className="mt-4 pt-3 border-t border-[#1E232E] space-y-2 text-xs">
+                  <div className="text-[11px] font-mono text-[#6B7280] font-semibold uppercase">Key Tools &amp; Features:</div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                    <span>Tier-1 &amp; Tier-2 autonomous triage and resolution</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                    <span>Semantic RAG search over private company knowledge</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                    <span>Zero-hallucination guardrails with explicit citations</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                    <span>Automated ticket escalation to human tier when needed</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#1E232E]">
+                <Link
+                  href="/lab"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#101318] hover:bg-[#1A1F29] border border-[#232730] text-xs font-semibold text-indigo-400 hover:text-white transition-colors"
+                >
+                  <span>Explore Support OS</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Engine 6: Apex RevOptic - Revenue Intelligence */}
+            <div className="bg-[#14171D] border border-[#232730] hover:border-cyan-500/40 rounded-lg p-6 flex flex-col justify-between transition-all group">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-2.5 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-400">
+                    <LineChart className="w-5 h-5" />
+                  </div>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                    Meta CAPI &amp; Ads
+                  </span>
+                </div>
+
+                <div className="text-[11px] font-mono text-[#6B7280] uppercase tracking-wider mb-1">Engine 06 · Revenue Intelligence</div>
+                <h4 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
+                  AI Revenue Intelligence Agent
+                </h4>
+                <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
+                  First-party server-side attribution engine linking paid advertising spend to bottom-line CRM closed deals.
+                </p>
+
+                <div className="mt-4 pt-3 border-t border-[#1E232E] space-y-2 text-xs">
+                  <div className="text-[11px] font-mono text-[#6B7280] font-semibold uppercase">Key Tools &amp; Features:</div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>Direct server-side Meta CAPI &amp; Google Ads Conversion API</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>First-party click-to-lead-to-revenue tracking</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>Offline CRM revenue matching &amp; churn predictive models</span>
+                  </div>
+                  <div className="flex items-start gap-1.5 text-[#D1D5DB]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>Real-time ROAS leakage and underperforming ad alerts</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#1E232E]">
+                <Link
+                  href="/lab"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#101318] hover:bg-[#1A1F29] border border-[#232730] text-xs font-semibold text-cyan-400 hover:text-white transition-colors"
+                >
+                  <span>Explore Revenue Agent</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Lab Access Strip */}
+          <div className="mt-8 p-6 bg-[#14171D] border border-[#232730] rounded-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded bg-cyan-500/10 border border-cyan-500/20 text-[#38BDF8]">
+                <Sliders className="w-5 h-5" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-white">Need a Dedicated Autonomous Solution for Your Business?</h5>
+                <p className="text-xs text-[#9CA3AF]">Deploy any of our 6 lab engines on your private cloud with custom integrations and SLAs.</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 w-full sm:w-auto">
+              <Link
+                href="/lab"
+                className="btn-institutional-secondary text-xs px-3.5 py-2 font-mono flex items-center justify-center gap-1.5 w-full sm:w-auto"
+              >
+                <span>View Full Lab Specs</span>
+                <ExternalLink className="w-3 h-3" />
+              </Link>
+              <button
+                type="button"
+                onClick={onOpenConsultationModal}
+                className="btn-institutional-primary text-xs px-4 py-2 font-bold flex items-center justify-center gap-1.5 whitespace-nowrap w-full sm:w-auto shadow-md"
+              >
+                <span>Book Blueprint Call</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         </div>
