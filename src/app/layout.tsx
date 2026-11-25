@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import EngineeringChatWidget from "@/components/apex/EngineeringChatWidget";
@@ -81,7 +82,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] antialiased selection:bg-[#2563EB] selection:text-white">
         {children}
-        <EngineeringChatWidget />
+        <Suspense fallback={null}>
+          <EngineeringChatWidget />
+        </Suspense>
       </body>
     </html>
   );
