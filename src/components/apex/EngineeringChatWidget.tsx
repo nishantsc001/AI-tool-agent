@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   MessageSquare,
   X,
@@ -25,12 +26,18 @@ const QUICK_TOPICS = [
 ];
 
 export default function EngineeringChatWidget() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string>('');
   const [message, setMessage] = useState('');
   const [emailOrPhone, setEmailOrPhone] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  // Do not occlude full-screen creative studio workflows
+  if (pathname?.startsWith('/shorts-studio')) {
+    return null;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

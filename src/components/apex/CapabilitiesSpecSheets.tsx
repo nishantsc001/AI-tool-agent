@@ -24,10 +24,10 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
   };
 
   return (
-    <section id="services" className="py-20 md:py-28 border-b border-[#232730] bg-[#0D0F12]">
+    <section id="services" className="py-12 sm:py-16 md:py-20 border-b border-[#232730] bg-[#0D0F12]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl pb-12">
+        <div className="max-w-3xl pb-8 sm:pb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#60A5FA] mb-3">
             <span>Core Engineering Services</span>
           </div>

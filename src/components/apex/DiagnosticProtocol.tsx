@@ -10,11 +10,11 @@ interface DiagnosticProtocolProps {
 
 export default function DiagnosticProtocol({ onOpenConsultationModal }: DiagnosticProtocolProps) {
   return (
-    <section id="process" className="py-20 md:py-28 border-b border-[#232730] bg-[#0D0F12]">
+    <section id="process" className="py-12 sm:py-16 md:py-20 border-b border-[#232730] bg-[#0D0F12]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Banner Section with Real Engineering Collaboration Photo */}
-        <div className="relative rounded-lg overflow-hidden border border-[#232730] mb-16">
-          <div className="relative h-64 sm:h-80 w-full overflow-hidden">
+        <div className="relative rounded-lg overflow-hidden border border-[#232730] mb-8 sm:mb-10">
+          <div className="relative h-48 sm:h-60 w-full overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80"

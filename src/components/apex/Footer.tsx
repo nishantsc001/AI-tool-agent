@@ -38,16 +38,16 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
       </div>
 
       {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand Column */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="space-y-3.5">
             <Link href="/" className="inline-block focus:outline-none" aria-label="Apex & Core Systems Homepage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.svg"
                 alt="Apex & Core Systems"
-                className="h-9 w-auto object-contain"
+                className="h-8 sm:h-9 w-auto object-contain"
               />
             </Link>
 
@@ -57,13 +57,13 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
               growing enterprises.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={onOpenConsultationModal}
-                className="btn-institutional-primary text-xs px-4 py-2"
+                className="btn-institutional-primary text-xs px-3.5 py-1.5"
               >
-                <span>Schedule a Consultation</span>
+                <span>Schedule Consultation</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -82,12 +82,12 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
               </li>
               <li>
                 <Link href="/services/voice-telephony" className="hover:text-white transition-colors">
-                  24/7 Autonomous Voice Telephony
+                  24/7 Voice Telephony
                 </Link>
               </li>
               <li>
                 <Link href="/services/crm-database" className="hover:text-white transition-colors">
-                  CRM &amp; Database Pipelines
+                  CRM &amp; Data Pipelines
                 </Link>
               </li>
               <li>
@@ -97,7 +97,43 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
               </li>
               <li>
                 <Link href="/services" className="text-[#3B82F6] hover:underline transition-colors font-medium">
-                  All Engineering Services →
+                  All Services →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Projects & Special Labs */}
+          <div>
+            <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase">
+              Projects &amp; Tools
+            </div>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <Link href="/task-agents" className="text-[#10B981] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+                  <span>Task Bots OS</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/shorts-studio" className="text-[#38BDF8] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                  <span>AI Shorts Studio</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/#case-studies" className="hover:text-white transition-colors">
+                  Client Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/dashboard" className="hover:text-white transition-colors">
+                  Telemetry Console
+                </Link>
+              </li>
+              <li>
+                <Link href="/#estimator" className="hover:text-white transition-colors">
+                  ROI &amp; Cost Estimator
                 </Link>
               </li>
             </ul>
@@ -154,7 +190,7 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
         </div>
 
         {/* Bottom Copyright & Legal Links */}
-        <div className="mt-12 pt-6 border-t border-[#1E232E] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
+        <div className="mt-8 pt-5 border-t border-[#1E232E] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
           <div>
             © {currentYear} {BRAND_INFO.name}. All rights reserved. 100% client code ownership.
           </div>

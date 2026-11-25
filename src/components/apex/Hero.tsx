@@ -17,7 +17,7 @@ export default function Hero({
   onScrollToProcess,
 }: HeroProps) {
   return (
-    <section className="relative pt-36 sm:pt-44 md:pt-48 pb-20 md:pb-32 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
+    <section className="relative pt-28 sm:pt-32 md:pt-36 pb-12 sm:pb-16 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
       {/* Enhanced High-Visibility Background Architectural Banner */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -151,7 +151,7 @@ export default function Hero({
         </div>
 
         {/* 4 Core Metric Highlights */}
-        <div className="mt-16 pt-10 border-t border-[#232730] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-10 pt-8 border-t border-[#232730] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-5 bg-[#14171D]/90 border border-[#232730] rounded-sm">
             <div className="text-2xl font-bold text-[#F3F4F6]">72 Hours</div>
             <div className="text-sm font-semibold text-[#D1D5DB] mt-1.5">
@@ -194,7 +194,7 @@ export default function Hero({
         </div>
 
         {/* Technology Ecosystem Bar */}
-        <div className="mt-12 pt-8 border-t border-[#1E232E] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="mt-8 pt-6 border-t border-[#1E232E] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="text-xs text-[#6B7280] font-medium tracking-wide uppercase">
             TECHNOLOGY ECOSYSTEM &amp; PLATFORMS
           </div>
