@@ -1,210 +1,450 @@
 // scripts/daily-publisher.ts
-// Automated Daily Content Engine for Apex & Core
-// Generates:
-// 1. High-authority LinkedIn B2B Thought Leadership Post
-// 2. High-converting Pinterest Infographic Pin
-// 3. Featured Website Article / Diagnostic Tool Link
+// Autonomous Twice-Daily Content Engine for Apex & Core
+// Board ID: 236298380388072986 (AI Business Systems & Automation)
 
-import fs from 'fs';
-import path from 'path';
-
-export interface DailyContentDrop {
-  date: string;
+export interface SocialPostBundle {
+  slot: 'morning' | 'evening';
   theme: string;
   linkedin: {
-    title: string;
     comment: string;
-    linkUrl: string;
-    hashtags: string[];
+    title: string;
+    description: string;
+    url: string;
+    imageUrl: string;
   };
   pinterest: {
-    pinTitle: string;
-    pinDescription: string;
-    destinationUrl: string;
-    keywords: string[];
-    suggestedGraphicText: {
-      headline: string;
-      bullet1: string;
-      bullet2: string;
-      bullet3: string;
-      cta: string;
-    };
+    title: string;
+    description: string;
+    boardId: string;
+    sourceUrl: string;
+    imageUrl: string;
   };
-  websiteArticleSlug: string;
 }
 
-export const CONTENT_SCHEDULE: Record<number, DailyContentDrop> = {
+export const TWICE_DAILY_SCHEDULE: Record<number, { morning: SocialPostBundle; evening: SocialPostBundle }> = {
   // Sunday
   0: {
-    date: 'Sunday Special',
-    theme: 'After-Hours Patient Inquiry Recovery',
-    linkedin: {
-      title: 'The Hidden Cost of "Please Leave a Message" for Clinical Practices',
-      comment: `Over 62% of prospective patients hang up the moment a clinic phone routes to voicemail outside 9-to-5 hours.
+    morning: {
+      slot: 'morning',
+      theme: 'Weekend Clinic Inquiry Drop-offs',
+      linkedin: {
+        comment: `Over 62% of patient inquiries sent to healthcare clinics on weekends are lost to voicemail.
 
-Most don't call back on Monday. They tap the second clinic on Google Search.
+By Monday morning, over half of those callers have booked with another provider.
 
-At Apex & Core, we deployed sub-500ms autonomous voice agents for regional dental practices. 
-The system answers after-hours calls instantly, triages symptoms, and books confirmed slots directly into the practice calendar.
+At Apex & Core, our sub-500ms conversational AI telephony agent answers calls 24/7, triages symptoms, and confirms calendar appointments directly into the clinic's software.
 
-Result: An extra 4 to 7 high-value clinical bookings recovered every weekend.
+Benchmark your clinic's web booking and response latency:
+https://apex-core-eta.vercel.app/lab/audit
 
-You can audit your own website's booking speed and contact mechanics in 60 seconds with our free diagnostic agent:
-https://apex-core-eta.vercel.app/lab/audit`,
-      linkUrl: 'https://apex-core-eta.vercel.app/lab/audit',
-      hashtags: ['#HealthTech', '#AIvoice', '#ClinicAutomation', '#HealthcareOperations'],
-    },
-    pinterest: {
-      pinTitle: 'Why 62% of Clinic Patients Hang Up on Voicemail (And How to Fix It)',
-      pinDescription: 'Discover how sub-500ms conversational AI voice agents capture after-hours dental and medical appointments 24/7. Run a free clinic website audit today.',
-      destinationUrl: 'https://apex-core-eta.vercel.app/lab/audit',
-      keywords: ['medical clinic marketing', 'dental practice growth', 'front desk automation', 'ai voice assistant'],
-      suggestedGraphicText: {
-        headline: 'STOP LOSING AFTER-HOURS PATIENTS',
-        bullet1: '62% hang up on voicemail',
-        bullet2: 'Sub-500ms AI answers 24/7',
-        bullet3: 'Direct calendar synchronization',
-        cta: 'Run Free Clinic Audit at apex-core.com/lab/audit',
+#HealthcareAI #ClinicGrowth #VoiceTelephony #Automation #B2B`,
+        title: 'Why 62% of Clinic Patients Hang Up on Voicemail',
+        description: 'Discover how autonomous conversational AI voice agents capture after-hours appointments 24/7.',
+        url: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'Why 62% of Clinic Patients Hang Up on Voicemail (And How to Fix It)',
+        description: 'How autonomous AI voice telephony captures after-hours appointments 24/7. Run a free clinic website audit with Apex & Core.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
       },
     },
-    websiteArticleSlug: 'why-clinics-lose-after-hours-inquiries-ai-receptionist',
+    evening: {
+      slot: 'evening',
+      theme: 'Zero-Touch Calendar Synchronization',
+      linkedin: {
+        comment: `Front-desk burnout is real: the average medical receptionist spends 2.5 hours every day returning missed calls and rescheduling appointments.
+
+With autonomous calendar synchronization:
+• Patient calls are answered in under 500ms.
+• Slots are verified in real-time in Dentrix, Athena, or Google Calendar.
+• Immediate SMS confirmation is dispatched with intake forms.
+
+Free up your staff to care for patients in the clinic.
+
+Read our full clinical architecture breakdown:
+https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist
+
+#MedicalPractice #HealthcareOps #WorkflowAutomation #HealthTech`,
+        title: 'Eliminating Front-Desk Voicemail Burnout with AI',
+        description: 'How automated calendar synchronization restores 2.5 hours per day to clinical staff.',
+        url: 'https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist',
+        imageUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'Front-Desk Automation: Save 2.5 Hours Every Day (Infographic)',
+        description: 'Zero-touch appointment booking and calendar sync for medical practices and dental clinics. Explore the architecture at Apex & Core.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist',
+        imageUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
+      },
+    },
   },
 
   // Monday
   1: {
-    date: 'Monday Kickstart',
-    theme: 'The Sub-30-Second Speed-to-Lead Formula',
-    linkedin: {
-      title: 'If Your Sales Team Takes 1 Hour to Reply, You Lost the Lead',
-      comment: `Harvard Business Review showed that contacting a lead within 5 minutes makes you 391% more likely to close them.
+    morning: {
+      slot: 'morning',
+      theme: 'The Sub-30-Second Speed-to-Lead Rule',
+      linkedin: {
+        comment: `The Harvard Business Review proved it: contacting an inbound sales lead within 5 minutes makes you 391% more likely to close the deal.
 
-When an ad prospect submits an inquiry form, their interest decays exponentially every 60 seconds.
+If your team waits 2 hours, qualification rates drop by over 800%.
 
-We built an omnichannel speed-to-lead engine that triggers an immediate WhatsApp / SMS dialogue within 30 seconds of an ad click, qualifies project budget, and drops an auto-calendar booking link.
+Our ConvertOS engine deploys an automated WhatsApp & SMS qualifier within 30 seconds of an ad click, pre-qualifies project size, and locks in a calendar meeting.
 
-Stop wasting ad spend on slow manual follow-ups.
+Stop burning paid ad budget on slow manual follow-ups.
 
-Test your site's response latency with our free crawler:
-https://apex-core-eta.vercel.app/lab/audit`,
-      linkUrl: 'https://apex-core-eta.vercel.app/lab/audit',
-      hashtags: ['#SpeedToLead', '#SalesAutomation', '#WhatsAppBusiness', '#B2BGrowth'],
-    },
-    pinterest: {
-      pinTitle: 'The 30-Second Speed-to-Lead Checklist for B2B Sales',
-      pinDescription: 'How to automate immediate WhatsApp and SMS touchpoints when ad leads submit inquiries. Boost qualification rates by 391%.',
-      destinationUrl: 'https://apex-core-eta.vercel.app/lab/audit',
-      keywords: ['sales automation', 'lead generation tips', 'b2b marketing', 'crm workflows'],
-      suggestedGraphicText: {
-        headline: 'THE 30-SECOND LEAD FORMULA',
-        bullet1: '<15s Instant WhatsApp reachout',
-        bullet2: 'Automated qualification & BANT',
-        bullet3: 'Direct HubSpot / CRM sync',
-        cta: 'Audit Your Sales Response at apex-core.com',
+Test your website's response speed:
+https://apex-core-eta.vercel.app/lab/audit
+
+#SpeedToLead #SalesAcceleration #B2BMarketing #Automation`,
+        title: 'The Sub-30-Second Speed to Lead Blueprint',
+        description: 'Convert ad clicks into scheduled meetings before prospective clients leave your site.',
+        url: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'The 30-Second Speed to Lead Formula (B2B Infographic)',
+        description: 'Automate instant WhatsApp & SMS engagement within 30 seconds of an inquiry. Boost qualification rates by 391%.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
       },
     },
-    websiteArticleSlug: 'the-speed-to-lead-formula-under-30-second-conversion',
+    evening: {
+      slot: 'evening',
+      theme: 'CRM Bi-directional Sync',
+      linkedin: {
+        comment: `Most B2B lead generation pipelines break at the database boundary:
+- Leads trapped in Meta Ad Manager.
+- WhatsApp chats siloed on rep phones.
+- Outdated contact records in HubSpot or Salesforce.
+
+At Apex & Core, we engineer bi-directional CRM sync pipelines where every touchpoint, audio transcript, and deal status updates in real-time.
+
+Explore our CRM engineering blueprint:
+https://apex-core-eta.vercel.app/services/crm-database
+
+#CRM #HubSpot #Salesforce #DataPipelines #SystemsEngineering`,
+        title: 'Fixing the Broken CRM & Ad Lead Pipeline',
+        description: 'Bi-directional synchronization connecting ad forms, WhatsApp chats, and sales pipelines.',
+        url: 'https://apex-core-eta.vercel.app/services/crm-database',
+        imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'How to Connect Meta Ads, WhatsApp & CRM Automatically',
+        description: 'Stop losing leads between ad forms and your sales team. Build a 2-way CRM synchronization engine with Apex & Core.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/services/crm-database',
+        imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+      },
+    },
   },
 
   // Tuesday
   2: {
-    date: 'Tuesday Tech Insight',
-    theme: 'First-Party Server-Side Meta CAPI Attribution',
-    linkedin: {
-      title: 'Is Your Meta Ad Account Operating in the Dark?',
-      comment: `Standard browser pixels only track ~60% of real purchases due to iOS privacy restrictions and browser ad blockers.
+    morning: {
+      slot: 'morning',
+      theme: 'Server-Side Meta CAPI vs Client Pixels',
+      linkedin: {
+        comment: `Is your Meta ad account optimizing against incomplete data?
 
-When Meta's ad algorithm cannot observe which specific ad clicks generated revenue, your Customer Acquisition Cost (CAC) climbs.
+Between iOS privacy restrictions, ad blockers, and cookie expiration caps, browser pixels now miss up to 40% of conversion events.
 
-The solution is direct server-side Conversions API (CAPI):
-1. Server-to-server HTTP payload bypasses client ad blockers.
-2. When a deal closes 3 weeks later in your CRM, an offline conversion matches back to Meta.
-3. Ad spend shifts automatically to high-LTV buyers.
+Server-Side Conversions API (CAPI) connects your server directly to Meta:
+✓ 100% signal delivery bypassing browser blockers.
+✓ Offline CRM conversion matching weeks after the initial click.
+✓ Algorithm trains on high-LTV buyers instead of tire-kickers.
 
-Learn how we engineer attribution pipelines:
-https://apex-core-eta.vercel.app/services/attribution-engineering`,
-      linkUrl: 'https://apex-core-eta.vercel.app/services/attribution-engineering',
-      hashtags: ['#MetaAds', '#CAPI', '#MarketingAttribution', '#DataEngineering'],
-    },
-    pinterest: {
-      pinTitle: 'Meta Pixel vs Server-Side CAPI: What Every Business Owner Needs to Know',
-      pinDescription: 'Why client-side pixels fail and how first-party server-side tracking drops your customer acquisition cost by up to 44%.',
-      destinationUrl: 'https://apex-core-eta.vercel.app/services/attribution-engineering',
-      keywords: ['facebook ad tips', 'meta conversions api', 'roas optimization', 'marketing data'],
-      suggestedGraphicText: {
-        headline: 'FIX YOUR AD ATTRIBUTION',
-        bullet1: 'Client pixels miss 40% of data',
-        bullet2: 'Server-side CAPI bypasses ad blockers',
-        bullet3: 'Offline CRM deal matching',
-        cta: 'Read the Architecture Guide at apex-core.com',
+Learn how we engineer attribution infrastructure:
+https://apex-core-eta.vercel.app/services/attribution-engineering
+
+#MetaAds #CAPI #ROAS #PerformanceMarketing #AdAttribution`,
+        title: 'Why Server-Side Meta CAPI is Essential for B2B',
+        description: 'Bypass browser ad blockers and send verified offline CRM revenue data back to Meta.',
+        url: 'https://apex-core-eta.vercel.app/services/attribution-engineering',
+        imageUrl: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'Meta Pixel vs Server-Side CAPI: The Complete Comparison',
+        description: 'Why standard browser pixels lose 40% of your data and how server-side tracking lowers Customer Acquisition Cost.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/services/attribution-engineering',
+        imageUrl: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80',
       },
     },
-    websiteArticleSlug: 'closed-loop-meta-capi-attribution-guide',
+    evening: {
+      slot: 'evening',
+      theme: 'Attribution Engineering Guide',
+      linkedin: {
+        comment: `Attribution isn't just about analytics dashboards. It's about feeding the ad auction accurate revenue feedback.
+
+When your ad platform knows which keyword or creative generated a $25,000 contract, it automatically cuts spend on low-converting audiences.
+
+Read our complete architectural guide:
+https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide
+
+#DataEngineering #AdTech #CAC #ROASOptimization`,
+        title: 'Closed-Loop Ad Attribution Engineering Guide',
+        description: 'How server-to-server data pipelines connect ad spend directly to closed revenue.',
+        url: 'https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide',
+        imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'The Closed-Loop Ad Attribution Roadmap for Growth',
+        description: 'Connect paid ad clicks to closed CRM revenue. Explore the complete server-side attribution blueprint.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide',
+        imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+      },
+    },
   },
 
   // Wednesday
   3: {
-    date: 'Wednesday Diagnostic',
-    theme: '5 Flaws Silently Repelling High-Value Clients',
-    linkedin: {
-      title: '5 Subtle Website Flaws Costing You High-Ticket Contracts',
-      comment: `Most business websites don't fail because of bad products. They fail because of friction:
+    morning: {
+      slot: 'morning',
+      theme: '5 Website Mistakes Repelling Clients',
+      linkedin: {
+        comment: `5 subtle architectural mistakes that secretly destroy website conversion:
 
 1. Slow Mobile TTI (>2.5s bounce threshold)
-2. 7-field contact forms that scare mobile users away
-3. Missing 1-tap WhatsApp or Click-to-Call routing
-4. Generic stock photos instead of verified technical blueprints
+2. 7-field forms before letting a user ask a simple question
+3. No 1-tap WhatsApp or Click-to-Call button on mobile viewports
+4. Generic stock photos instead of real architectural proofs
 5. Missing security headers (HSTS, CSP) triggering browser warnings
 
-We turned these diagnostic checks into an autonomous scanner.
-Enter your URL and get a 100-point breakdown in 60 seconds:
-https://apex-core-eta.vercel.app/lab/audit`,
-      linkUrl: 'https://apex-core-eta.vercel.app/lab/audit',
-      hashtags: ['#WebDesign', '#ConversionRateOptimization', '#CRO', '#StartupTips'],
-    },
-    pinterest: {
-      pinTitle: '5 Website Mistakes That Repel High-Value Clients (Infographic)',
-      pinDescription: 'Is your business website leaking high-intent visitors? Check the 5 most common conversion bottlenecks and fix them.',
-      destinationUrl: 'https://apex-core-eta.vercel.app/lab/audit',
-      keywords: ['website optimization', 'conversion rate tips', 'web design for business', 'cro checklist'],
-      suggestedGraphicText: {
-        headline: '5 SILENT WEBSITE KILLERS',
-        bullet1: 'Slow mobile time-to-interactive',
-        bullet2: 'High-friction form fields',
-        bullet3: 'No 1-tap WhatsApp routing',
-        cta: 'Run 60s Free Audit at apex-core.com/lab/audit',
+We codified these checks into our free diagnostic crawler.
+Enter your URL and get an instant 100-point audit:
+https://apex-core-eta.vercel.app/lab/audit
+
+#CRO #WebDevelopment #UserExperience #BusinessGrowth`,
+        title: '5 Warning Signs Your Website Is Silently Repelling Clients',
+        description: 'Run our free 60-second diagnostic audit to detect conversion leaks on your site.',
+        url: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: '5 Mistakes That Kill Website Conversions (Infographic)',
+        description: 'Is your website silently leaking high-value leads? Check the 5 most common conversion bottlenecks.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
       },
     },
-    websiteArticleSlug: '5-signs-your-business-website-is-silently-repelling-clients',
+    evening: {
+      slot: 'evening',
+      theme: 'Engineering Journal Release',
+      linkedin: {
+        comment: `We just published a deep dive on our Engineering Journal:
+"5 Warning Signs Your Business Website Is Silently Repelling High-Value Clients"
+
+Read the full breakdown on page speed thresholds, mobile friction, and conversion-first engineering:
+https://apex-core-eta.vercel.app/blog/5-signs-your-business-website-is-silently-repelling-clients
+
+#WebEngineering #Nextjs #CRO #SoftwareArchitecture`,
+        title: '5 Signs Your Website Is Repelling Clients (Article)',
+        description: 'Read the in-depth architectural breakdown on Apex & Core Intelligence Journal.',
+        url: 'https://apex-core-eta.vercel.app/blog/5-signs-your-business-website-is-silently-repelling-clients',
+        imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'The High-Converting Website Architecture Blueprint',
+        description: 'How to design business web platforms for sub-second speeds and maximum lead conversion.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/blog/5-signs-your-business-website-is-silently-repelling-clients',
+        imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+      },
+    },
+  },
+
+  // Thursday
+  4: {
+    morning: {
+      slot: 'morning',
+      theme: 'Autonomous Document Processing for Commercial Operations',
+      linkedin: {
+        comment: `Processing commercial EPC specs, multi-page compliance filings, and supplier invoices by hand costs growing businesses 15+ hours per week per staff member.
+
+With multimodal OCR and strict schema validation:
+✓ Documents are ingested instantly via webhook or upload.
+✓ Structured JSON is extracted with field-level confidence scores.
+✓ Low-confidence fields route automatically to a human review queue.
+
+Explore the Apex DocuMatrix engine:
+https://apex-core-eta.vercel.app/lab
+
+#DocumentAI #OCR #EnterpriseAutomation #OperationsExcellence`,
+        title: 'Autonomous Document Processing for Commercial Operations',
+        description: 'Extract structured schemas from complex contracts, invoices, and EPC solar specs.',
+        url: 'https://apex-core-eta.vercel.app/lab',
+        imageUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'How to Automate Invoices & Contracts with AI (Infographic)',
+        description: 'Extract clean structured data from PDFs, invoices, and commercial contracts automatically with Apex & Core.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab',
+        imageUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80',
+      },
+    },
+    evening: {
+      slot: 'evening',
+      theme: 'Commercial Clean Energy Case Study',
+      linkedin: {
+        comment: `How SunPeak Commercial Infrastructure automated commercial solar qualification:
+- 44% reduction in lead qualification time.
+- Integrated roof-size and utility bill calculation.
+- Automated technical proposal dispatch within 4 minutes.
+
+Read the verified client case study:
+https://apex-core-eta.vercel.app/#case-studies
+
+#SolarEnergy #CleanTech #EPC #CommercialSolar #Automation`,
+        title: 'Commercial Solar EPC Automation Case Study',
+        description: 'How specialized automation cut commercial solar qualification time by 44%.',
+        url: 'https://apex-core-eta.vercel.app/#case-studies',
+        imageUrl: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'Commercial Solar EPC Lead Automation (Case Study)',
+        description: 'How commercial solar companies automate customer qualification and bill analysis.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/#case-studies',
+        imageUrl: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80',
+      },
+    },
+  },
+
+  // Friday
+  5: {
+    morning: {
+      slot: 'morning',
+      theme: 'Zero-Hallucination Customer Support Architecture',
+      linkedin: {
+        comment: `Why do generic chatbots fail in enterprise environments?
+Hallucinations. If an AI gives inaccurate pricing or false compliance guarantees, it's a liability.
+
+At Apex & Core, our SupportMesh OS enforces:
+1. Strict RAG over verified internal documents only.
+2. Mandatory citation metadata for every statement.
+3. Automatic escalation to human agents if confidence dips below 92%.
+
+Deploy support automation without brand risk:
+https://apex-core-eta.vercel.app/lab
+
+#CustomerSupport #EnterpriseAI #RAG #AIArchitecture`,
+        title: 'Deploying Enterprise AI Support Without Hallucinations',
+        description: 'How citation-grounded RAG architectures resolve tier-1 tickets safely.',
+        url: 'https://apex-core-eta.vercel.app/lab',
+        imageUrl: 'https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'How to Build an AI Customer Support Agent (Without Hallucinations)',
+        description: 'Enterprise guide to knowledge-grounded support agents with automated human escalation.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab',
+        imageUrl: 'https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=800&q=80',
+      },
+    },
+    evening: {
+      slot: 'evening',
+      theme: 'Weekend Preparedness for B2B Operations',
+      linkedin: {
+        comment: `Going into the weekend:
+How many calls, inquiries, and ad form submissions will hit your business between Friday 6 PM and Monday 8 AM?
+
+If your systems are offline, your acquisition cost spikes.
+
+Run a free scan on your website to ensure your after-hours capture mechanisms are active:
+https://apex-core-eta.vercel.app/lab/audit
+
+#WeekendGrowth #BusinessOperations #AItelephony #ApexCore`,
+        title: 'Prepare Your Business Systems for the Weekend',
+        description: 'Audit your after-hours capture mechanics with the Apex & Core Diagnostic Agent.',
+        url: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'Weekend Lead Capture Checklist for Business Owners',
+        description: 'How to capture and qualify weekend inquiries automatically without staff on duty.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+      },
+    },
+  },
+
+  // Saturday
+  6: {
+    morning: {
+      slot: 'morning',
+      theme: 'Weekend Special: Capture 30% More Weekend Inquiries',
+      linkedin: {
+        comment: `Weekend inquiries have the highest intent of any commercial traffic: buyers have time to research and are actively comparing solutions.
+
+If your website forces them to fill a form and wait for Monday, you forfeit 30% of your potential pipeline.
+
+With an autonomous front desk:
+✓ Inquiries answered in seconds.
+✓ Calendars booked automatically.
+✓ CRM updated in real-time.
+
+Test your website for free right now:
+https://apex-core-eta.vercel.app/lab/audit
+
+#WeekendSpecial #AIautomation #BusinessIntelligence #CRO`,
+        title: 'Capture 30% More Weekend Business Inquiries',
+        description: 'Never miss an after-hours patient or customer inquiry with autonomous front-desk agents.',
+        url: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: 'How to Capture Weekend Leads on Autopilot (Checklist)',
+        description: 'Capture 30% more weekend patient and client inquiries with zero staff overtime. Try Apex & Core.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab/audit',
+        imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+      },
+    },
+    evening: {
+      slot: 'evening',
+      theme: 'Weekly Systems Retrospective',
+      linkedin: {
+        comment: `The businesses winning in 2026 aren't hiring more front-desk staff to handle volume. They are deploying autonomous systems to handle repetitive triage, so their teams can focus on high-value client delivery.
+
+Explore our 6 flagship autonomous production engines:
+https://apex-core-eta.vercel.app/lab
+
+#AIengines #EnterpriseSoftware #AutonomousOperations #ApexCore`,
+        title: 'The Six Autonomous Engines of Modern Business',
+        description: 'Explore the full catalog of autonomous business systems in the Apex AI Solutions Lab.',
+        url: 'https://apex-core-eta.vercel.app/lab',
+        imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+      },
+      pinterest: {
+        title: '6 AI Engines That Transform Business Operations (Guide)',
+        description: 'Explore 6 production AI engines for voice telephony, speed-to-lead, document OCR, and revenue intelligence.',
+        boardId: '236298380388072986',
+        sourceUrl: 'https://apex-core-eta.vercel.app/lab',
+        imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+      },
+    },
   },
 };
 
-export function getTodayContent(): DailyContentDrop {
+export function getPostBundle(slot?: 'morning' | 'evening'): SocialPostBundle {
   const day = new Date().getDay();
-  return CONTENT_SCHEDULE[day] || CONTENT_SCHEDULE[1];
-}
-
-// CLI direct run support: node scripts/daily-publisher.ts
-if (require.main === module) {
-  const todayDrop = getTodayContent();
-  console.log('=== APEX & CORE DAILY AUTOMATION PAYLOAD ===');
-  console.log('Date/Day:', todayDrop.date);
-  console.log('Theme:', todayDrop.theme);
-  console.log('\n--- LINKEDIN PAYLOAD ---');
-  console.log('Comment:\n' + todayDrop.linkedin.comment);
-  console.log('Hashtags:', todayDrop.linkedin.hashtags.join(' '));
-  console.log('\n--- PINTEREST PAYLOAD ---');
-  console.log('Title:', todayDrop.pinterest.pinTitle);
-  console.log('Description:', todayDrop.pinterest.pinDescription);
-  console.log('Link:', todayDrop.pinterest.destinationUrl);
-  console.log('Visual Text:', JSON.stringify(todayDrop.pinterest.suggestedGraphicText, null, 2));
-
-  // Save to disk for review
-  const outDir = path.join(process.cwd(), 'data', 'daily-drops');
-  if (!fs.existsSync(outDir)) {
-    fs.mkdirSync(outDir, { recursive: true });
+  const scheduleForDay = TWICE_DAILY_SCHEDULE[day] || TWICE_DAILY_SCHEDULE[1];
+  
+  if (slot) {
+    return scheduleForDay[slot];
   }
-  const dateStr = new Date().toISOString().split('T')[0];
-  const outFile = path.join(outDir, `${dateStr}.json`);
-  fs.writeFileSync(outFile, JSON.stringify(todayDrop, null, 2));
-  console.log(`\n✓ Saved daily drop to: ${outFile}`);
+
+  // Determine slot based on current hour
+  const currentHour = new Date().getHours();
+  return currentHour < 14 ? scheduleForDay.morning : scheduleForDay.evening;
 }
