@@ -61,10 +61,10 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Scroll detection for compact header
+  // Scroll detection for compact header and top bars hiding
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 15);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -81,48 +81,57 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200">
-      {/* 0. CONTINUOUS SCROLLING ANNOUNCEMENT MARQUEE BAR */}
-      <AnnouncementBar onOpenConsultationModal={onOpenConsultationModal} />
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      {/* 0 & 1: TOP ANNOUNCEMENT MARQUEE & UTILITY STATUS BARS (hides when scrolling down from top) */}
+      <div
+        className={`transition-all duration-300 ease-in-out overflow-hidden ${
+          isScrolled
+            ? 'max-h-0 opacity-0 pointer-events-none -translate-y-2'
+            : 'max-h-28 opacity-100 translate-y-0'
+        }`}
+      >
+        {/* 0. CONTINUOUS SCROLLING ANNOUNCEMENT MARQUEE BAR */}
+        <AnnouncementBar onOpenConsultationModal={onOpenConsultationModal} />
 
-      {/* 1. TOP UTILITY STATUS STRIP (Precision 32px height) */}
-      <div className="hidden lg:block bg-[#090B0E] border-b border-[#1E232E] text-xs text-[#9CA3AF] py-1.5 font-sans">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Left: Operational Status */}
-          <div className="flex items-center gap-4 text-[11px]">
-            <span className="flex items-center gap-1.5 text-[#D1D5DB]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-              <span>Production Systems Operational</span>
-            </span>
-            <span className="text-[#333945]">|</span>
-            <span className="text-[#9CA3AF]">SLA: Sub-480ms Telemetry Response</span>
-            <span className="text-[#333945]">|</span>
-            <span className="text-[#9CA3AF]">SOC2 &amp; HIPAA Baseline</span>
-          </div>
+        {/* 1. TOP UTILITY STATUS STRIP (Precision 32px height) */}
+        <div className="hidden lg:block bg-[#090B0E] border-b border-[#1E232E] text-xs text-[#9CA3AF] py-1.5 font-sans">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            {/* Left: Operational Status */}
+            <div className="flex items-center gap-4 text-[11px]">
+              <span className="flex items-center gap-1.5 text-[#D1D5DB]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                <span>Production Systems Operational</span>
+              </span>
+              <span className="text-[#333945]">|</span>
+              <span className="text-[#9CA3AF]">SLA: Sub-480ms Telemetry Response</span>
+              <span className="text-[#333945]">|</span>
+              <span className="text-[#9CA3AF]">SOC2 &amp; HIPAA Baseline</span>
+            </div>
 
-          {/* Right: Operational Governance & Telemetry Links */}
-          <div className="flex items-center gap-4 text-[11px]">
-            <Link
-              href="/contract"
-              className="hover:text-white transition-colors"
-            >
-              Client SOW Standard
-            </Link>
-            <span className="text-[#333945]">|</span>
-            <Link
-              href="/terms"
-              className="hover:text-white transition-colors"
-            >
-              Terms of Engagement
-            </Link>
-            <span className="text-[#333945]">|</span>
-            <Link
-              href="/dashboard"
-              className="text-[#60A5FA] hover:underline flex items-center gap-1"
-            >
-              <span>Telemetry Console</span>
-              <ExternalLink className="w-2.5 h-2.5" />
-            </Link>
+            {/* Right: Operational Governance & Telemetry Links */}
+            <div className="flex items-center gap-4 text-[11px]">
+              <Link
+                href="/contract"
+                className="hover:text-white transition-colors"
+              >
+                Client SOW Standard
+              </Link>
+              <span className="text-[#333945]">|</span>
+              <Link
+                href="/terms"
+                className="hover:text-white transition-colors"
+              >
+                Terms of Engagement
+              </Link>
+              <span className="text-[#333945]">|</span>
+              <Link
+                href="/dashboard"
+                className="text-[#60A5FA] hover:underline flex items-center gap-1"
+              >
+                <span>Telemetry Console</span>
+                <ExternalLink className="w-2.5 h-2.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
