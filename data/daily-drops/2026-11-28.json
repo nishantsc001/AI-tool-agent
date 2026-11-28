@@ -1,0 +1,34 @@
+{
+  "date": "Sunday Special",
+  "theme": "After-Hours Patient Inquiry Recovery",
+  "linkedin": {
+    "title": "The Hidden Cost of \"Please Leave a Message\" for Clinical Practices",
+    "comment": "Over 62% of prospective patients hang up the moment a clinic phone routes to voicemail outside 9-to-5 hours.\n\nMost don't call back on Monday. They tap the second clinic on Google Search.\n\nAt Apex & Core, we deployed sub-500ms autonomous voice agents for regional dental practices. \nThe system answers after-hours calls instantly, triages symptoms, and books confirmed slots directly into the practice calendar.\n\nResult: An extra 4 to 7 high-value clinical bookings recovered every weekend.\n\nYou can audit your own website's booking speed and contact mechanics in 60 seconds with our free diagnostic agent:\nhttps://apex-core-eta.vercel.app/lab/audit",
+    "linkUrl": "https://apex-core-eta.vercel.app/lab/audit",
+    "hashtags": [
+      "#HealthTech",
+      "#AIvoice",
+      "#ClinicAutomation",
+      "#HealthcareOperations"
+    ]
+  },
+  "pinterest": {
+    "pinTitle": "Why 62% of Clinic Patients Hang Up on Voicemail (And How to Fix It)",
+    "pinDescription": "Discover how sub-500ms conversational AI voice agents capture after-hours dental and medical appointments 24/7. Run a free clinic website audit today.",
+    "destinationUrl": "https://apex-core-eta.vercel.app/lab/audit",
+    "keywords": [
+      "medical clinic marketing",
+      "dental practice growth",
+      "front desk automation",
+      "ai voice assistant"
+    ],
+    "suggestedGraphicText": {
+      "headline": "STOP LOSING AFTER-HOURS PATIENTS",
+      "bullet1": "62% hang up on voicemail",
+      "bullet2": "Sub-500ms AI answers 24/7",
+      "bullet3": "Direct calendar synchronization",
+      "cta": "Run Free Clinic Audit at apex-core.com/lab/audit"
+    }
+  },
+  "websiteArticleSlug": "why-clinics-lose-after-hours-inquiries-ai-receptionist"
+}
