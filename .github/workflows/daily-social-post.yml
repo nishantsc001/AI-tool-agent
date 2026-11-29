@@ -39,6 +39,7 @@ jobs:
 
       - name: Execute Autonomous Social Dispatcher
         env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           ZAPIER_WEBHOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL }}
         run: |
           SLOT_ARG="${{ github.event.inputs.slot }}"

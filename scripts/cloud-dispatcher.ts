@@ -39,13 +39,13 @@ async function dispatchCloudPost() {
   console.log(`Destination: ${bundle.pinterest.sourceUrl}`);
   console.log(`Image: ${bundle.pinterest.imageUrl}`);
 
-  // 2. Dispatch to Zapier Webhook if configured in GitHub Secrets
-  const zapierWebhookUrl = process.env.ZAPIER_WEBHOOK_URL;
+  // 2. Dispatch to Make.com or Zapier Webhook if configured in GitHub Secrets / env
+  const webhookUrl = process.env.MAKE_WEBHOOK_URL || process.env.ZAPIER_WEBHOOK_URL || process.env.WEBHOOK_URL;
 
-  if (zapierWebhookUrl && zapierWebhookUrl.startsWith('http')) {
-    console.log(`\nDispatching payload to Zapier Webhook...`);
+  if (webhookUrl && webhookUrl.startsWith('http')) {
+    console.log(`\nDispatching payload to Webhook (${webhookUrl.includes('make.com') ? 'Make.com' : 'Zapier'})...`);
     try {
-      const response = await fetch(zapierWebhookUrl, {
+      const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
