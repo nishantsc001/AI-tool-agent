@@ -1,0 +1,21 @@
+{
+  "istTimestamp": "2026-11-29T19:08:46.271Z",
+  "bundle": {
+    "slot": "evening",
+    "theme": "Zero-Touch Calendar Synchronization",
+    "linkedin": {
+      "comment": "Front-desk burnout is real: the average medical receptionist spends 2.5 hours every day returning missed calls and rescheduling appointments.\n\nWith autonomous calendar synchronization:\n• Patient calls are answered in under 500ms.\n• Slots are verified in real-time in Dentrix, Athena, or Google Calendar.\n• Immediate SMS confirmation is dispatched with intake forms.\n\nFree up your staff to care for patients in the clinic.\n\nRead our full clinical architecture breakdown:\nhttps://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist\n\n#MedicalPractice #HealthcareOps #WorkflowAutomation #HealthTech",
+      "title": "Eliminating Front-Desk Voicemail Burnout with AI",
+      "description": "How automated calendar synchronization restores 2.5 hours per day to clinical staff.",
+      "url": "https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+    },
+    "pinterest": {
+      "title": "Front-Desk Automation: Save 2.5 Hours Every Day (Infographic)",
+      "description": "Zero-touch appointment booking and calendar sync for medical practices and dental clinics. Explore the architecture at Apex & Core.",
+      "boardId": "236298380388072986",
+      "sourceUrl": "https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+    }
+  }
+}
