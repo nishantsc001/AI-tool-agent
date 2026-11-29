@@ -1,0 +1,21 @@
+{
+  "istTimestamp": "2026-11-29T00:02:59.019Z",
+  "bundle": {
+    "slot": "morning",
+    "theme": "Weekend Clinic Inquiry Drop-offs",
+    "linkedin": {
+      "comment": "Over 62% of patient inquiries sent to healthcare clinics on weekends are lost to voicemail.\n\nBy Monday morning, over half of those callers have booked with another provider.\n\nAt Apex & Core, our sub-500ms conversational AI telephony agent answers calls 24/7, triages symptoms, and confirms calendar appointments directly into the clinic's software.\n\nBenchmark your clinic's web booking and response latency:\nhttps://apex-core-eta.vercel.app/lab/audit\n\n#HealthcareAI #ClinicGrowth #VoiceTelephony #Automation #B2B",
+      "title": "Why 62% of Clinic Patients Hang Up on Voicemail",
+      "description": "Discover how autonomous conversational AI voice agents capture after-hours appointments 24/7.",
+      "url": "https://apex-core-eta.vercel.app/lab/audit",
+      "imageUrl": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+    },
+    "pinterest": {
+      "title": "Why 62% of Clinic Patients Hang Up on Voicemail (And How to Fix It)",
+      "description": "How autonomous AI voice telephony captures after-hours appointments 24/7. Run a free clinic website audit with Apex & Core.",
+      "boardId": "236298380388072986",
+      "sourceUrl": "https://apex-core-eta.vercel.app/lab/audit",
+      "imageUrl": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+name: Twice-Daily Autonomous Social Broadcast (LinkedIn & Pinterest)
+
+on:
+  schedule:
+    # 09:00 AM IST (03:30 UTC)
+    - cron: '30 3 * * *'
+    # 06:00 PM IST (12:30 UTC)
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Broadcast Slot to Publish'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+          - 'auto'
+          - 'morning'
+          - 'evening'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-social-broadcast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm install --ignore-scripts
+
+      - name: Execute Autonomous Social Dispatcher
+        env:
+          ZAPIER_WEBHOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL }}
+        run: |
+          SLOT_ARG="${{ github.event.inputs.slot }}"
+          if [ "$SLOT_ARG" = "auto" ] || [ -z "$SLOT_ARG" ]; then
+            npx tsx scripts/cloud-dispatcher.ts
+          else
+            npx tsx scripts/cloud-dispatcher.ts "$SLOT_ARG"
+          fi
+
+      - name: Commit Cloud Dispatch Logs
+        run: |
+          git config --global user.name "Apex Cloud Automation"
+          git config --global user.email "automation@apexcore.io"
+          git add data/cloud-dispatches/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(auto): record autonomous cloud social dispatch [skip ci]"
+            git push origin main || true
+          fi
