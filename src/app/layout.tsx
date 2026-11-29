@@ -49,7 +49,7 @@ const jsonLd = {
   "url": "https://apexcore.systems",
   "description":
     "Authoritative technical engineering consultancy diagnosing operational bottlenecks and deploying durable digital architectures.",
-  "telephone": "+1-838-203-7844",
+  "telephone": "+1-650-491-3377",
   "email": "nishantsc0@proton.me",
   "address": {
     "@type": "PostalAddress",

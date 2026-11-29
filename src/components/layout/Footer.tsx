@@ -75,11 +75,11 @@ export default function Footer() {
                   US Direct Telephony Line:
                 </span>
                 <a
-                  href="tel:+18382037844"
+                  href="tel:+16504913377"
                   className="text-slate-200 hover:text-emerald-400 transition-colors flex items-center gap-2 font-mono"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>+1 (838) 203-7844</span>
+                  <span>+1 (650) 491-3377</span>
                 </a>
               </li>
 

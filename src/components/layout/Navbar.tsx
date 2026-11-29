@@ -226,7 +226,7 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
 
                   {/* Direct Contact strip inside menu */}
                   <div className="pt-2 mt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400 px-1">
-                    <span>US Line: <a href="tel:+18382037844" className="text-slate-300 hover:text-white font-mono">+1 (838) 203-7844</a></span>
+                    <span>US Line: <a href="tel:+16504913377" className="text-slate-300 hover:text-white font-mono">+1 (650) 491-3377</a></span>
                     <a
                       href="https://wa.me/918825122097"
                       target="_blank"

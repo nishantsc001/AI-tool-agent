@@ -1,0 +1,83 @@
+// scripts/export-google-sheets.ts
+import { TWICE_DAILY_SCHEDULE, SocialPostBundle } from './daily-publisher';
+import fs from 'fs';
+
+interface ExportRow {
+  slot: string;
+  theme: string;
+  linkedinComment: string;
+  linkedinTitle: string;
+  websiteUrl: string;
+  pinterestTitle: string;
+  pinterestDescription: string;
+  pinterestImageUrl: string;
+  pinterestBoardId: string;
+}
+
+const allPosts: ExportRow[] = [];
+
+for (let day = 0; day <= 6; day++) {
+  const daySchedule = TWICE_DAILY_SCHEDULE[day];
+  if (!daySchedule) continue;
+  (['morning', 'evening'] as const).forEach((slot) => {
+    const b = daySchedule[slot];
+    allPosts.push({
+      slot: b.slot,
+      theme: b.theme,
+      linkedinComment: b.linkedin.comment,
+      linkedinTitle: b.linkedin.title,
+      websiteUrl: b.linkedin.url,
+      pinterestTitle: b.pinterest.title,
+      pinterestDescription: b.pinterest.description,
+      pinterestImageUrl: b.pinterest.imageUrl,
+      pinterestBoardId: b.pinterest.boardId,
+    });
+  });
+}
+
+// Write JSON for easy embedding into Google Apps Script
+fs.writeFileSync('scripts/google_apps_script.js', `// Google Apps Script for Autonomous Social Posting
+// Automatically adds the next post to 'Live_Queue' twice a day (9:00 AM & 6:00 PM IST)
+
+const POSTS_LIBRARY = ${JSON.stringify(allPosts, null, 2)};
+
+function publishNextSocialPost() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let liveSheet = ss.getSheetByName('Live_Queue');
+  if (!liveSheet) {
+    liveSheet = ss.insertSheet('Live_Queue');
+    liveSheet.appendRow([
+      'Slot', 'Theme', 'LinkedIn_Comment', 'LinkedIn_Title', 'Website_URL',
+      'Pinterest_Title', 'Pinterest_Description', 'Pinterest_Image_URL', 'Pinterest_Board_ID'
+    ]);
+  }
+
+  // Get current pointer index from Script Properties
+  const props = PropertiesService.getScriptProperties();
+  let currentIndex = parseInt(props.getProperty('POST_INDEX') || '0', 10);
+  if (currentIndex >= POSTS_LIBRARY.length) {
+    currentIndex = 0; // Rotate continuously
+  }
+
+  const post = POSTS_LIBRARY[currentIndex];
+
+  // Append new row -> Triggers Zapier free tier immediately!
+  liveSheet.appendRow([
+    post.slot,
+    post.theme,
+    post.linkedinComment,
+    post.linkedinTitle,
+    post.websiteUrl,
+    post.pinterestTitle,
+    post.pinterestDescription,
+    post.pinterestImageUrl,
+    post.pinterestBoardId
+  ]);
+
+  // Advance pointer to the next post
+  props.setProperty('POST_INDEX', (currentIndex + 1).toString());
+  Logger.log('Successfully published post index: ' + currentIndex + ' (' + post.theme + ')');
+}
+`);
+
+console.log('Generated scripts/google_apps_script.js successfully with', allPosts.length, 'posts.');

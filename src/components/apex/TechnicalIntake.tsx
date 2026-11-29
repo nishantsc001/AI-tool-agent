@@ -94,7 +94,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
     {
       city: 'US Client Desk',
       tag: 'Telephony Operations',
-      address: '+1 (838) 203-7844',
+      address: '+1 (650) 491-3377',
       region: 'North America Advisory & Support',
       imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
     },

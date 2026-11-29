@@ -120,11 +120,11 @@ export default function CustomerIntakeSection() {
                     US Telephony &amp; Voice Desk
                   </span>
                   <a
-                    href="tel:+18382037844"
+                    href="tel:+16504913377"
                     className="text-white hover:text-emerald-400 font-mono font-bold transition-colors flex items-center gap-2 text-sm"
                   >
                     <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>+1 (838) 203-7844</span>
+                    <span>+1 (650) 491-3377</span>
                   </a>
                 </div>
 

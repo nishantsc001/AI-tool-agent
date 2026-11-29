@@ -175,8 +175,8 @@ export default function BookDemoModal({ isOpen, onClose, defaultIndustry }: Book
               <div className="pt-2 border-t border-white/10 text-center text-[11px] text-slate-400 space-y-1">
                 <span>Prefer direct human contact?</span>
                 <div className="flex flex-wrap items-center justify-center gap-3 text-slate-300 font-mono text-[11px]">
-                  <a href="tel:+18382037844" className="hover:text-sky-400 transition-colors">
-                    US: +1 (838) 203-7844
+                  <a href="tel:+16504913377" className="hover:text-sky-400 transition-colors">
+                    US: +1 (650) 491-3377
                   </a>
                   <span className="text-slate-600">•</span>
                   <a href="https://wa.me/918825122097" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">

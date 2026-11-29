@@ -92,8 +92,8 @@ export const BRAND_INFO = {
   tagline: "Durable digital systems engineered for modern business.",
   description:
     "We are a digital engineering and technical advisory consultancy. We design and build modern web platforms, autonomous customer voice systems, and integrated data pipelines that eliminate operational friction and accelerate growth.",
-  phone: "+1 (838) 203-7844",
-  phoneDisplay: "+1 (838) 203-7844",
+  phone: "+1 (650) 491-3377",
+  phoneDisplay: "+1 (650) 491-3377",
   email: "nishantsc0@proton.me",
   whatsapp: "918825122097",
   whatsappDisplay: "+91-8825122097",
