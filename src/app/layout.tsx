@@ -22,20 +22,36 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Apex & Core | Systems Engineering & Advisory",
+  metadataBase: new URL('https://apex-core-eta.vercel.app'),
+  title: {
+    default: "Apex & Core | Intelligent Systems & Software Engineering",
+    template: "%s | Apex & Core",
+  },
   description:
-    "Engineering durable digital operations. We audit before we build. Institutional technical consultancy for custom headless platforms, sub-480ms autonomous voice telephony, and deep CRM database orchestration.",
+    "We build AI-powered automation, intelligent voice agents, and custom software solutions that help modern businesses simplify operations and scale efficiently.",
   keywords: [
-    "Systems Engineering",
-    "Technical Advisory",
-    "Autonomous Voice Telephony",
-    "Headless Architecture",
-    "CRM Orchestration",
-    "Closed-Loop Attribution",
-    "Feasibility Audit",
-    "Apex & Core Systems",
+    "AI Voice Agents",
+    "AI Receptionist",
+    "AI Business Automation",
+    "CRM System Integrations",
+    "Custom Software Development",
+    "Data Engineering",
+    "Apex & Core",
   ],
-  authors: [{ name: "Apex & Core Systems Engineering Group" }],
+  authors: [{ name: "Apex & Core Software Engineering" }],
+  openGraph: {
+    title: "Apex & Core | Engineering Intelligent Systems for Modern Businesses",
+    description: "AI Voice Agents, Business Automation, CRM Integrations, and Custom Software tailored for US businesses.",
+    url: "https://apex-core-eta.vercel.app",
+    siteName: "Apex & Core",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Apex & Core | Engineering Intelligent Systems",
+    description: "AI-powered automation, voice receptionists, and custom software solutions for modern businesses.",
+  },
   icons: {
     icon: "/favicon.ico",
   },

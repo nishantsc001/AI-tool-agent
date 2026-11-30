@@ -322,3 +322,329 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
 ];
+
+export interface CoreServiceItem {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  shortDescription: string;
+  fullDescription: string;
+  iconName: string;
+  href: string;
+  problemsSolved: string[];
+  capabilities: string[];
+  howItWorks: { step: string; title: string; description: string }[];
+  techStack: string[];
+  caseStudyHighlight: string;
+  faqs: { question: string; answer: string }[];
+}
+
+export const CORE_SERVICES: CoreServiceItem[] = [
+  {
+    id: "ai-voice-agents",
+    slug: "ai-voice-agents",
+    title: "AI Voice Agents",
+    category: "Intelligent Telephony",
+    shortDescription: "Intelligent voice agents that handle customer calls, enquiries, appointment requests and business communication.",
+    fullDescription: "Deploy sub-500ms conversational AI voice agents capable of answering inbound calls, scheduling appointments, qualifying leads, and transferring urgent calls 24/7 without delays.",
+    iconName: "PhoneCall",
+    href: "/services/ai-voice-agents",
+    problemsSolved: [
+      "Over 60% of after-hours and weekend callers hang up on voicemail and call competitors.",
+      "Front-desk staff spend 2.5+ hours daily answering repetitive FAQs and scheduling bookings.",
+      "Inbound web inquiries take hours to receive a callback, dropping qualification rates by 800%."
+    ],
+    capabilities: [
+      "24/7 Inbound Call Answering & After-Hours Triage",
+      "Instant Calendar Scheduling (Google, Outlook, Dentrix, Athena)",
+      "Sub-45s Speed-to-Lead Outbound Qualification Calls",
+      "Warm Transfers to Human Staff on High-Priority Cases",
+      "Automated Post-Call SMS Summaries & CRM Ingestion"
+    ],
+    howItWorks: [
+      { step: "01", title: "SIP / Number Connection", description: "Forward your existing business phone number or provision dedicated local/toll-free US numbers." },
+      { step: "02", title: "Custom Knowledge Protocol", description: "We train the agent on your operational protocols, service pricing, scheduling rules, and FAQs." },
+      { step: "03", title: "CRM & Calendar Sync", description: "Connect directly to your scheduling software and CRM to read live availability and lock bookings." },
+      { step: "04", title: "Go-Live & Quality Assurance", description: "Sub-500ms response testing, human escalation workflows, and live transcript review." }
+    ],
+    techStack: ["Neural Speech Synthesis", "SIP Telephony", "Twilio / Telnyx", "WebSockets", "CRM Webhooks"],
+    caseStudyHighlight: "Reduced missed patient calls to <0.5% and captured $71.4k in monthly surgical pipeline for a multi-location dental practice.",
+    faqs: [
+      { question: "How natural does the AI voice sound?", answer: "Our agents utilize low-latency neural voice models that support natural interruptions, pauses, and tone modulation. Most callers interact seamlessly as they would with a human receptionist." },
+      { question: "Can it transfer calls to my on-call staff?", answer: "Yes. When a caller reports an emergency or requests a specific team member, the agent executes an immediate warm or blind transfer to your chosen phone number." },
+      { question: "Does it work with my existing phone number?", answer: "Yes. You simply set a conditional call forwarding rule on your existing carrier (e.g., when busy or unanswered after 3 rings) to route to the AI agent." }
+    ]
+  },
+  {
+    id: "business-automation",
+    slug: "business-automation",
+    title: "AI Business Automation",
+    category: "Workflow Engineering",
+    shortDescription: "Automate repetitive workflows, business processes and operational tasks using intelligent systems.",
+    fullDescription: "Eliminate administrative bottlenecks by implementing end-to-end intelligent automation that handles documents, extracts data, updates records, and routes approvals with zero human friction.",
+    iconName: "Cpu",
+    href: "/services/business-automation",
+    problemsSolved: [
+      "Staff waste 15-20 hours every week manually copying data across disparate software tools.",
+      "Customer onboarding forms and PDF invoices sit unprocessed in inbox queues.",
+      "Manual human handoffs cause operational delays, lost documents, and compliance errors."
+    ],
+    capabilities: [
+      "Autonomous Multi-Agent Task Execution",
+      "Intelligent Document & Invoice Parsing (PDF, Scan, CSV)",
+      "Speed-to-Lead WhatsApp, SMS & Email Auto-Response",
+      "Automated Client Onboarding & Contract Generation",
+      "Exception Handling & Slack/Teams Alert Dispatch"
+    ],
+    howItWorks: [
+      { step: "01", title: "Workflow Audit", description: "Identify time-sink manual tasks, repetitive data entry, and software silo boundaries." },
+      { step: "02", title: "Pipeline Architecture", description: "Design fault-tolerant event streams with validation checks, fallbacks, and retry policies." },
+      { step: "03", title: "System Orchestration", description: "Integrate APIs, webhooks, and AI reasoning models to process data autonomously." },
+      { step: "04", title: "Telemetry & Handover", description: "Deploy automated monitoring with audit logging, alerting, and staff training runbooks." }
+    ],
+    techStack: ["Node.js / Python", "Event-Driven Queues", "OCR & LLM Extraction", "Webhook Gateways", "PostgreSQL"],
+    caseStudyHighlight: "Automated 800+ monthly supplier invoices for a regional enterprise, cutting processing time from 4 days to 40 seconds.",
+    faqs: [
+      { question: "What happens if an unexpected document format arrives?", answer: "Our pipelines implement strict anomaly detection: standard documents process automatically, while unrecognized exceptions are flagged directly to your team with full context." },
+      { question: "Do we need to replace our current software?", answer: "No. We build integrations that connect into your existing ERP, accounting, and communication tools." }
+    ]
+  },
+  {
+    id: "crm-integrations",
+    slug: "crm-integrations",
+    title: "CRM & System Integrations",
+    category: "Data Systems",
+    shortDescription: "Connect your existing business applications, automate data workflows and create seamless operational systems.",
+    fullDescription: "Unify your CRM, marketing ads, internal databases, and communications into a synchronized, real-time ecosystem with zero data loss and automated deal stage progression.",
+    iconName: "Database",
+    href: "/services/crm-integrations",
+    problemsSolved: [
+      "Customer records are fragmented across ad portals, email inboxes, spreadsheets, and CRMs.",
+      "Sales reps forget to update deal stages, resulting in broken forecasts and neglected leads.",
+      "Ad bidding algorithms receive no offline conversion signals, wasting marketing spend."
+    ],
+    capabilities: [
+      "Bidirectional CRM Sync (HubSpot, Salesforce, Dentrix, Zoho)",
+      "Server-to-Server Meta CAPI & Google Ads Conversion Tracking",
+      "Automated Lead Enrichment & Scoring",
+      "Dormant Lead & Client Reactivation Sequences",
+      "Idempotent Data Pipelines with Zero Duplicate Records"
+    ],
+    howItWorks: [
+      { step: "01", title: "Schema Mapping", description: "Map custom fields, lifecycle stages, and identity resolution rules across all tools." },
+      { step: "02", title: "Webhook & API Wiring", description: "Engineer secure, bidirectional synchronization pipelines with queuing to prevent rate limits." },
+      { step: "03", title: "Server-Side Attribution", description: "Connect deal revenue back to ad channels to train algorithms on real profit." },
+      { step: "04", title: "Testing & Monitoring", description: "Rigorous staging data reconciliation ensuring 100% data consistency." }
+    ],
+    techStack: ["Salesforce REST API", "HubSpot SDK", "Meta Conversions API", "Google Ads API", "Redis"],
+    caseStudyHighlight: "Reduced customer acquisition costs by 44% for a commercial solar developer by feeding verified deal revenue back into Meta CAPI.",
+    faqs: [
+      { question: "Can you fix broken existing Zapier or Make setups?", answer: "Yes. We often audit and replace fragile no-code chains with robust, server-grade webhook pipelines that never break or drop leads." },
+      { question: "How do you handle privacy and compliance?", answer: "All data pipelines operate in encrypted environments with strict SOC2/HIPAA hygiene and zero persistent storage of sensitive credentials." }
+    ]
+  },
+  {
+    id: "custom-software-development",
+    slug: "custom-software-development",
+    title: "Custom Software Development",
+    category: "Full-Stack Engineering",
+    shortDescription: "Build scalable websites, business applications, dashboards and custom software tailored to your requirements.",
+    fullDescription: "From high-performance web platforms and client portals to bespoke internal operational tools and analytics dashboards, we engineer scalable software with 100% root code ownership.",
+    iconName: "Code2",
+    href: "/services/custom-software-development",
+    problemsSolved: [
+      "Out-of-the-box SaaS tools lack the custom workflows your specific business model requires.",
+      "Slow, bloated websites hurt conversion rates and fail Google Core Web Vitals.",
+      "Vendor lock-in leaves businesses trapped in recurring monthly fees without owning their assets."
+    ],
+    capabilities: [
+      "High-Performance Next.js & React Web Platforms",
+      "Bespoke Client Portals & Secure Extranets",
+      "Real-Time Executive Analytics Dashboards",
+      "Robust REST & GraphQL API Architecture",
+      "100% Source Code & Infrastructure Transfer"
+    ],
+    howItWorks: [
+      { step: "01", title: "Technical Blueprint", description: "Comprehensive specification covering UX wireframes, database schemas, and API contracts." },
+      { step: "02", title: "Sprint-Based Engineering", description: "Rapid, transparent two-week sprints with interactive staging environments." },
+      { step: "03", title: "Automated QA & Security", description: "Rigorous unit testing, vulnerability scanning, and performance benchmarking." },
+      { step: "04", title: "Production Deployment", description: "Zero-downtime release, root repository transfer, and 30-day post-launch warranty." }
+    ],
+    techStack: ["Next.js (App Router)", "TypeScript", "Tailwind CSS", "PostgreSQL / Prisma", "Cloudflare / Vercel"],
+    caseStudyHighlight: "Engineered a custom commercial property investor portal managing $340M+ in assets, achieving sub-second load times.",
+    faqs: [
+      { question: "Do we own the software code?", answer: "Yes, 100%. We transfer full repository ownership and cloud deployment access upon project completion with zero recurring licensing fees to us." },
+      { question: "What is your typical development timeframe?", answer: "Most custom platforms and tools are engineered, tested, and launched in 3 to 6 weeks depending on technical complexity." }
+    ]
+  }
+];
+
+export interface AIProductItem {
+  id: string;
+  name: string;
+  shortDescription: string;
+  mainBenefit: string;
+  category: string;
+  url: string;
+  badge: string;
+  isExternal?: boolean;
+}
+
+export const AI_PRODUCTS: AIProductItem[] = [
+  {
+    id: "audit-agent",
+    name: "AI Website & Systems Audit Agent",
+    shortDescription: "Autonomous diagnostic engine crawling website speed, mobile responsiveness, telephony links, and operational leaks.",
+    mainBenefit: "Generates an actionable engineering roadmap and score report in 60 seconds.",
+    category: "Intelligence & Diagnostics",
+    url: "/lab/audit",
+    badge: "Interactive Tool"
+  },
+  {
+    id: "roi-calculator",
+    name: "Interactive ROI & Labor Calculator",
+    shortDescription: "Mathematical simulator modeling operational cost reduction and revenue recovery based on your exact business numbers.",
+    mainBenefit: "Quantifies exact dollars saved and payback timeframe before starting any project.",
+    category: "Financial Modeling",
+    url: "/lab",
+    badge: "Live Calculator"
+  },
+  {
+    id: "voice-simulator",
+    name: "Sub-500ms Voice Telephony Simulator",
+    shortDescription: "Interactive voice response testing environment demonstrating natural turn-taking, speech synthesis, and telephony routing.",
+    mainBenefit: "Test realistic conversational turn-taking and appointment booking workflows live.",
+    category: "Voice Engineering",
+    url: "/services/ai-voice-agents",
+    badge: "Interactive Demo"
+  },
+  {
+    id: "lead-triage",
+    name: "Autonomous Lead Triage & Dispatcher",
+    shortDescription: "Multi-agent intake processor that pre-qualifies web, SMS, and form inquiries with smart ticket dispatching.",
+    mainBenefit: "Triages inbound customer volume and routes urgent leads with 0 human overhead.",
+    category: "Workflow Automation",
+    url: "/task-agents",
+    badge: "Functional System"
+  },
+  {
+    id: "telephony-dashboard",
+    name: "Real-Time Telephony Console",
+    shortDescription: "Live call forwarding management, audio transcript inspection, and webhook dispatcher for telephony operations.",
+    mainBenefit: "Centralizes production call flows, forwarding rules, and metrics in one place.",
+    category: "Operations & Monitoring",
+    url: "/dashboard",
+    badge: "Production Console"
+  },
+  {
+    id: "shorts-studio",
+    name: "AI Video Shorts & Content Studio",
+    shortDescription: "Repurposing engine converting long-form recordings into vertical 9:16 clips with styled captions and automated framing.",
+    mainBenefit: "Automates multi-platform social video distribution for LinkedIn, Pinterest, and YouTube.",
+    category: "Content Automation",
+    url: "/shorts-studio",
+    badge: "Creator Studio"
+  }
+];
+
+export interface IndustryItem {
+  id: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  shortDescription: string;
+  challenges: string[];
+  solutions: string[];
+  exampleWorkflow: { title: string; steps: string[] };
+  relevantTools: string[];
+  imageUrl: string;
+}
+
+export const INDUSTRIES_LIST: IndustryItem[] = [
+  {
+    id: "healthcare-dental",
+    slug: "healthcare-dental",
+    title: "Dental & Healthcare Practices",
+    tagline: "24/7 Patient Inbound Triage & Zero-Touch Practice Management",
+    shortDescription: "Autonomous voice receptionists and automated calendar booking designed for dental groups, cosmetic surgery, and medical clinics.",
+    challenges: [
+      "Over 62% of after-hours patient calls go to voicemail and are lost to competing clinics.",
+      "Front-desk staff spend hours playing phone tag to confirm appointments and collect intake details.",
+      "Peak morning telephone traffic leads to busy signals, long hold times, and frustrated patients."
+    ],
+    solutions: [
+      "Sub-500ms AI telephone receptionist answering calls 24 hours a day, 7 days a week.",
+      "Direct integration with practice management software (Dentrix, Athena, Eaglesoft, Google Calendar).",
+      "Automated SMS booking confirmations, reminder dispatch, and intake form collection."
+    ],
+    exampleWorkflow: {
+      title: "After-Hours Emergency & Hygiene Booking Workflow",
+      steps: [
+        "Patient calls clinic at 8:30 PM with dental discomfort.",
+        "AI receptionist answers immediately (<500ms), triages urgency, and verifies insurance provider.",
+        "Agent checks Dentrix calendar availability and books patient into emergency slot for 9:00 AM.",
+        "Instant SMS confirmation dispatched with clinic directions and digital intake questionnaire."
+      ]
+    },
+    relevantTools: ["AI Voice Receptionist", "AI Systems Audit Agent", "ROI & Labor Calculator"],
+    imageUrl: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    id: "solar-home-services",
+    slug: "solar-home-services",
+    title: "Solar & Home Improvement",
+    tagline: "Sub-30-Second Speed-to-Lead & First-Party Attribution Loop",
+    shortDescription: "High-velocity lead qualification, automated call routing, and closed-loop ad attribution for solar and commercial home improvement.",
+    challenges: [
+      "Web form leads wait 2-4 hours before receiving a sales call, drastically reducing show rates.",
+      "Ad platforms optimize for cheap vanity clicks instead of qualified homeowners and signed contracts.",
+      "Sales reps waste substantial time dialing bad phone numbers and unqualified inquiries."
+    ],
+    solutions: [
+      "Sub-30-second automated outbound verification call triggered the moment an ad form is submitted.",
+      "Interactive qualification questionnaire filtering for roof age, electric bill size, and property ownership.",
+      "Server-side Meta CAPI integration sending signed deal values back to ad algorithms to lower CAC."
+    ],
+    exampleWorkflow: {
+      title: "Sub-30-Second Speed-to-Lead Engine",
+      steps: [
+        "Homeowner submits request for solar proposal via Meta ad.",
+        "Webhook triggers ConvertOS engine; automated qualification call placed within 28 seconds.",
+        "Prospect verifies address and electric bill; call is warm-transferred live to available design specialist.",
+        "Signed contract value sent back to Meta CAPI server-to-server to train ad targeting algorithms."
+      ]
+    },
+    relevantTools: ["Speed-to-Lead Dispatcher", "CRM & Meta CAPI Pipeline", "ROI Calculator"],
+    imageUrl: "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    id: "growing-enterprises",
+    slug: "growing-enterprises",
+    title: "Growing Businesses & Enterprises",
+    tagline: "Custom Web Platforms, Intelligent Workflows & Scalable Systems",
+    shortDescription: "Bespoke software architecture, multi-system CRM synchronizations, and internal AI tools built to scale operations.",
+    challenges: [
+      "Manual data handoffs between accounting, sales, and operations cause costly bottlenecks.",
+      "Off-the-shelf software doesn't fit custom operational models and charges steep recurring seat fees.",
+      "Data fragmentation prevents leadership from seeing accurate, real-time business telemetry."
+    ],
+    solutions: [
+      "Custom web platforms and secure client extranets built with Next.js and modern cloud architecture.",
+      "Bidirectional CRM and database synchronization pipelines with automated reconciliation.",
+      "100% root code ownership transferred with no ongoing vendor royalties or lock-in."
+    ],
+    exampleWorkflow: {
+      title: "End-to-End Enterprise Operations Engine",
+      steps: [
+        "Inbound partner proposal submitted via secure client portal.",
+        "Automated parsing agent validates financial parameters and enriches company data.",
+        "Approval notification pushed to Slack/Teams with one-click executive sign-off.",
+        "Contract generated, CRM deal stage updated, and downstream ERP provisioning completed."
+      ]
+    },
+    relevantTools: ["Custom Software Platforms", "Autonomous Lead Triage", "Telephony Operations Console"],
+    imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+  }
+];
+

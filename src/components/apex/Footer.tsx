@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { BRAND_INFO } from '@/data/apexData';
-import { ShieldCheck, PhoneCall, Mail, ArrowUpRight } from 'lucide-react';
+import { BRAND_INFO, CORE_SERVICES, AI_PRODUCTS, INDUSTRIES_LIST } from '@/data/apexData';
+import { ShieldCheck, PhoneCall, Mail, MessageSquare, ArrowRight } from 'lucide-react';
 
 interface FooterProps {
-  onOpenConsultationModal: () => void;
+  onOpenConsultationModal?: () => void;
 }
 
 export default function Footer({ onOpenConsultationModal }: FooterProps) {
@@ -17,215 +17,170 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
   }, []);
 
   return (
-    <footer className="bg-[#090B0E] border-t border-[#232730] text-[#9CA3AF] text-xs">
-      {/* Compliance Strip */}
-      <div className="border-b border-[#1A1E26] py-4 bg-[#0D0F12]">
+    <footer className="bg-[#070A10] border-t border-white/10 text-slate-400 text-xs">
+      {/* Top Trust & Operational Status Strip */}
+      <div className="border-b border-white/5 py-4 bg-[#090D16]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#9CA3AF]">
-            {BRAND_INFO.certifications.map((item, idx) => (
-              <span key={idx} className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-                <span>{item}</span>
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center gap-6 text-xs text-slate-400">
+            <span className="flex items-center gap-1.5 text-slate-300">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>100% Root Code Ownership</span>
+            </span>
+            <span className="flex items-center gap-1.5 text-slate-300">
+              <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
+              <span>SOC2 Type II &amp; HIPAA Hygiene</span>
+            </span>
+            <span className="flex items-center gap-1.5 text-slate-300">
+              <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
+              <span>30-Day Post-Launch Warranty</span>
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-[#6B7280]">
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-            <span>All Global Systems Operational</span>
+          <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>US &amp; Global Systems Online</span>
           </div>
         </div>
       </div>
 
-      {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          {/* Brand Column */}
-          <div className="space-y-3.5">
+      {/* Main Multi-Column Footer */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+          {/* Brand Info (Col 1) */}
+          <div className="lg:col-span-1 space-y-4">
             <Link href="/" className="inline-block focus:outline-none" aria-label="Apex & Core Systems Homepage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.svg"
                 alt="Apex & Core Systems"
-                className="h-8 sm:h-9 w-auto object-contain"
+                className="h-8 w-auto object-contain"
               />
             </Link>
 
-            <p className="text-xs text-[#9CA3AF] leading-relaxed max-w-sm">
-              Digital engineering and technical advisory consultancy. We build durable web
-              platforms, autonomous voice telephony, and CRM synchronization pipelines for
-              growing enterprises.
+            <p className="text-xs text-slate-400 leading-relaxed font-normal">
+              Technology and software engineering company specializing in AI voice agents, business automation, and custom software systems.
             </p>
 
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={onOpenConsultationModal}
-                className="btn-institutional-primary text-xs px-3.5 py-1.5"
-              >
-                <span>Schedule Consultation</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+            <div className="space-y-1.5 pt-1 text-slate-300 font-mono text-[11px]">
+              <div>US Desk: +1 (650) 491-3377</div>
+              <div>Email: nishantsc0@proton.me</div>
             </div>
           </div>
 
-          {/* Services Links */}
+          {/* Col 2: Services */}
           <div>
-            <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase">
+            <div className="text-xs font-semibold text-white uppercase tracking-wider mb-3">
               Services
             </div>
             <ul className="space-y-2 text-xs">
-              <li>
-                <Link href="/services/web-platforms" className="hover:text-white transition-colors">
-                  Web &amp; Cloud Platforms
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/voice-telephony" className="hover:text-white transition-colors">
-                  24/7 Voice Telephony
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/crm-database" className="hover:text-white transition-colors">
-                  CRM &amp; Data Pipelines
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/attribution-engineering" className="hover:text-white transition-colors">
-                  Closed-Loop Attribution
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="text-[#3B82F6] hover:underline transition-colors font-medium">
-                  All Services →
-                </Link>
-              </li>
-              <li className="pt-1 border-t border-[#1E232E]">
-                <Link href="/blog" className="text-[#38BDF8] hover:text-white transition-colors font-medium flex items-center gap-1">
-                  <span>Intelligence Journal</span>
-                  <span className="text-[10px] font-mono text-[#6B7280]">NEW</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* AI Lab Solutions */}
-          <div>
-            <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase flex items-center gap-1.5">
-              <span className="text-[#38BDF8]">AI Lab Solutions</span>
-              <span className="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 font-mono">6 ENGINES</span>
-            </div>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <Link href="/lab" className="text-[#38BDF8] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
-                  <span>AI Solutions Lab Hub</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/lab/audit" className="text-[#10B981] hover:text-white transition-colors flex items-center gap-1.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-                  <span>AI Business Audit Agent (Live)</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
-                  AI Voice Receptionist (Sub-500ms)
-                </Link>
-              </li>
-              <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
-                  AI Lead Conversion Engine (&lt;30s)
-                </Link>
-              </li>
-              <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
-                  AI Document Processing Agent
-                </Link>
-              </li>
-              <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
-                  AI Customer Support OS
-                </Link>
-              </li>
-              <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
-                  AI Revenue Intelligence (Meta CAPI)
-                </Link>
-              </li>
-              <li className="pt-1.5 border-t border-[#1E232E]">
-                <Link href="/lab/admin" className="text-[#60A5FA] hover:text-white transition-colors flex items-center gap-1">
-                  <span>Admin Operations Console</span>
-                  <span className="text-[9px] font-mono text-[#6B7280]">→</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Office Location */}
-          <div>
-            <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase">
-              Office Location
-            </div>
-            <ul className="space-y-2 text-xs">
-              {BRAND_INFO.offices.map((office) => (
-                <li key={office.city}>
-                  <span className="text-[#D1D5DB] block font-medium">{office.city}</span>
-                  <span className="text-[#9CA3AF] text-[11px] block">{office.address}</span>
-                  <span className="text-[#6B7280] text-[11px] block">{office.region}</span>
+              {CORE_SERVICES.map((s) => (
+                <li key={s.id}>
+                  <Link href={s.href} className="hover:text-white transition-colors">
+                    {s.title}
+                  </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/services" className="text-sky-400 hover:text-sky-300 transition-colors font-medium">
+                  View All Services &rarr;
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Direct Contact */}
+          {/* Col 3: Tools & Products */}
           <div>
-            <div className="text-[#F3F4F6] text-xs font-semibold mb-3 tracking-wider uppercase">
-              Direct Contact
+            <div className="text-xs font-semibold text-white uppercase tracking-wider mb-3">
+              Tools &amp; Products
             </div>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2 text-xs">
+              {AI_PRODUCTS.map((prod) => (
+                <li key={prod.id}>
+                  <Link href={prod.url} className="hover:text-white transition-colors">
+                    {prod.name}
+                  </Link>
+                </li>
+              ))}
               <li>
-                <span className="text-[#6B7280] block text-[10px] uppercase">Telephone (US Desk):</span>
-                <a href={`tel:${BRAND_INFO.phone}`} className="text-[#D1D5DB] hover:text-white font-medium">
-                  {BRAND_INFO.phoneDisplay}
-                </a>
+                <Link href="/tools" className="text-emerald-400 hover:text-emerald-300 transition-colors font-medium">
+                  Explore All Tools &rarr;
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Industries */}
+          <div>
+            <div className="text-xs font-semibold text-white uppercase tracking-wider mb-3">
+              Industries
+            </div>
+            <ul className="space-y-2 text-xs">
+              {INDUSTRIES_LIST.map((ind) => (
+                <li key={ind.id}>
+                  <Link href={`/industries/${ind.slug}`} className="hover:text-white transition-colors">
+                    {ind.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/industries" className="text-amber-400 hover:text-amber-300 transition-colors font-medium">
+                  Industry Overview &rarr;
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 5: Company & Governance */}
+          <div>
+            <div className="text-xs font-semibold text-white uppercase tracking-wider mb-3">
+              Company
+            </div>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About Us
+                </Link>
               </li>
               <li>
-                <span className="text-[#6B7280] block text-[10px] uppercase">Engineering Desk:</span>
-                <a href={`mailto:${BRAND_INFO.email}`} className="text-[#D1D5DB] hover:text-white font-medium">
-                  {BRAND_INFO.email}
-                </a>
+                <Link href="/insights" className="hover:text-white transition-colors">
+                  Insights &amp; Blog
+                </Link>
               </li>
               <li>
-                <span className="text-[#6B7280] block text-[10px] uppercase">Direct WhatsApp:</span>
-                <a
-                  href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core%20Systems,%20I%20would%20like%20to%20discuss%20a%20technical%20project.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#22C55E] hover:underline font-medium flex items-center gap-1.5"
-                >
-                  <span>{BRAND_INFO.whatsappDisplay || '+91-8825122097'}</span>
-                  <span>(WhatsApp →)</span>
-                </a>
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Contact Desk
+                </Link>
+              </li>
+              <li>
+                <Link href="/contract" className="hover:text-white transition-colors">
+                  Client SOW Standard
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-white transition-colors">
+                  Terms of Engagement
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-white transition-colors">
+                  Privacy Policy &amp; Security
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright & Legal Links */}
-        <div className="mt-8 pt-5 border-t border-[#1E232E] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
+        {/* Bottom Legal Copyright */}
+        <div className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
-            © {currentYear} {BRAND_INFO.name}. All rights reserved. 100% client code ownership.
+            &copy; {currentYear} Apex &amp; Core Systems. All rights reserved.
           </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/privacy" className="hover:text-[#F3F4F6] transition-colors">Privacy Policy</Link>
+          <div className="flex items-center gap-4">
+            <Link href="/terms" className="hover:text-slate-400">Terms</Link>
             <span>•</span>
-            <Link href="/terms" className="hover:text-[#F3F4F6] transition-colors">Terms of Engagement</Link>
+            <Link href="/privacy" className="hover:text-slate-400">Privacy</Link>
             <span>•</span>
-            <Link href="/contract" className="hover:text-[#F3F4F6] transition-colors">Client Contract &amp; SOW</Link>
-            <span>•</span>
-            <Link href="/contact" className="hover:text-[#F3F4F6] transition-colors">Contact Desk</Link>
+            <Link href="/dashboard" className="hover:text-slate-400">Console</Link>
           </div>
         </div>
       </div>
