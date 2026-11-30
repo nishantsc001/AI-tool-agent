@@ -229,10 +229,10 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                         onChange={(e) => setServiceOfInterest(e.target.value)}
                         className="w-full px-3 py-2.5 bg-[#101318] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
                       >
-                        <option value="AI Voice Agents & Telephony">AI Voice Agents &amp; Receptionists</option>
-                        <option value="AI Business Automation">AI Business Automation</option>
-                        <option value="CRM & System Integrations">CRM &amp; System Integrations</option>
-                        <option value="Custom Software Development">Custom Software Development</option>
+                        <option value="24/7 Autonomous Voice Telephony">24/7 Autonomous Voice Telephony</option>
+                        <option value="Modern Web Platforms & Cloud Architecture">Modern Web Platforms &amp; Cloud Architecture</option>
+                        <option value="Enterprise CRM & Database Synchronization">Enterprise CRM &amp; Database Synchronization</option>
+                        <option value="Closed-Loop Attribution & Revenue Analytics">Closed-Loop Attribution &amp; Revenue Analytics</option>
                         <option value="General Systems Architecture & Advisory">General Systems Architecture &amp; Advisory</option>
                       </select>
                     </div>
@@ -262,17 +262,12 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[#6B7280] pt-2 gap-2">
+                  <div className="flex items-center justify-between text-xs text-[#6B7280] pt-2">
                     <span className="flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-[#10B981]" />
                       <span>Confidential &amp; Encrypted</span>
                     </span>
-                    <span>
-                      Direct response within 1 business day ·{' '}
-                      <a href="/privacy" className="text-slate-400 hover:text-white underline">
-                        Privacy Policy
-                      </a>
-                    </span>
+                    <span>Direct response within 1 business day</span>
                   </div>
                 </form>
               )}

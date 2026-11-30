@@ -5,22 +5,8 @@ import Link from 'next/link';
 import Navbar from '@/components/apex/Navbar';
 import Footer from '@/components/apex/Footer';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
-import { CORE_SERVICES, BRAND_INFO } from '@/data/apexData';
-import {
-  ArrowRight,
-  CheckCircle2,
-  AlertCircle,
-  HelpCircle,
-  ChevronRight,
-  ShieldCheck,
-  Code2,
-  Clock,
-  PhoneCall,
-  Cpu,
-  Database,
-  Layers,
-  Sparkles,
-} from 'lucide-react';
+import { SERVICES, BRAND_INFO } from '@/data/apexData';
+import { ArrowRight, CheckCircle2, ShieldCheck, ArrowLeft, Check, Code2, Server, Clock, ChevronRight } from 'lucide-react';
 
 interface ServiceDetailClientProps {
   slug: string;
@@ -29,267 +15,192 @@ interface ServiceDetailClientProps {
 export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Map legacy slugs to modern core service items
-  const normalizedSlug = (() => {
-    switch (slug) {
-      case 'voice-telephony':
-        return 'ai-voice-agents';
-      case 'attribution-engineering':
-        return 'business-automation';
-      case 'crm-database':
-        return 'crm-integrations';
-      case 'web-platforms':
-        return 'custom-software-development';
-      default:
-        return slug;
-    }
-  })();
-
-  const service =
-    CORE_SERVICES.find((s) => s.slug === normalizedSlug) || CORE_SERVICES[0];
-
-  const getIcon = () => {
-    switch (service.id) {
-      case 'ai-voice-agents':
-        return <PhoneCall className="w-8 h-8 text-emerald-400" />;
-      case 'business-automation':
-        return <Cpu className="w-8 h-8 text-sky-400" />;
-      case 'crm-integrations':
-        return <Database className="w-8 h-8 text-indigo-400" />;
-      case 'custom-software-development':
-        return <Code2 className="w-8 h-8 text-amber-400" />;
-      default:
-        return <Sparkles className="w-8 h-8 text-sky-400" />;
-    }
-  };
+  const service = SERVICES.find((s) => s.id === slug) || SERVICES[0];
 
   return (
-    <div className="min-h-screen bg-[#090D16] text-[#F3F4F6] flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => setIsModalOpen(true)} />
 
-      <main className="flex-1 pt-32 pb-24">
-        {/* 1. Breadcrumb & Hero Headline with CTA */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 border-b border-white/5">
-          <div className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-            <span className="text-white">{service.title}</span>
+      <main className="flex-1 pt-36 md:pt-44 pb-20">
+        {/* Breadcrumb & Hero */}
+        <div className="relative py-16 md:py-20 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={service.imageUrl}
+              alt={service.imageAlt}
+              className="w-full h-full object-cover opacity-35"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0F12] via-[#0D0F12]/85 to-transparent" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-sky-400">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-2 text-xs text-[#9CA3AF] mb-6">
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <ChevronRight className="w-3.5 h-3.5 text-[#6B7280]" />
+              <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+              <ChevronRight className="w-3.5 h-3.5 text-[#6B7280]" />
+              <span className="text-[#F3F4F6]">{service.title}</span>
+            </div>
+
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#14171D] border border-[#232730] text-xs font-medium text-[#3B82F6] mb-4">
                 <span>{service.category}</span>
               </div>
-
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#F3F4F6]">
                 {service.title}
               </h1>
-
-              {/* 2. Brief Introduction */}
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal max-w-3xl">
-                {service.fullDescription}
+              <p className="mt-4 text-base sm:text-lg text-[#D1D5DB] leading-relaxed">
+                {service.description}
               </p>
 
-              <div className="pt-4 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className="px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold text-xs transition-all shadow-lg shadow-sky-500/20 flex items-center gap-2 cursor-pointer"
+                  className="btn-institutional-primary text-sm px-6 py-3 cursor-pointer"
                 >
-                  <span>Book Architecture Consultation</span>
+                  <span>Scope This System</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
                 <Link
-                  href="/contact"
-                  className="px-6 py-3 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 font-semibold text-xs transition-colors"
+                  href="/services"
+                  className="btn-institutional-secondary text-sm px-5 py-3 flex items-center gap-2"
                 >
-                  Send Direct Enquiry
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to All Services</span>
                 </Link>
               </div>
             </div>
-
-            <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-center p-6 shadow-2xl">
-                {getIcon()}
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* 3. Business Problems We Solve & 4. Solutions & Capabilities */}
+        {/* Deep Dive Content Section */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Problems We Solve */}
-            <div className="p-8 rounded-2xl bg-rose-500/[0.03] border border-rose-500/10">
-              <div className="flex items-center gap-2.5 text-xs font-mono font-semibold uppercase tracking-wider text-rose-400 mb-4">
-                <AlertCircle className="w-4 h-4" />
-                <span>Operational Problems We Solve</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">
-                Where Traditional Workflows Break Down
-              </h2>
-              <ul className="space-y-4">
-                {service.problemsSolved.map((problem) => (
-                  <li key={problem} className="flex items-start gap-3 text-xs sm:text-sm text-slate-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-2 shrink-0" />
-                    <span className="leading-relaxed">{problem}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Left Main Specifications (8 cols) */}
+            <div className="lg:col-span-8 space-y-12">
+              <div>
+                <h2 className="text-2xl font-bold text-[#F3F4F6]">
+                  Architectural Scope &amp; Deliverables
+                </h2>
+                <p className="mt-3 text-sm text-[#9CA3AF] leading-relaxed">
+                  Our engineering teams deliver production-grade systems without proprietary lock-in.
+                  Here is what is included in every deployment of this capability:
+                </p>
 
-            {/* Our Solutions and Capabilities */}
-            <div className="p-8 rounded-2xl bg-emerald-500/[0.03] border border-emerald-500/10">
-              <div className="flex items-center gap-2.5 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-4">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Our Solutions &amp; Capabilities</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">
-                Engineered for Durability &amp; Scale
-              </h2>
-              <ul className="space-y-4">
-                {service.capabilities.map((cap) => (
-                  <li key={cap} className="flex items-start gap-3 text-xs sm:text-sm text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                    <span className="leading-relaxed">{cap}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* 5. How It Works */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/5">
-          <div className="max-w-3xl mb-12">
-            <div className="text-xs font-mono font-semibold uppercase tracking-wider text-sky-400 mb-2">
-              Implementation Roadmap
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              How It Works: From Scope to Cutover
-            </h2>
-            <p className="mt-2 text-sm text-slate-400 font-normal">
-              Structured four-stage engineering lifecycle with complete transparency and staging milestones.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {service.howItWorks.map((step) => (
-              <div
-                key={step.step}
-                className="p-6 rounded-xl bg-white/[0.02] border border-white/5 relative"
-              >
-                <div className="text-2xl font-bold font-mono text-sky-400 mb-3">
-                  {step.step}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                  {service.benefits.map((benefit, idx) => (
+                    <div key={idx} className="p-4 bg-[#14171D] border border-[#232730] rounded">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#10B981] mb-1.5">
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <span>Core Deliverable #{idx + 1}</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#D1D5DB] leading-relaxed">
+                        {benefit}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-                <h3 className="text-base font-semibold text-white mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed font-normal">
-                  {step.description}
-                </p>
               </div>
-            ))}
-          </div>
-        </div>
 
-        {/* 6. Technology & Integration Capabilities */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/5">
-          <div className="p-8 rounded-2xl bg-[#0E131F] border border-white/10">
-            <div className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-400 mb-2">
-              Technology Stack &amp; Protocols
+              {/* Engineering Standards */}
+              <div className="p-6 sm:p-8 bg-[#14171D] border border-[#232730] rounded-sm">
+                <h3 className="text-lg font-bold text-[#F3F4F6] mb-4">
+                  Engineering Standards &amp; SLA Commitment
+                </h3>
+                <div className="space-y-3 text-xs sm:text-sm text-[#9CA3AF]">
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    <span><strong>100% Client Code Ownership:</strong> Root GitHub/GitLab repository transferred to client admin with full documentation.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    <span><strong>SOC2 &amp; HIPAA Baseline:</strong> Complete data isolation, TLS 1.3 transport, and AES-256 rest encryption.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    <span><strong>Sub-Second Response Guarantee:</strong> Performance latency benchmarked in staging under load testing before launch.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    <span><strong>30-Day Post-Launch Warranty:</strong> Dedicated senior engineer support and monitoring included.</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technologies Used */}
+              <div>
+                <h3 className="text-lg font-bold text-[#F3F4F6] mb-3">
+                  Underlying Technology Stack
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {service.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1.5 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">
-              Supported Infrastructure &amp; Tooling
-            </h2>
-            <div className="flex flex-wrap gap-2.5">
-              {service.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-200"
+
+            {/* Right Sticky Sidebar (4 cols) */}
+            <div className="lg:col-span-4 space-y-6">
+              <div className="p-6 bg-[#14171D] border border-[#232730] rounded-sm space-y-4">
+                <div className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">
+                  Typical Engagement Terms
+                </div>
+
+                <div className="border-b border-[#232730] pb-3">
+                  <div className="text-xs text-[#9CA3AF]">Delivery Timeline</div>
+                  <div className="text-base font-bold text-[#F3F4F6] mt-0.5">1 to 3 Weeks</div>
+                </div>
+
+                <div className="border-b border-[#232730] pb-3">
+                  <div className="text-xs text-[#9CA3AF]">Repository Transfer</div>
+                  <div className="text-base font-bold text-[#34D399] mt-0.5">100% Root Ownership</div>
+                </div>
+
+                <div className="border-b border-[#232730] pb-3">
+                  <div className="text-xs text-[#9CA3AF]">Compliance Baseline</div>
+                  <div className="text-base font-bold text-[#60A5FA] mt-0.5">HIPAA BAA &amp; SOC2</div>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(true)}
+                    className="w-full btn-institutional-primary text-xs py-3"
+                  >
+                    <span>Request Engineering Scope</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <div className="text-[11px] text-[#6B7280] text-center mt-2">
+                    Direct call with a systems architect.
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 bg-[#14171D] border border-[#232730] rounded-sm">
+                <div className="text-xs font-semibold text-[#F3F4F6] mb-2">
+                  Have Technical Questions?
+                </div>
+                <p className="text-xs text-[#9CA3AF] leading-relaxed mb-4">
+                  Call our technical desk directly to discuss endpoints, database schemas, or
+                  latency requirements.
+                </p>
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="text-xs font-semibold text-[#3B82F6] hover:underline block"
                 >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 7. Relevant Demonstration or Case Study */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/5">
-          <div className="p-8 rounded-2xl bg-white/[0.02] border border-white/5">
-            <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">
-              Demonstration Project Benchmark
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">
-              Verified Operational Impact
-            </h2>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-3xl font-normal">
-              {service.caseStudyHighlight}
-            </p>
-          </div>
-        </div>
-
-        {/* 8. Frequently Asked Questions */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/5">
-          <div className="max-w-3xl mb-12">
-            <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-2">
-              Common Technical Questions
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <div className="space-y-4 max-w-4xl">
-            {service.faqs.map((faq) => (
-              <div
-                key={faq.question}
-                className="p-6 rounded-xl bg-white/[0.02] border border-white/5"
-              >
-                <h3 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span>{faq.question}</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal pl-6">
-                  {faq.answer}
-                </p>
+                  Direct: {BRAND_INFO.phoneDisplay}
+                </a>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 9. Contact / Consultation CTA */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-          <div className="p-8 sm:p-12 rounded-2xl bg-gradient-to-r from-sky-950/40 via-[#0E131F] to-[#0E131F] border border-sky-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <h3 className="text-2xl font-bold text-white">
-                Ready to scope your {service.title} system?
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                Speak directly with a systems architect. We review your requirements and outline a concrete
-                technical implementation plan with fixed milestones.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold text-xs transition-all shadow-lg shadow-sky-500/20 cursor-pointer"
-              >
-                Book Architecture Consultation
-              </button>
-              <Link
-                href="/contact"
-                className="px-6 py-3 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 font-semibold text-xs transition-colors"
-              >
-                Contact Form
-              </Link>
             </div>
           </div>
         </div>
@@ -300,7 +211,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
       <OperationalAuditModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        initialTopic={`${service.title} Architecture Consultation`}
+        defaultTopic={service.title}
       />
     </div>
   );

@@ -8,29 +8,26 @@ interface OperationalAuditModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultTopic?: string;
-  initialTopic?: string;
 }
 
 export default function OperationalAuditModal({
   isOpen,
   onClose,
   defaultTopic,
-  initialTopic,
 }: OperationalAuditModalProps) {
-  const activeTopic = defaultTopic || initialTopic;
   const [fullName, setFullName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [targetFocus, setTargetFocus] = useState(activeTopic || '24/7 Autonomous Voice Telephony');
+  const [targetFocus, setTargetFocus] = useState(defaultTopic || '24/7 Autonomous Voice Telephony');
   const [preferredWindow, setPreferredWindow] = useState('Tomorrow, 10:00 AM PST');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
 
   useEffect(() => {
-    if (activeTopic) {
-      setTargetFocus(activeTopic);
+    if (defaultTopic) {
+      setTargetFocus(defaultTopic);
     }
-  }, [activeTopic]);
+  }, [defaultTopic]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
