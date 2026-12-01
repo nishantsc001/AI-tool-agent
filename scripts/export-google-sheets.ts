@@ -1,5 +1,5 @@
 // scripts/export-google-sheets.ts
-import { TWICE_DAILY_SCHEDULE, getFacebookPayload, getInstagramPayload } from './daily-publisher';
+import { DAILY_POSTS_LIBRARY } from './daily-publisher';
 import fs from 'fs';
 
 interface ExportRow {
@@ -7,11 +7,9 @@ interface ExportRow {
   theme: string;
   linkedinComment: string;
   linkedinTitle: string;
+  linkedinDescription: string;
   websiteUrl: string;
-  pinterestTitle: string;
-  pinterestDescription: string;
-  pinterestImageUrl: string;
-  pinterestBoardId: string;
+  imageUrl: string;
   facebookMessage: string;
   facebookLinkUrl: string;
   facebookImageUrl: string;
@@ -19,37 +17,23 @@ interface ExportRow {
   instagramImageUrl: string;
 }
 
-const allPosts: ExportRow[] = [];
+const allPosts: ExportRow[] = DAILY_POSTS_LIBRARY.map((b) => ({
+  slot: b.slot,
+  theme: b.theme,
+  linkedinComment: b.linkedin.comment,
+  linkedinTitle: b.linkedin.title,
+  linkedinDescription: b.linkedin.description,
+  websiteUrl: b.linkedin.url,
+  imageUrl: b.linkedin.imageUrl,
+  facebookMessage: b.facebook.message,
+  facebookLinkUrl: b.facebook.linkUrl,
+  facebookImageUrl: b.facebook.imageUrl,
+  instagramCaption: b.instagram.caption,
+  instagramImageUrl: b.instagram.imageUrl,
+}));
 
-for (let day = 0; day <= 6; day++) {
-  const daySchedule = TWICE_DAILY_SCHEDULE[day];
-  if (!daySchedule) continue;
-  (['morning', 'evening'] as const).forEach((slot) => {
-    const b = daySchedule[slot];
-    const fb = getFacebookPayload(b);
-    const ig = getInstagramPayload(b);
-    allPosts.push({
-      slot: b.slot,
-      theme: b.theme,
-      linkedinComment: b.linkedin.comment,
-      linkedinTitle: b.linkedin.title,
-      websiteUrl: b.linkedin.url,
-      pinterestTitle: b.pinterest.title,
-      pinterestDescription: b.pinterest.description,
-      pinterestImageUrl: b.pinterest.imageUrl,
-      pinterestBoardId: b.pinterest.boardId,
-      facebookMessage: fb.message,
-      facebookLinkUrl: fb.linkUrl,
-      facebookImageUrl: fb.imageUrl,
-      instagramCaption: ig.caption,
-      instagramImageUrl: ig.imageUrl,
-    });
-  });
-}
-
-// Write JSON for easy embedding into Google Apps Script
-fs.writeFileSync('scripts/google_apps_script.js', `// Google Apps Script for Autonomous Social Posting
-// Automatically adds the next post to 'Live_Queue' twice a day (9:00 AM & 6:00 PM IST)
+fs.writeFileSync('scripts/google_apps_script.js', `// Google Apps Script for Autonomous Social Posting (30-Day Rotation)
+// LinkedIn, Facebook Page & Instagram for Business (Pinterest removed for Zapier free tier)
 
 const POSTS_LIBRARY = ${JSON.stringify(allPosts, null, 2)};
 
@@ -59,33 +43,27 @@ function publishNextSocialPost() {
   if (!liveSheet) {
     liveSheet = ss.insertSheet('Live_Queue');
     liveSheet.appendRow([
-      'Slot', 'Theme', 'LinkedIn_Comment', 'LinkedIn_Title', 'Website_URL',
-      'Pinterest_Title', 'Pinterest_Description', 'Pinterest_Image_URL', 'Pinterest_Board_ID',
+      'Slot', 'Theme', 'LinkedIn_Comment', 'LinkedIn_Title', 'Website_URL', 'Image_URL',
       'Facebook_Message', 'Facebook_Link_URL', 'Facebook_Image_URL',
       'Instagram_Caption', 'Instagram_Image_URL'
     ]);
   }
 
-  // Get current pointer index from Script Properties
   const props = PropertiesService.getScriptProperties();
   let currentIndex = parseInt(props.getProperty('POST_INDEX') || '0', 10);
   if (currentIndex >= POSTS_LIBRARY.length) {
-    currentIndex = 0; // Rotate continuously
+    currentIndex = 0;
   }
 
   const post = POSTS_LIBRARY[currentIndex];
 
-  // Append new row -> Triggers Zapier free tier immediately!
   liveSheet.appendRow([
     post.slot,
     post.theme,
     post.linkedinComment,
     post.linkedinTitle,
     post.websiteUrl,
-    post.pinterestTitle,
-    post.pinterestDescription,
-    post.pinterestImageUrl,
-    post.pinterestBoardId,
+    post.imageUrl,
     post.facebookMessage,
     post.facebookLinkUrl,
     post.facebookImageUrl,
@@ -93,9 +71,8 @@ function publishNextSocialPost() {
     post.instagramImageUrl
   ]);
 
-  // Advance pointer to the next post
   props.setProperty('POST_INDEX', (currentIndex + 1).toString());
-  Logger.log('Successfully published post index: ' + currentIndex + ' (' + post.theme + ')');
+  Logger.log('Successfully queued post index: ' + currentIndex + ' (' + post.theme + ')');
 }
 `);
 
