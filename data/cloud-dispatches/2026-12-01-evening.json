@@ -1,0 +1,21 @@
+{
+  "istTimestamp": "2026-12-01T20:11:05.952Z",
+  "bundle": {
+    "slot": "evening",
+    "theme": "Attribution Engineering Guide",
+    "linkedin": {
+      "comment": "Attribution isn't just about analytics dashboards. It's about feeding the ad auction accurate revenue feedback.\n\nWhen your ad platform knows which keyword or creative generated a $25,000 contract, it automatically cuts spend on low-converting audiences.\n\nRead our complete architectural guide:\nhttps://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide\n\n#DataEngineering #AdTech #CAC #ROASOptimization",
+      "title": "Closed-Loop Ad Attribution Engineering Guide",
+      "description": "How server-to-server data pipelines connect ad spend directly to closed revenue.",
+      "url": "https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+    },
+    "pinterest": {
+      "title": "The Closed-Loop Ad Attribution Roadmap for Growth",
+      "description": "Connect paid ad clicks to closed CRM revenue. Explore the complete server-side attribution blueprint.",
+      "boardId": "236298380388072986",
+      "sourceUrl": "https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+    }
+  }
+}
