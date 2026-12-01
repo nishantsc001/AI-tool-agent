@@ -8,6 +8,11 @@ export interface FacebookPostPayload {
   imageUrl: string;
 }
 
+export interface InstagramPostPayload {
+  caption: string;
+  imageUrl: string;
+}
+
 export interface SocialPostBundle {
   slot: 'morning' | 'evening';
   theme: string;
@@ -26,6 +31,7 @@ export interface SocialPostBundle {
     imageUrl: string;
   };
   facebook?: FacebookPostPayload;
+  instagram?: InstagramPostPayload;
 }
 
 export const TWICE_DAILY_SCHEDULE: Record<number, { morning: SocialPostBundle; evening: SocialPostBundle }> = {
@@ -464,5 +470,20 @@ export function getFacebookPayload(bundle: SocialPostBundle): FacebookPostPayloa
     message: bundle.linkedin.comment,
     linkUrl: bundle.linkedin.url,
     imageUrl: bundle.linkedin.imageUrl || bundle.pinterest.imageUrl,
+  };
+}
+
+export function getInstagramPayload(bundle: SocialPostBundle): InstagramPostPayload {
+  if (bundle.instagram) {
+    return bundle.instagram;
+  }
+  const cleanBody = bundle.linkedin.comment
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  const caption = `${cleanBody}\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app`;
+  return {
+    caption: caption.slice(0, 2200),
+    imageUrl: bundle.pinterest.imageUrl || bundle.linkedin.imageUrl,
   };
 }

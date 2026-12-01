@@ -2,7 +2,7 @@
 // Cloud Dispatcher for GitHub Actions (Zero-PC Cloud Runner)
 // Runs twice daily: 09:00 AM IST (03:30 UTC) & 06:00 PM IST (12:30 UTC)
 
-import { TWICE_DAILY_SCHEDULE, SocialPostBundle, getFacebookPayload } from './daily-publisher';
+import { TWICE_DAILY_SCHEDULE, SocialPostBundle, getFacebookPayload, getInstagramPayload } from './daily-publisher';
 import fs from 'fs';
 import path from 'path';
 
@@ -27,6 +27,7 @@ async function dispatchCloudPost() {
   const daySchedule = TWICE_DAILY_SCHEDULE[dayOfWeek] || TWICE_DAILY_SCHEDULE[1];
   const bundle: SocialPostBundle = daySchedule[slot];
   const facebookPayload = getFacebookPayload(bundle);
+  const instagramPayload = getInstagramPayload(bundle);
 
   console.log(`\nTheme: ${bundle.theme}`);
   console.log('--- LINKEDIN PAYLOAD ---');
@@ -45,6 +46,10 @@ async function dispatchCloudPost() {
   console.log(`Image: ${facebookPayload.imageUrl}`);
   console.log(`Message Preview: ${facebookPayload.message.substring(0, 120)}...`);
 
+  console.log('\n--- INSTAGRAM BUSINESS PAYLOAD ---');
+  console.log(`Image: ${instagramPayload.imageUrl}`);
+  console.log(`Caption Preview: ${instagramPayload.caption.substring(0, 120)}...`);
+
   // 2. Dispatch to Make.com or Zapier Webhook if configured in GitHub Secrets / env
   const webhookUrl = process.env.MAKE_WEBHOOK_URL || process.env.ZAPIER_WEBHOOK_URL || process.env.WEBHOOK_URL;
 
@@ -61,6 +66,7 @@ async function dispatchCloudPost() {
           linkedin: bundle.linkedin,
           pinterest: bundle.pinterest,
           facebook: facebookPayload,
+          instagram: instagramPayload,
         }),
       });
 
@@ -85,7 +91,7 @@ async function dispatchCloudPost() {
     logDir,
     `${istDate.toISOString().split('T')[0]}-${slot}.json`
   );
-  fs.writeFileSync(logFile, JSON.stringify({ istTimestamp: istDate.toISOString(), bundle: { ...bundle, facebook: facebookPayload } }, null, 2));
+  fs.writeFileSync(logFile, JSON.stringify({ istTimestamp: istDate.toISOString(), bundle: { ...bundle, facebook: facebookPayload, instagram: instagramPayload } }, null, 2));
   console.log(`✓ Dispatch record saved to: ${logFile}`);
 }
 

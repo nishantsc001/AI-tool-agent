@@ -1,5 +1,5 @@
 // scripts/export-google-sheets.ts
-import { TWICE_DAILY_SCHEDULE, getFacebookPayload } from './daily-publisher';
+import { TWICE_DAILY_SCHEDULE, getFacebookPayload, getInstagramPayload } from './daily-publisher';
 import fs from 'fs';
 
 interface ExportRow {
@@ -15,6 +15,8 @@ interface ExportRow {
   facebookMessage: string;
   facebookLinkUrl: string;
   facebookImageUrl: string;
+  instagramCaption: string;
+  instagramImageUrl: string;
 }
 
 const allPosts: ExportRow[] = [];
@@ -25,6 +27,7 @@ for (let day = 0; day <= 6; day++) {
   (['morning', 'evening'] as const).forEach((slot) => {
     const b = daySchedule[slot];
     const fb = getFacebookPayload(b);
+    const ig = getInstagramPayload(b);
     allPosts.push({
       slot: b.slot,
       theme: b.theme,
@@ -38,6 +41,8 @@ for (let day = 0; day <= 6; day++) {
       facebookMessage: fb.message,
       facebookLinkUrl: fb.linkUrl,
       facebookImageUrl: fb.imageUrl,
+      instagramCaption: ig.caption,
+      instagramImageUrl: ig.imageUrl,
     });
   });
 }
@@ -56,7 +61,8 @@ function publishNextSocialPost() {
     liveSheet.appendRow([
       'Slot', 'Theme', 'LinkedIn_Comment', 'LinkedIn_Title', 'Website_URL',
       'Pinterest_Title', 'Pinterest_Description', 'Pinterest_Image_URL', 'Pinterest_Board_ID',
-      'Facebook_Message', 'Facebook_Link_URL', 'Facebook_Image_URL'
+      'Facebook_Message', 'Facebook_Link_URL', 'Facebook_Image_URL',
+      'Instagram_Caption', 'Instagram_Image_URL'
     ]);
   }
 
@@ -82,7 +88,9 @@ function publishNextSocialPost() {
     post.pinterestBoardId,
     post.facebookMessage,
     post.facebookLinkUrl,
-    post.facebookImageUrl
+    post.facebookImageUrl,
+    post.instagramCaption,
+    post.instagramImageUrl
   ]);
 
   // Advance pointer to the next post
