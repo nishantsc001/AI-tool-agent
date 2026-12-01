@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { BRAND_INFO } from '@/data/apexData';
+import SocialLinks from '@/components/apex/SocialLinks';
 import {
   PhoneCall,
   Mail,
@@ -355,6 +356,12 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
               <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
                 Connect directly with our engineering team on WhatsApp for fast turnarounds.
               </p>
+            </div>
+
+            {/* Social Media Channels Card */}
+            <div className="p-5 bg-[#14171D] border border-[#232730] rounded-sm">
+              <div className="text-xs text-[#9CA3AF] mb-3">Official Social Channels</div>
+              <SocialLinks variant="pills" />
             </div>
           </div>
         </div>

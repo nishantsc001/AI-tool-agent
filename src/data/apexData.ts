@@ -107,6 +107,11 @@ export const BRAND_INFO = {
     "GDPR Compliant Data Silos",
     "ISO/IEC 27001 Controls",
   ],
+  socials: {
+    linkedin: "https://www.linkedin.com/in/apex-core-19baa2452/",
+    facebook: "https://www.facebook.com/people/ApexCore/61577349102517/",
+    instagram: "https://www.instagram.com/apex_core_advisory/",
+  },
 };
 
 export const APEX_BRAND = BRAND_INFO;

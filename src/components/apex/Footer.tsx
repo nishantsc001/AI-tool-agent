@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BRAND_INFO } from '@/data/apexData';
+import SocialLinks from '@/components/apex/SocialLinks';
 import { ShieldCheck, PhoneCall, Mail, ArrowUpRight } from 'lucide-react';
 
 interface FooterProps {
@@ -66,6 +67,13 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
                 <span>Schedule Consultation</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
+            </div>
+
+            <div className="pt-2 space-y-2">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                Social Channels
+              </div>
+              <SocialLinks variant="compact" />
             </div>
           </div>
 

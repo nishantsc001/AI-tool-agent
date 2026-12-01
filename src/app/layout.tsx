@@ -64,6 +64,11 @@ const jsonLd = {
     "Database Orchestration",
     "Programmatic Infrastructure",
     "Meta CAPI & Server-Side Attribution"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/apex-core-19baa2452/",
+    "https://www.facebook.com/people/ApexCore/61577349102517/",
+    "https://www.instagram.com/apex_core_advisory/"
   ]
 };
 
