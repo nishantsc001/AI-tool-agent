@@ -1,0 +1,21 @@
+{
+  "istTimestamp": "2026-12-01T11:10:22.790Z",
+  "bundle": {
+    "slot": "morning",
+    "theme": "Server-Side Meta CAPI vs Client Pixels",
+    "linkedin": {
+      "comment": "Is your Meta ad account optimizing against incomplete data?\n\nBetween iOS privacy restrictions, ad blockers, and cookie expiration caps, browser pixels now miss up to 40% of conversion events.\n\nServer-Side Conversions API (CAPI) connects your server directly to Meta:\n✓ 100% signal delivery bypassing browser blockers.\n✓ Offline CRM conversion matching weeks after the initial click.\n✓ Algorithm trains on high-LTV buyers instead of tire-kickers.\n\nLearn how we engineer attribution infrastructure:\nhttps://apex-core-eta.vercel.app/services/attribution-engineering\n\n#MetaAds #CAPI #ROAS #PerformanceMarketing #AdAttribution",
+      "title": "Why Server-Side Meta CAPI is Essential for B2B",
+      "description": "Bypass browser ad blockers and send verified offline CRM revenue data back to Meta.",
+      "url": "https://apex-core-eta.vercel.app/services/attribution-engineering",
+      "imageUrl": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80"
+    },
+    "pinterest": {
+      "title": "Meta Pixel vs Server-Side CAPI: The Complete Comparison",
+      "description": "Why standard browser pixels lose 40% of your data and how server-side tracking lowers Customer Acquisition Cost.",
+      "boardId": "236298380388072986",
+      "sourceUrl": "https://apex-core-eta.vercel.app/services/attribution-engineering",
+      "imageUrl": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80"
+    }
+  }
+}
