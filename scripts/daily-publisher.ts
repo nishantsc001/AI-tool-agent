@@ -2,6 +2,12 @@
 // Autonomous Twice-Daily Content Engine for Apex & Core
 // Board ID: 236298380388072986 (AI Business Systems & Automation)
 
+export interface FacebookPostPayload {
+  message: string;
+  linkUrl: string;
+  imageUrl: string;
+}
+
 export interface SocialPostBundle {
   slot: 'morning' | 'evening';
   theme: string;
@@ -19,6 +25,7 @@ export interface SocialPostBundle {
     sourceUrl: string;
     imageUrl: string;
   };
+  facebook?: FacebookPostPayload;
 }
 
 export const TWICE_DAILY_SCHEDULE: Record<number, { morning: SocialPostBundle; evening: SocialPostBundle }> = {
@@ -447,4 +454,15 @@ export function getPostBundle(slot?: 'morning' | 'evening'): SocialPostBundle {
   // Determine slot based on current hour
   const currentHour = new Date().getHours();
   return currentHour < 14 ? scheduleForDay.morning : scheduleForDay.evening;
+}
+
+export function getFacebookPayload(bundle: SocialPostBundle): FacebookPostPayload {
+  if (bundle.facebook) {
+    return bundle.facebook;
+  }
+  return {
+    message: bundle.linkedin.comment,
+    linkUrl: bundle.linkedin.url,
+    imageUrl: bundle.linkedin.imageUrl || bundle.pinterest.imageUrl,
+  };
 }

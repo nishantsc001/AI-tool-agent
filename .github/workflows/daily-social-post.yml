@@ -1,4 +1,4 @@
-name: Twice-Daily Autonomous Social Broadcast (LinkedIn & Pinterest)
+name: Twice-Daily Autonomous Social Broadcast (LinkedIn, Pinterest & Facebook Page)
 
 on:
   schedule:
