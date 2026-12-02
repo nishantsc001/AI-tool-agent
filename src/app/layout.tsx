@@ -36,9 +36,6 @@ export const metadata: Metadata = {
     "Apex & Core Systems",
   ],
   authors: [{ name: "Apex & Core Systems Engineering Group" }],
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 const jsonLd = {
