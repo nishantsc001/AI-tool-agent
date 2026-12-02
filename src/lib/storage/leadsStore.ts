@@ -15,11 +15,42 @@ export interface PersistenceStatus {
   emailAlerts: boolean;
 }
 
-const ADMIN_SECRET = process.env.APEX_ADMIN_KEY || 'apex-lab-secret-2026';
+export interface SheetsDiagnostic {
+  configured: boolean;
+  urlValid: boolean;
+  urlHost?: string;
+  endsWithExec?: boolean;
+  httpStatus?: number;
+  finalHost?: string;
+  redirectedToSignIn?: boolean;
+  contentType?: string;
+  scriptOk?: boolean;
+  scriptError?: string;
+  leadCountInSheet?: number;
+  responsePreview?: string;
+  error?: string;
+  lastWriteResult?: {
+    at: string;
+    httpStatus?: number;
+    redirectedToSignIn?: boolean;
+    scriptOk?: boolean;
+    scriptError?: string;
+    responsePreview?: string;
+    error?: string;
+  };
+}
+
+const ADMIN_SECRET = (process.env.APEX_ADMIN_KEY || 'apex-lab-secret-2026').trim();
+
+function getCleanLeadsScriptUrl(): string {
+  const raw = (process.env.LEADS_SCRIPT_URL || '').trim();
+  return raw.replace(/^["']|["']$/g, '').trim();
+}
 
 // Keep in-memory list anchored on globalThis across Next.js dev/warm serverless reloads
 const globalForLeads = globalThis as unknown as {
   __apexUnifiedLeads?: UnifiedLeadRecord[];
+  __apexLastSheetsWrite?: SheetsDiagnostic['lastWriteResult'];
 };
 
 if (!globalForLeads.__apexUnifiedLeads) {
@@ -30,7 +61,7 @@ export function getPersistenceStatus(): PersistenceStatus {
   const hasSupabase = Boolean(
     process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
   );
-  const hasSheets = Boolean(process.env.LEADS_SCRIPT_URL);
+  const hasSheets = Boolean(getCleanLeadsScriptUrl());
   const hasResend = Boolean(process.env.RESEND_API_KEY);
 
   return {
@@ -72,16 +103,48 @@ export async function saveUnifiedLead(record: UnifiedLeadRecord): Promise<void> 
   }
 
   // 2. Optional permanent Google Sheets + Gmail Alert via Google Apps Script Web App
-  if (process.env.LEADS_SCRIPT_URL) {
+  const scriptUrl = getCleanLeadsScriptUrl();
+  if (scriptUrl) {
     tasks.push(
-      fetch(process.env.LEADS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          key: ADMIN_SECRET,
-          ...record,
-        }),
-      }).catch((err) => console.error('[leadsStore] Google Sheets save error:', err))
+      (async () => {
+        const at = new Date().toISOString();
+        try {
+          const res = await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              key: ADMIN_SECRET,
+              ...record,
+            }),
+            redirect: 'follow',
+          });
+          const text = await res.text();
+          const redirectedToSignIn = res.url.includes('accounts.google.com');
+          let parsed: { ok?: boolean; error?: string } | null = null;
+          try {
+            parsed = JSON.parse(text);
+          } catch {
+            // Non-JSON response (e.g. Google login HTML or deployment error page)
+          }
+          globalForLeads.__apexLastSheetsWrite = {
+            at,
+            httpStatus: res.status,
+            redirectedToSignIn,
+            scriptOk: parsed?.ok,
+            scriptError: parsed?.error,
+            responsePreview: parsed ? undefined : text.replace(/\s+/g, ' ').slice(0, 180),
+          };
+          if (!res.ok || redirectedToSignIn || parsed?.ok === false) {
+            console.error('[leadsStore] Google Sheets write failed:', globalForLeads.__apexLastSheetsWrite);
+          }
+        } catch (err: any) {
+          globalForLeads.__apexLastSheetsWrite = {
+            at,
+            error: err?.message || String(err),
+          };
+          console.error('[leadsStore] Google Sheets save error:', err);
+        }
+      })()
     );
   }
 
@@ -156,26 +219,97 @@ export async function getAllUnifiedLeads(): Promise<UnifiedLeadRecord[]> {
     } catch (err) {
       console.error('[leadsStore] Supabase fetch error:', err);
     }
-  } else if (process.env.LEADS_SCRIPT_URL) {
-    // Otherwise fetch persistent history from Google Sheets Web App if configured
-    try {
-      const sep = process.env.LEADS_SCRIPT_URL.includes('?') ? '&' : '?';
-      const res = await fetch(
-        `${process.env.LEADS_SCRIPT_URL}${sep}action=list&key=${encodeURIComponent(ADMIN_SECRET)}`,
-        { cache: 'no-store' }
-      );
-      if (res.ok) {
-        const payload = (await res.json()) as { leads?: UnifiedLeadRecord[] };
-        for (const r of payload.leads || []) {
-          if (r?.id) byId.set(r.id, r);
+  } else {
+    const scriptUrl = getCleanLeadsScriptUrl();
+    if (scriptUrl) {
+      // Otherwise fetch persistent history from Google Sheets Web App if configured
+      try {
+        const sep = scriptUrl.includes('?') ? '&' : '?';
+        const res = await fetch(
+          `${scriptUrl}${sep}action=list&key=${encodeURIComponent(ADMIN_SECRET)}`,
+          { cache: 'no-store', redirect: 'follow' }
+        );
+        if (res.ok && !res.url.includes('accounts.google.com')) {
+          const payload = (await res.json()) as { leads?: UnifiedLeadRecord[] };
+          for (const r of payload.leads || []) {
+            if (r?.id) byId.set(r.id, r);
+          }
         }
+      } catch (err) {
+        console.error('[leadsStore] Google Sheets fetch error:', err);
       }
-    } catch (err) {
-      console.error('[leadsStore] Google Sheets fetch error:', err);
     }
   }
 
   return Array.from(byId.values()).sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
+}
+
+export async function probeSheetsConnection(): Promise<SheetsDiagnostic> {
+  const scriptUrl = getCleanLeadsScriptUrl();
+  if (!scriptUrl) {
+    return { configured: false, urlValid: false };
+  }
+
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(scriptUrl);
+  } catch {
+    return {
+      configured: true,
+      urlValid: false,
+      error: 'LEADS_SCRIPT_URL is not a valid URL (did you paste Deployment ID instead of the https:// Web app URL?)',
+      lastWriteResult: globalForLeads.__apexLastSheetsWrite,
+    };
+  }
+
+  const endsWithExec = parsedUrl.pathname.endsWith('/exec');
+  try {
+    const sep = scriptUrl.includes('?') ? '&' : '?';
+    const res = await fetch(
+      `${scriptUrl}${sep}action=list&key=${encodeURIComponent(ADMIN_SECRET)}`,
+      { cache: 'no-store', redirect: 'follow' }
+    );
+    const text = await res.text();
+    const redirectedToSignIn = res.url.includes('accounts.google.com');
+    let finalHost: string | undefined;
+    try {
+      finalHost = new URL(res.url).host;
+    } catch {
+      finalHost = undefined;
+    }
+
+    let parsed: { ok?: boolean; error?: string; leads?: unknown[] } | null = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      // Non-JSON HTML returned
+    }
+
+    return {
+      configured: true,
+      urlValid: true,
+      urlHost: parsedUrl.host,
+      endsWithExec,
+      httpStatus: res.status,
+      finalHost,
+      redirectedToSignIn,
+      contentType: res.headers.get('content-type') || undefined,
+      scriptOk: parsed?.ok,
+      scriptError: parsed?.error,
+      leadCountInSheet: Array.isArray(parsed?.leads) ? parsed.leads.length : undefined,
+      responsePreview: parsed ? undefined : text.replace(/\s+/g, ' ').slice(0, 180),
+      lastWriteResult: globalForLeads.__apexLastSheetsWrite,
+    };
+  } catch (err: any) {
+    return {
+      configured: true,
+      urlValid: true,
+      urlHost: parsedUrl.host,
+      endsWithExec,
+      error: err?.message || String(err),
+      lastWriteResult: globalForLeads.__apexLastSheetsWrite,
+    };
+  }
 }
