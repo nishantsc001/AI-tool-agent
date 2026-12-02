@@ -19,7 +19,7 @@ export default function PricingPage() {
     <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => handleOpenModal('Pricing & Package Review')} />
 
-      <main className="flex-1 pt-24 sm:pt-28">
+      <main className="flex-1 pt-20 sm:pt-28">
         <PricingSection
           variant="dark"
           sourceTag="pricing-page-gate"

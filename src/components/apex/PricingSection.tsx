@@ -74,10 +74,10 @@ export default function PricingSection({
     : 'bg-[#0D0F12] border-[#232730] text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#10B981]';
 
   return (
-    <section id="pricing" className={`py-14 sm:py-20 ${sectionBg}`}>
+    <section id="pricing" className={`py-10 sm:py-20 ${sectionBg}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+        <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-10">
           <div
             className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium mb-3 ${
               isLight
@@ -111,9 +111,9 @@ export default function PricingSection({
         {/* Rule Enforcement: Pricing is NOT rendered in DOM until unlocked */}
         {!isUnlocked ? (
           <div className="relative max-w-5xl mx-auto">
-            {/* Non-sensitive masked placeholder cards in background */}
+            {/* Non-sensitive masked placeholder cards (desktop backdrop only so mobile has zero empty gap) */}
             <div
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 pointer-events-none select-none blur-sm opacity-45"
+              className="hidden md:grid md:grid-cols-3 gap-6 md:absolute md:inset-0 md:items-center pointer-events-none select-none blur-sm opacity-45"
               aria-hidden="true"
             >
               {['Starter Plan', 'Growth Suite', 'Enterprise Scope'].map((label, idx) => (
@@ -138,9 +138,9 @@ export default function PricingSection({
             </div>
 
             {/* Foreground Inline Gate Form */}
-            <div className="relative md:absolute md:inset-0 flex items-center justify-center mt-[-180px] md:mt-0 z-10 px-2">
+            <div className="relative z-10 flex items-center justify-center md:py-6">
               <div
-                className={`w-full max-w-lg rounded-2xl border p-6 sm:p-8 shadow-2xl ${
+                className={`w-full max-w-lg rounded-2xl border p-5 sm:p-8 shadow-2xl ${
                   isLight
                     ? 'bg-white/96 backdrop-blur-lg border-slate-200'
                     : 'bg-[#0D0F12]/96 backdrop-blur-lg border-[#2B313C]'
