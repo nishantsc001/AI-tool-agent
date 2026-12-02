@@ -51,8 +51,8 @@ jobs:
 
       - name: Commit Cloud Dispatch Logs
         run: |
-          git config --global user.name "Apex Cloud Automation"
-          git config --global user.email "automation@apexcore.io"
+          git config --global user.name "nishantsc001"
+          git config --global user.email "jow.nishantsc@gmail.com"
           git add data/cloud-dispatches/ || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(auto): record autonomous cloud social dispatch [skip ci]"
