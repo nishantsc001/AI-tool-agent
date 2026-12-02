@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-02T11:09:56.527Z",
+  "postIndex": 28,
+  "bundle": {
+    "slot": "morning",
+    "theme": "Turning Missed Calls Into Instant SMS Conversations",
+    "linkedin": {
+      "comment": "When a busy clinic cannot answer a call—or a prospective patient hangs up—every second counts.\n\nSending an instant, empathetic text within 10 seconds (\"Sorry we missed your call—would you like to book an exam or ask a quick question?\") saves up to 40% of abandoned inquiries.\n\nPair it with 24/7 AI voice answering so zero patients slip away:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DentalClinic #PatientExperience #MissedCallTextBack #HealthTech",
+      "title": "Missed-Call Text-Back + 24/7 AI Voice for Clinics",
+      "description": "Recover abandoned clinic calls automatically via sub-second AI voice and instant SMS.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "When a busy clinic cannot answer a call—or a prospective patient hangs up—every second counts.\n\nSending an instant, empathetic text within 10 seconds (\"Sorry we missed your call—would you like to book an exam or ask a quick question?\") saves up to 40% of abandoned inquiries.\n\nPair it with 24/7 AI voice answering so zero patients slip away:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DentalClinic #PatientExperience #MissedCallTextBack #HealthTech",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "When a busy clinic cannot answer a call—or a prospective patient hangs up—every second counts.\n\nSending an instant, empathetic text within 10 seconds (\"Sorry we missed your call—would you like to book an exam or ask a quick question?\") saves up to 40% of abandoned inquiries.\n\nPair it with 24/7 AI voice answering so zero patients slip away:\n\n#DentalClinic #PatientExperience #MissedCallTextBack #HealthTech\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
