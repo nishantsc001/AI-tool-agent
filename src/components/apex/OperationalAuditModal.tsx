@@ -210,12 +210,17 @@ export default function OperationalAuditModal({
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-[#6B7280]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B7280]">
               <span className="flex items-center gap-1">
                 <Lock className="w-3 h-3 text-[#10B981]" />
                 <span>NDA &amp; Confidentiality Protected</span>
               </span>
-              <span>Direct Phone: {BRAND_INFO.phoneDisplay}</span>
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="text-[#10B981] hover:underline font-medium"
+              >
+                Call Live AI Demo &amp; Book 24/7: {BRAND_INFO.phoneDisplay}
+              </a>
             </div>
           </form>
         )}

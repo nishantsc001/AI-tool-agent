@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/apex/Navbar';
 import Footer from '@/components/apex/Footer';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
+import { BRAND_INFO } from '@/data/apexData';
 import {
   Sparkles,
   Bot,
@@ -317,6 +318,16 @@ export default function LabHubPage() {
               workflows, and accelerate commercial growth.
             </p>
 
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs sm:text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+              >
+                <PhoneCall className="w-4 h-4 shrink-0" />
+                <span>Call Live 24/7 AI Receptionist Demo &amp; Book: {BRAND_INFO.phoneDisplay}</span>
+              </a>
+            </div>
+
             {/* Telemetry Strip */}
             <div className="mt-8 pt-6 border-t border-[#1E232E] grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="p-3.5 bg-[#14171D] border border-[#232730] rounded-sm">
@@ -479,6 +490,14 @@ export default function LabHubPage() {
                           <span>Launch Live</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
+                      ) : prod.id === 'voice-receptionist' ? (
+                        <a
+                          href={`tel:${BRAND_INFO.phone}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-mono font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors"
+                        >
+                          <PhoneCall className="w-3.5 h-3.5" />
+                          <span>Call Live Demo</span>
+                        </a>
                       ) : (
                         <button
                           type="button"
@@ -642,6 +661,14 @@ export default function LabHubPage() {
                     <span>Launch Product Now</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
+                ) : selectedProduct.id === 'voice-receptionist' ? (
+                  <a
+                    href={`tel:${BRAND_INFO.phone}`}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5" />
+                    <span>Call Live Demo: {BRAND_INFO.phoneDisplay}</span>
+                  </a>
                 ) : (
                   <button
                     type="button"

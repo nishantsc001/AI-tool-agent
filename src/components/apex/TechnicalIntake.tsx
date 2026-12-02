@@ -93,10 +93,10 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
       imageUrl: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=800&q=80',
     },
     {
-      city: 'US Client Desk',
-      tag: 'Telephony Operations',
+      city: 'US Live AI Demo Line',
+      tag: '24/7 AI Receptionist',
       address: '+1 (417) 228-4174',
-      region: 'North America Advisory & Support',
+      region: 'Call to Test AI Agent & Book Appointment',
       imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
     },
     {
@@ -294,23 +294,34 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
             </div>
 
             {/* Phone Call Card */}
-            <div className="p-5 bg-[#14171D] border border-[#232730] rounded-sm">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded bg-[#101318] border border-[#232730] flex items-center justify-center text-[#3B82F6]">
-                  <PhoneCall className="w-4 h-4" />
+            <div className="p-5 bg-[#14171D] border border-[#10B981]/30 rounded-sm">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded bg-[#10B981]/10 border border-[#10B981]/30 flex items-center justify-center text-[#10B981]">
+                    <PhoneCall className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-[#10B981] font-semibold">
+                      24/7 Live AI Demo &amp; Booking Line
+                    </div>
+                    <a
+                      href={`tel:${BRAND_INFO.phone}`}
+                      className="text-base font-bold text-[#F3F4F6] hover:text-[#10B981] transition-colors"
+                    >
+                      {BRAND_INFO.phoneDisplay}
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-xs text-[#9CA3AF]">Direct Telephone Line</div>
-                  <a
-                    href={`tel:${BRAND_INFO.phone}`}
-                    className="text-base font-bold text-[#F3F4F6] hover:text-[#3B82F6] transition-colors"
-                  >
-                    {BRAND_INFO.phoneDisplay}
-                  </a>
-                </div>
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="px-3 py-1.5 rounded-sm bg-[#10B981]/15 border border-[#10B981]/35 text-[11px] font-semibold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors shrink-0"
+                >
+                  Call Demo
+                </a>
               </div>
-              <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
-                Connects directly to our technical intake desk during business hours (08:00 – 18:00 PST).
+              <p className="mt-2.5 text-xs text-[#9CA3AF] leading-relaxed">
+                Call anytime to test our live AI voice receptionist, ask about working hours or
+                services, and book an appointment directly over the phone.
               </p>
             </div>
 

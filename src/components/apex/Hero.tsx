@@ -53,7 +53,7 @@ export default function Hero({
             </p>
 
             {/* Action Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
               <button
                 type="button"
                 onClick={onOpenConsultationModal}
@@ -63,9 +63,18 @@ export default function Hero({
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
 
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/40 text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-all shadow-sm cursor-pointer"
+                title="Call our 24/7 Live AI Voice Receptionist Demo to test and book an appointment"
+              >
+                <PhoneCall className="w-4 h-4 shrink-0" />
+                <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+              </a>
+
               <Link
                 href="/services"
-                className="btn-institutional-secondary group cursor-pointer text-sm px-6 py-3.5 text-center"
+                className="btn-institutional-secondary group cursor-pointer text-sm px-5 py-3.5 text-center"
               >
                 <span>View All Services</span>
                 <ArrowRight className="w-4 h-4 text-[#9CA3AF] group-hover:translate-x-0.5 transition-transform" />
@@ -141,9 +150,23 @@ export default function Hero({
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#1E232E] flex items-center justify-between text-xs">
-                  <span className="text-[#9CA3AF]">Root Repository Handover:</span>
-                  <span className="text-[#3B82F6] font-medium">Included on Every Project</span>
+                <div className="mt-4 pt-3 border-t border-[#1E232E] space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#9CA3AF]">Root Repository Handover:</span>
+                    <span className="text-[#3B82F6] font-medium">Included on Every Project</span>
+                  </div>
+                  <a
+                    href={`tel:${BRAND_INFO.phone}`}
+                    className="flex items-center justify-between p-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 hover:bg-[#10B981]/20 transition-colors group"
+                  >
+                    <span className="flex items-center gap-2 text-[#10B981] font-semibold">
+                      <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                      <span>24/7 AI Receptionist Demo:</span>
+                    </span>
+                    <span className="text-white font-mono font-bold group-hover:text-[#10B981] transition-colors">
+                      {BRAND_INFO.phoneDisplay}
+                    </span>
+                  </a>
                 </div>
               </div>
             </div>

@@ -110,6 +110,14 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
             {/* Right: Operational Governance & Telemetry Links */}
             <div className="flex items-center gap-4 text-[11px]">
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="text-[#10B981] hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+              >
+                <Phone className="w-3 h-3" />
+                <span>Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+              </a>
+              <span className="text-[#333945]">|</span>
               <Link
                 href="/contract"
                 className="hover:text-white transition-colors"
@@ -369,8 +377,16 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               </Link>
             </nav>
 
-            {/* Right Action Button (44px tap target standard) */}
-            <div className="hidden sm:flex items-center gap-3">
+            {/* Right Action Buttons (44px tap target standard) */}
+            <div className="hidden sm:flex items-center gap-2.5">
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="hidden lg:inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[40px] rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+                title="Call 24/7 Live AI Receptionist Demo & Book Appointment"
+              >
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <span>AI Demo: {BRAND_INFO.phoneDisplay}</span>
+              </a>
               <button
                 type="button"
                 onClick={onOpenConsultationModal}
@@ -527,7 +543,15 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
             </div>
 
             {/* Mobile Bottom Actions */}
-            <div className="pt-6 border-t border-[#232730]">
+            <div className="pt-6 border-t border-[#232730] space-y-2.5">
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+              </a>
               <button
                 type="button"
                 onClick={() => {

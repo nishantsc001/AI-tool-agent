@@ -193,10 +193,13 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
             </div>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <span className="text-[#6B7280] block text-[10px] uppercase">Telephone (US Desk):</span>
-                <a href={`tel:${BRAND_INFO.phone}`} className="text-[#D1D5DB] hover:text-white font-medium">
+                <span className="text-[#10B981] block text-[10px] uppercase font-semibold">24/7 Live AI Demo &amp; Booking Line:</span>
+                <a href={`tel:${BRAND_INFO.phone}`} className="text-[#F3F4F6] hover:text-[#10B981] font-semibold transition-colors block mt-0.5">
                   {BRAND_INFO.phoneDisplay}
                 </a>
+                <span className="text-[#9CA3AF] text-[11px] block mt-0.5">
+                  Call anytime to test AI &amp; book
+                </span>
               </li>
               <li>
                 <span className="text-[#6B7280] block text-[10px] uppercase">Technical Intake:</span>

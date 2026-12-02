@@ -75,12 +75,12 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
     },
     {
       id: 'voice-agents',
-      badge: 'AI VOICE IMPACT',
+      badge: 'LIVE AI DEMO',
       badgeClass: 'text-blue-400 bg-blue-500/10 border-blue-500/25',
       icon: PhoneCall,
       iconColor: 'text-blue-400',
-      text: 'Sub-480ms conversational AI voice agents eliminate 99.4% of missed after-hours inquiries & patient drop-off',
-      cta: 'Hear Voice Demo',
+      text: 'Test our 24/7 AI Voice Receptionist live & book an appointment by calling +1 (417) 228-4174',
+      cta: 'Call +1 (417) 228-4174',
     },
     {
       id: 'web-conversion',

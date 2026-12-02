@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { PROCESS_STEPS } from '@/data/apexData';
-import { ArrowRight, CheckCircle2, FileText, Check } from 'lucide-react';
+import { PROCESS_STEPS, BRAND_INFO } from '@/data/apexData';
+import { ArrowRight, CheckCircle2, FileText, Check, PhoneCall } from 'lucide-react';
 
 interface DiagnosticProtocolProps {
   onOpenConsultationModal: () => void;
@@ -103,14 +103,24 @@ export default function DiagnosticProtocol({ onOpenConsultationModal }: Diagnost
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenConsultationModal}
-            className="btn-institutional-primary text-xs shrink-0 px-5 py-2.5 cursor-pointer"
-          >
-            <span>Plan Your Project</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={`tel:${BRAND_INFO.phone}`}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+            >
+              <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+              <span>Test Live AI Line: {BRAND_INFO.phoneDisplay}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenConsultationModal}
+              className="btn-institutional-primary text-xs shrink-0 px-5 py-2.5 cursor-pointer"
+            >
+              <span>Plan Your Project</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

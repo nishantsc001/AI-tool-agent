@@ -6,7 +6,7 @@ import Navbar from '@/components/apex/Navbar';
 import Footer from '@/components/apex/Footer';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
 import { SERVICES, BRAND_INFO } from '@/data/apexData';
-import { ArrowRight, CheckCircle2, ShieldCheck, ArrowLeft, Check, Code2, Server, Clock, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, ArrowLeft, Check, Code2, Server, Clock, ChevronRight, PhoneCall } from 'lucide-react';
 
 interface ServiceDetailClientProps {
   slug: string;
@@ -64,6 +64,14 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   <span>Scope This System</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
+
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+                >
+                  <PhoneCall className="w-4 h-4 shrink-0" />
+                  <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+                </a>
 
                 <Link
                   href="/services"
