@@ -48,14 +48,14 @@ By Monday morning, over half of those callers have booked with another practice.
 At Apex & Core, our sub-500ms conversational AI receptionist answers calls 24/7, qualifies urgency, and confirms appointments directly into your practice software.
 
 Benchmark your clinic's booking & response latency:
-https://apex-core-eta.vercel.app/lab/audit
+https://apex-core-eta.vercel.app/ai-receptionist
 
 How many missed calls hit your front desk after 5 PM last week?
 
 #DentalPractice #HealthcareAI #AIReceptionist #ClinicGrowth`,
     title: 'Why 62% of Clinic Patients Hang Up on Voicemail',
     description: 'How autonomous conversational AI voice agents capture after-hours patient appointments 24/7.',
-    url: 'https://apex-core-eta.vercel.app/lab/audit',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 2
@@ -72,12 +72,12 @@ With autonomous calendar synchronization:
 ▸ Instant SMS confirmation dispatched with digital intake forms
 
 Read the full clinical architecture breakdown:
-https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #MedicalPractice #DentalOps #WorkflowAutomation #HealthTech`,
     title: 'Eliminating Front-Desk Voicemail Burnout with AI',
     description: 'How automated calendar synchronization restores 2.5 hours per day to clinical staff.',
-    url: 'https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 3
@@ -91,14 +91,14 @@ Wait two hours, and you are effectively donating paid ad spend to competitors.
 Our speed-to-lead pipeline deploys instant SMS & WhatsApp qualification within 30 seconds of a form submit—and books qualified buyers straight onto your calendar.
 
 Test your website's response speed for free:
-https://apex-core-eta.vercel.app/lab/audit
+https://apex-core-eta.vercel.app/ai-receptionist
 
 What is your team's real median response time on Friday evenings?
 
 #SpeedToLead #SalesAcceleration #B2BMarketing #Automation`,
     title: 'The Sub-30-Second Speed to Lead Blueprint',
     description: 'Convert ad clicks into scheduled meetings before prospective clients leave your website.',
-    url: 'https://apex-core-eta.vercel.app/lab/audit',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 4
@@ -112,12 +112,12 @@ Leads sit trapped in Meta Ad Manager, text threads live on rep phones, and HubSp
 At Apex & Core, we engineer bi-directional CRM pipelines where every call transcript, SMS thread, and stage change syncs in real time with idempotent retries.
 
 Explore our CRM & database engineering architecture:
-https://apex-core-eta.vercel.app/services/crm-database
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #CRM #HubSpot #Salesforce #DataPipelines #SystemsEngineering`,
     title: 'Fixing the Broken CRM & Ad Lead Pipeline',
     description: 'Bi-directional synchronization connecting ad forms, SMS threads, and sales pipelines.',
-    url: 'https://apex-core-eta.vercel.app/services/crm-database',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 5
@@ -134,12 +134,12 @@ Server-Side Conversions API (CAPI) closes the loop:
 ▸ Lower CAC by feeding real contract value back to the ad auction
 
 See how we engineer attribution infrastructure:
-https://apex-core-eta.vercel.app/services/attribution-engineering
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #MetaAds #CAPI #ROAS #PerformanceMarketing #AdAttribution`,
     title: 'Why Server-Side Meta CAPI is Essential for B2B',
     description: 'Bypass browser ad blockers and feed verified offline CRM revenue back to Meta.',
-    url: 'https://apex-core-eta.vercel.app/services/attribution-engineering',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 6
@@ -151,12 +151,12 @@ https://apex-core-eta.vercel.app/services/attribution-engineering
 When your CRM automatically signals Meta which campaign produced a $25,000 signed contract, the algorithm stops bidding on low-intent clicks.
 
 Read our complete server-side attribution blueprint:
-https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #DataEngineering #AdTech #CAC #ROASOptimization`,
     title: 'Closed-Loop Ad Attribution Engineering Guide',
     description: 'How server-to-server data pipelines connect ad spend directly to closed revenue.',
-    url: 'https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 7
@@ -172,12 +172,12 @@ https://apex-core-eta.vercel.app/blog/closed-loop-meta-capi-attribution-guide
 ▸ Missing security & schema metadata
 
 Run our free 100-point diagnostic scan on your URL:
-https://apex-core-eta.vercel.app/lab/audit
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #CRO #WebDevelopment #UXDesign #BusinessGrowth`,
     title: '5 Warning Signs Your Website Is Silently Repelling Clients',
     description: 'Run our free 60-second diagnostic audit to detect conversion leaks on your site.',
-    url: 'https://apex-core-eta.vercel.app/lab/audit',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 8
@@ -189,12 +189,12 @@ https://apex-core-eta.vercel.app/lab/audit
 Sub-second page transitions, instant lead capture hooks, and clean architecture are no longer optional for high-ticket service brands.
 
 Read the full breakdown on our Engineering Journal:
-https://apex-core-eta.vercel.app/blog/5-signs-your-business-website-is-silently-repelling-clients
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #WebEngineering #Nextjs #CRO #SoftwareArchitecture`,
     title: '5 Signs Your Website Is Repelling Clients (Article)',
     description: 'Read the in-depth architectural breakdown on page speed and mobile conversion.',
-    url: 'https://apex-core-eta.vercel.app/blog/5-signs-your-business-website-is-silently-repelling-clients',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 9
@@ -209,12 +209,12 @@ With multimodal OCR and strict JSON schema validation:
 ▸ Low-confidence rows route straight to a fast human review queue
 
 Explore our production AI tools in the Solutions Lab:
-https://apex-core-eta.vercel.app/lab
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #DocumentAI #OCR #EnterpriseAutomation #Operations`,
     title: 'Autonomous Document Processing for Commercial Operations',
     description: 'Extract clean structured schemas from contracts, invoices, and commercial specs.',
-    url: 'https://apex-core-eta.vercel.app/lab',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 10
@@ -229,12 +229,12 @@ We engineered an automated 38-second outbound verification call paired with serv
 ▸ Lead-to-show rate: +141%
 
 Inspect the full case study:
-https://apex-core-eta.vercel.app/#case-studies
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #SolarEnergy #CleanTech #SpeedToLead #Automation`,
     title: 'SunPeak Commercial Infrastructure Case Study',
     description: 'How 38-second automated lead response cut Customer Acquisition Cost by 44%.',
-    url: 'https://apex-core-eta.vercel.app/#case-studies',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 11
@@ -251,12 +251,12 @@ Inside our SupportMesh architecture:
 ▸ Instant human handoff whenever confidence drops below threshold
 
 Explore our production AI systems:
-https://apex-core-eta.vercel.app/lab
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #EnterpriseAI #CustomerSupport #RAG #SystemsEngineering`,
     title: 'Deploying Enterprise AI Support Without Hallucinations',
     description: 'Knowledge-grounded AI support systems with confidence gates and human escalation.',
-    url: 'https://apex-core-eta.vercel.app/lab',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 12
@@ -268,12 +268,12 @@ https://apex-core-eta.vercel.app/lab
 If nobody answers until Monday morning, your competitors already own the relationship.
 
 Run a free diagnostic scan on your site to verify your mobile and after-hours lead capture mechanics:
-https://apex-core-eta.vercel.app/lab/audit
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #BusinessOperations #LeadCapture #AITelephony #ApexCore`,
     title: 'Eliminate After-Hours Pipeline Leakage',
     description: 'Audit your weekend and after-hours capture mechanics with the Apex & Core Scanner.',
-    url: 'https://apex-core-eta.vercel.app/lab/audit',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 13
@@ -287,12 +287,12 @@ If your website traps them behind a static contact form until Monday, you lose u
 An autonomous front desk captures, qualifies, and schedules them in real time without adding payroll.
 
 Test your site right now:
-https://apex-core-eta.vercel.app/lab/audit
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #AIAutomation #CRO #DentalMarketing #RevenueOps`,
     title: 'Capture 30% More Weekend Business Inquiries',
     description: 'Never miss a high-intent weekend inquiry with autonomous front-desk booking.',
-    url: 'https://apex-core-eta.vercel.app/lab/audit',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 14
@@ -304,12 +304,12 @@ https://apex-core-eta.vercel.app/lab/audit
 They automate inbound calls, calendar booking, document parsing, and CRM sync—freeing senior staff for high-value delivery.
 
 Explore all 6 interactive engines inside our Solutions Lab:
-https://apex-core-eta.vercel.app/lab
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #EnterpriseSoftware #AutonomousOperations #AITools #ApexCore`,
     title: 'The Six Autonomous Engines of Modern Business',
     description: 'Explore our interactive catalog of voice, automation, OCR, and attribution engines.',
-    url: 'https://apex-core-eta.vercel.app/lab',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 15 (Dental Micro-Moment)
@@ -326,14 +326,14 @@ That is the Apex Specialty Dental deployment:
 ▸ Average call answer speed: under 1.5 seconds
 
 See the verified clinical case study:
-https://apex-core-eta.vercel.app/#case-studies
+https://apex-core-eta.vercel.app/ai-receptionist
 
 What happens when an emergency dental patient calls your clinic at 10 PM?
 
 #Dentistry #DentalPracticeGrowth #AIReceptionist #DentalOps`,
     title: 'How a 5-Location Dental Group Recovered $71.4k/mo in Surgical Calls',
     description: 'Verified Dentrix-integrated AI voice triage case study with <0.5% missed emergency calls.',
-    url: 'https://apex-core-eta.vercel.app/#case-studies',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 16 (Dental No-Show & Hygiene Recall)
@@ -348,12 +348,12 @@ Instead of paying staff to manually dial overdue recall lists:
 ▸ Sync confirmed appointments straight back to your schedule
 
 Explore our 24/7 dental & medical voice architecture:
-https://apex-core-eta.vercel.app/services/voice-telephony
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #DentalPractice #DentistLife #PatientRetention #HealthcareAutomation`,
     title: 'Automating Dental Recall & Cancellation Recovery',
     description: 'Turn last-minute dental chair cancellations into booked patients via autonomous AI follow-up.',
-    url: 'https://apex-core-eta.vercel.app/services/voice-telephony',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 17 (100% Client Code Ownership)
@@ -370,14 +370,14 @@ Every Apex & Core build includes:
 ▸ Full OpenTelemetry logging and documentation handover
 
 See how we engineer client-owned digital infrastructure:
-https://apex-core-eta.vercel.app/services/web-platforms
+https://apex-core-eta.vercel.app/ai-receptionist
 
 Should businesses ever sign up for software pipelines they do not own?
 
 #SoftwareEngineering #TechOwnership #SaaS #CTO`,
     title: 'Why 100% Code Ownership Beats Black-Box Agency Retainers',
     description: 'Build production websites and automation pipelines with full repository and cloud ownership.',
-    url: 'https://apex-core-eta.vercel.app/services/web-platforms',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 18 (Dormant Database Reactivation — Thorne Property Group)
@@ -394,12 +394,12 @@ We deployed an autonomous conversational reactivation sequence:
 ▸ $8.4M in attributed closed asset transactions
 
 Read the case study:
-https://apex-core-eta.vercel.app/#case-studies
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #RealEstateTech #CRMReactivation #B2BGrowth #RevenueOperations`,
     title: 'Reactivating 1,800 Dormant Contacts into $8.4M in Pipeline',
     description: 'How Thorne Property Group booked 34 qualified showings in 30 days from existing CRM leads.',
-    url: 'https://apex-core-eta.vercel.app/#case-studies',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 19 (HIPAA & SOC2 Voice Telephony)
@@ -414,12 +414,12 @@ Healthcare & multi-location dental groups require zero-trust engineering from da
 ▸ Deterministic state & audit-ready call transcripts
 
 Learn how we build compliant voice infrastructure:
-https://apex-core-eta.vercel.app/services/voice-telephony
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI`,
     title: 'Engineering HIPAA-Aligned AI Receptionists for Clinics',
     description: 'Zero-trust voice telephony and clinical scheduling built for multi-location medical practices.',
-    url: 'https://apex-core-eta.vercel.app/services/voice-telephony',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 20 (Multi-Location Call Overflow)
@@ -431,12 +431,12 @@ https://apex-core-eta.vercel.app/services/voice-telephony
 Hiring another full-time receptionist fixes one line. Autonomous voice telephony scales to 50 concurrent calls instantaneously—with zero hold music and zero dropped leads.
 
 Explore interactive AI task agents:
-https://apex-core-eta.vercel.app/task-agents
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #CustomerExperience #CallCenterAI #ClinicOperations #VoiceAgents`,
     title: 'Handling 50 Concurrent Inbound Calls With Zero Hold Time',
     description: 'Eliminate peak-hour busy signals and voicemail abandonment across multi-location offices.',
-    url: 'https://apex-core-eta.vercel.app/task-agents',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 21 (Idempotent Webhooks & No Lost Leads)
@@ -451,12 +451,12 @@ Production revenue pipelines cannot rely on hope:
 ▸ Dead-letter alerts flag anomalies immediately
 
 Inspect how we engineer rock-solid CRM pipelines:
-https://apex-core-eta.vercel.app/services/crm-database
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #DataEngineering #Webhooks #RevOps #SoftwareArchitecture`,
     title: 'Idempotent CRM Pipelines That Never Drop a Lead',
     description: 'Replace fragile point-and-click hacks with retry-buffered, deterministic CRM sync.',
-    url: 'https://apex-core-eta.vercel.app/services/crm-database',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 22 (Interactive Website Audit Tool)
@@ -471,12 +471,12 @@ In under 60 seconds, our live Website Diagnostic Crawler inspects:
 ▸ SSL, HSTS, CSP & technical SEO hygiene
 
 Test your domain right now—free, no signup wall:
-https://apex-core-eta.vercel.app/lab/audit
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #SEO #WebPerformance #ConversionRate #DigitalMarketing`,
     title: 'Free 60-Second Conversion & Security Website Audit',
     description: 'Scan your business website for speed, CRO, and security gaps in the Apex Solutions Lab.',
-    url: 'https://apex-core-eta.vercel.app/lab/audit',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 23 (Dental Implant & High-Ticket Consult Qualification)
@@ -490,12 +490,12 @@ When a high-value implant inquiry lands on your site or phone at 8 PM, a delayed
 Automated pre-qualification answers common pricing & insurance questions immediately and books the consult on the spot.
 
 See how Apex Specialty Dental did it:
-https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #ImplantDentistry #CosmeticDentistry #DentalGrowth #AI`,
     title: 'Capturing High-Value Implant & Cosmetic Dental Consults 24/7',
     description: 'How instant AI triage protects high-margin dental consultations from after-hours drop-off.',
-    url: 'https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-receptionist',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1629909615182-c846dad1c51b?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 24 (Task Agents & Autonomous Workflows)
@@ -507,14 +507,14 @@ https://apex-core-eta.vercel.app/blog/why-clinics-lose-after-hours-inquiries-ai-
 Purpose-built task agents automate repeatable workflows end-to-end—with human approval checkpoints wherever stakes are high.
 
 Browse live autonomous task agents & capabilities:
-https://apex-core-eta.vercel.app/task-agents
+https://apex-core-eta.vercel.app/ai-receptionist
 
 Which repetitive weekly task would you automate first if you could trust the accuracy?
 
 #AIAgents #WorkflowAutomation #Productivity #B2BSaaS`,
     title: 'Autonomous Task Agents Built for Real Business Operations',
     description: 'Deploy verifiable AI task agents with structured outputs and human-in-the-loop safety.',
-    url: 'https://apex-core-eta.vercel.app/task-agents',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 25 (4-Week Production Delivery Sprint)
@@ -529,12 +529,12 @@ Our 4-week sprint blueprint moves cleanly from bottleneck audit to production de
 ▸ Week 04: Load testing, team training & full repo handover
 
 Book a technical architecture consultation:
-https://apex-core-eta.vercel.app/contact
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #AgileEngineering #CustomSoftware #TechAdvisory #ProductDelivery`,
     title: '4-Week Engineering Sprints: Zero Bloat, Production Ready',
     description: 'See how Apex & Core ships custom platforms, voice systems, and CRM pipelines in 4 weeks.',
-    url: 'https://apex-core-eta.vercel.app/contact',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 26 (Next.js Edge Web Platforms)
@@ -549,12 +549,12 @@ We architect custom Next.js edge platforms designed for:
 ▸ Hardened security headers & technical SEO out of the box
 
 Explore custom web platform engineering:
-https://apex-core-eta.vercel.app/services/web-platforms
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #Nextjs #WebDevelopment #Performance #SaaSEngineering`,
     title: 'Why High-Growth Companies Outgrow Bloated Website Templates',
     description: 'Custom Next.js edge web platforms built for speed, security, and lead conversion.',
-    url: 'https://apex-core-eta.vercel.app/services/web-platforms',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 27 (Home Services & Solar Instant Quote Pipelines)
@@ -566,12 +566,12 @@ https://apex-core-eta.vercel.app/services/web-platforms
 Wait 4 hours to call back a web lead, and they have already scheduled two site visits with competitors.
 
 Connect your web forms to sub-45-second voice/SMS qualification and book site surveys automatically:
-https://apex-core-eta.vercel.app/blog/the-speed-to-lead-formula-under-30-second-conversion
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #HomeServices #SolarMarketing #HVAC #LeadResponse`,
     title: 'Win 60% More Jobs by Calling Homeowners in Under 45 Seconds',
     description: 'Automated outbound call & SMS qualification for solar, roofing, and home improvement teams.',
-    url: 'https://apex-core-eta.vercel.app/blog/the-speed-to-lead-formula-under-30-second-conversion',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 28 (Executive Telemetry Dashboard)
@@ -583,12 +583,12 @@ https://apex-core-eta.vercel.app/blog/the-speed-to-lead-formula-under-30-second-
 Unified engineering ties ad spend, voice call outcomes, CRM deal stages, and closed revenue into one real-time view.
 
 Explore how we connect attribution and CRM data:
-https://apex-core-eta.vercel.app/services/attribution-engineering
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #DataAnalytics #RevOps #ExecutiveDashboard #BusinessIntelligence`,
     title: 'Replace Friday Spreadsheets With Real-Time Revenue Telemetry',
     description: 'Connect ad spend, AI voice transcripts, and CRM pipeline stages into one live truth source.',
-    url: 'https://apex-core-eta.vercel.app/services/attribution-engineering',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 29 (Dental & Medical Group Multi-Channel Follow-Up)
@@ -600,12 +600,12 @@ https://apex-core-eta.vercel.app/services/attribution-engineering
 Sending an instant, empathetic text within 10 seconds ("Sorry we missed your call—would you like to book an exam or ask a quick question?") saves up to 40% of abandoned inquiries.
 
 Pair it with 24/7 AI voice answering so zero patients slip away:
-https://apex-core-eta.vercel.app/services/voice-telephony
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #DentalClinic #PatientExperience #MissedCallTextBack #HealthTech`,
     title: 'Missed-Call Text-Back + 24/7 AI Voice for Clinics',
     description: 'Recover abandoned clinic calls automatically via sub-second AI voice and instant SMS.',
-    url: 'https://apex-core-eta.vercel.app/services/voice-telephony',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80',
   },
   // Day 30 (Technical Architecture Audit Offer)
@@ -617,12 +617,12 @@ https://apex-core-eta.vercel.app/services/voice-telephony
 In a 30-minute technical session, our engineers map your exact stack, pinpoint revenue leaks, and outline a concrete build roadmap—zero fluff, zero hard sell.
 
 Schedule your consultation or call +1 (417) 228-4174:
-https://apex-core-eta.vercel.app/contact
+https://apex-core-eta.vercel.app/ai-receptionist
 
 #SystemsEngineering #AIAdvisory #B2BAutomation #ApexCore`,
     title: 'Map Your Automation & Software Roadmap With Apex & Core',
     description: 'Book a technical consultation to audit your voice, CRM, web platform, and attribution stack.',
-    url: 'https://apex-core-eta.vercel.app/contact',
+    url: 'https://apex-core-eta.vercel.app/ai-receptionist',
     imageUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80',
   },
 ];
@@ -649,7 +649,7 @@ function seedToBundle(seed: RawPostSeed): SocialPostBundle {
       imageUrl: seed.imageUrl,
     },
     instagram: {
-      caption: `${cleanBody}\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app`.slice(0, 2200),
+      caption: `${cleanBody}\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist`.slice(0, 2200),
       imageUrl: seed.imageUrl.replace('w=1200', 'w=1080'),
     },
   };
