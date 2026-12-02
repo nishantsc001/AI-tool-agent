@@ -77,7 +77,7 @@ export default function DashboardPage() {
   // Agent Studio & Config state
   const [voicePersona, setVoicePersona] = useState<'sarah' | 'alex' | 'liam'>('sarah');
   const [latencyTarget, setLatencyTarget] = useState<'350ms' | '450ms' | '600ms'>('450ms');
-  const [forwardingNumber, setForwardingNumber] = useState('+1 (650) 491-3377');
+  const [forwardingNumber, setForwardingNumber] = useState('+1 (417) 228-4174');
   const [agentInstructions, setAgentInstructions] = useState(
     `You are the 24/7 AI Voice Executive for our enterprise services.
 - Greet callers warmly within 500ms of connect.
@@ -990,18 +990,10 @@ export default function DashboardPage() {
                   <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-400">
                     <button
                       type="button"
-                      onClick={() => setForwardingNumber('+1 (650) 491-3377')}
+                      onClick={() => setForwardingNumber('+1 (417) 228-4174')}
                       className="text-sky-400 hover:underline"
                     >
-                      Use US Line: +1 (650) 491-3377
-                    </button>
-                    <span>•</span>
-                    <button
-                      type="button"
-                      onClick={() => setForwardingNumber('+91 88251 22097')}
-                      className="text-emerald-400 hover:underline"
-                    >
-                      Use India Line: +91 88251 22097
+                      Use US Line: +1 (417) 228-4174
                     </button>
                   </div>
                 </div>
@@ -1305,7 +1297,7 @@ export default function DashboardPage() {
                   <input
                     type="tel"
                     required
-                    placeholder="+1 (650) 491-3377"
+                    placeholder="+1 (417) 228-4174"
                     value={newLeadForm.phone}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, phone: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-sky-500"

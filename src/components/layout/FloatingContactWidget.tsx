@@ -52,12 +52,12 @@ export default function FloatingContactWidget({ onOpenVoiceDemo }: FloatingConta
 
             {/* Direct US Phone Line */}
             <a
-              href="tel:+16504913377"
+              href="tel:+14172284174"
               className="w-full p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 font-medium flex items-center justify-between transition-all"
             >
               <div className="flex items-center gap-2 font-mono">
                 <PhoneCall className="w-4 h-4 text-sky-400" />
-                <span>US Line: +1 (650) 491-3377</span>
+                <span>US Line: +1 (417) 228-4174</span>
               </div>
               <span className="text-[10px] text-slate-400 font-sans">Call</span>
             </a>

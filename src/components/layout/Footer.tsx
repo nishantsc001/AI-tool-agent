@@ -61,11 +61,11 @@ export default function Footer() {
                   US Direct Telephony Line:
                 </span>
                 <a
-                  href="tel:+16504913377"
+                  href="tel:+14172284174"
                   className="text-slate-200 hover:text-emerald-400 transition-colors flex items-center gap-2 font-mono"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>+1 (650) 491-3377</span>
+                  <span>+1 (417) 228-4174</span>
                 </a>
               </li>
 

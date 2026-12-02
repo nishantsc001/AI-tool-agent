@@ -616,7 +616,7 @@ https://apex-core-eta.vercel.app/services/voice-telephony
 
 In a 30-minute technical session, our engineers map your exact stack, pinpoint revenue leaks, and outline a concrete build roadmap—zero fluff, zero hard sell.
 
-Schedule your consultation or call +1 (650) 491-3377:
+Schedule your consultation or call +1 (417) 228-4174:
 https://apex-core-eta.vercel.app/contact
 
 #SystemsEngineering #AIAdvisory #B2BAutomation #ApexCore`,

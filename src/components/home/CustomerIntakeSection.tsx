@@ -106,11 +106,11 @@ export default function CustomerIntakeSection() {
                     US Telephony &amp; Voice Desk
                   </span>
                   <a
-                    href="tel:+16504913377"
+                    href="tel:+14172284174"
                     className="text-white hover:text-emerald-400 font-mono font-bold transition-colors flex items-center gap-2 text-sm"
                   >
                     <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>+1 (650) 491-3377</span>
+                    <span>+1 (417) 228-4174</span>
                   </a>
                 </div>
               </div>
@@ -334,7 +334,7 @@ export default function CustomerIntakeSection() {
 
                 <p className="text-[11px] text-center text-slate-400">
                   By submitting, you agree to receive a tailored project proposal. You can also call our US desk at{' '}
-                  <a href="tel:+16504913377" className="text-emerald-400 underline">+1 (650) 491-3377</a>.
+                  <a href="tel:+14172284174" className="text-emerald-400 underline">+1 (417) 228-4174</a>.
                 </p>
               </form>
             ) : (
@@ -374,11 +374,11 @@ export default function CustomerIntakeSection() {
 
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href="tel:+16504913377"
+                    href="tel:+14172284174"
                     className="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg"
                   >
                     <PhoneCall className="w-4 h-4" />
-                    <span>Call US Desk (+1 650 491-3377)</span>
+                    <span>Call US Desk (+1 417 228-4174)</span>
                   </a>
 
                   <button
