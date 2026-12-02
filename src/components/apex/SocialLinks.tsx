@@ -52,12 +52,15 @@ const SOCIAL_ITEMS: SocialItem[] = [
 
 interface SocialLinksProps {
   variant?: 'compact' | 'pills';
+  theme?: 'dark' | 'light';
 }
 
 /**
  * Shared social channel links sourced from BRAND_INFO.socials.
  */
-export default function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
+export default function SocialLinks({ variant = 'compact', theme = 'dark' }: SocialLinksProps) {
+  const isLight = theme === 'light';
+
   if (variant === 'pills') {
     return (
       <div className="flex flex-wrap items-center gap-2.5">
@@ -68,7 +71,11 @@ export default function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${BRAND_INFO.name} on ${item.label} (${item.handle})`}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 bg-[#101318] border border-[#232730] rounded text-xs font-medium text-[#E5E7EB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${item.hoverClass}`}
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 border rounded text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+              isLight
+                ? 'bg-white border-slate-200 text-slate-700 hover:text-slate-900'
+                : 'bg-[#101318] border-[#232730] text-[#E5E7EB]'
+            } ${item.hoverClass}`}
           >
             {item.icon}
             <span>{item.label}</span>
@@ -89,7 +96,11 @@ export default function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
           rel="noopener noreferrer"
           aria-label={`${BRAND_INFO.name} on ${item.label}`}
           title={`${item.label} — ${item.handle}`}
-          className={`inline-flex items-center justify-center w-10 h-10 bg-[#14171D] border border-[#232730] rounded text-[#D1D5DB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${item.hoverClass}`}
+          className={`inline-flex items-center justify-center w-10 h-10 border rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+            isLight
+              ? 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-white'
+              : 'bg-[#14171D] border-[#232730] text-[#D1D5DB]'
+          } ${item.hoverClass}`}
         >
           {item.icon}
         </a>
