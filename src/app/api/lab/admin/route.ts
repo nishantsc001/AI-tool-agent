@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAdminMetrics, getAllAuditReports, getConsultationRequests } from '@/lib/storage/memoryStore';
+import { getAllUnifiedLeads, getPersistenceStatus } from '@/lib/storage/leadsStore';
 
 const ADMIN_SECRET = process.env.APEX_ADMIN_KEY || 'apex-lab-secret-2026';
 
@@ -33,13 +34,20 @@ export async function GET(request: Request) {
       aiProvider: r.aiProviderUsed,
     }));
     const consultations = getConsultationRequests();
+    const leads = await getAllUnifiedLeads();
+    const persistence = getPersistenceStatus();
 
     return NextResponse.json({
       success: true,
       timestamp: new Date().toISOString(),
-      metrics,
+      persistence,
+      metrics: {
+        ...metrics,
+        consultationInquiries: Math.max(metrics.consultationInquiries, leads.length),
+      },
       reports,
       consultations,
+      leads,
     });
   } catch (error: any) {
     return NextResponse.json(

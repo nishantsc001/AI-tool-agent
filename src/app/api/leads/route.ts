@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { saveUnifiedLead, getPersistenceStatus } from '@/lib/storage/leadsStore';
 
 interface TechnicalIntakePayload {
   name: string;
@@ -40,8 +41,8 @@ export async function POST(request: Request) {
       status: 'Enqueued For Systems Architect Triage',
       slaHours: 4,
       applicant: {
-        name: body.name,
-        email: body.email,
+        name: cleanName,
+        email: cleanEmail,
         company: body.company || 'Direct Corporate Inquiry',
       },
       auditFingerprint: hashedEmail,
@@ -51,11 +52,23 @@ export async function POST(request: Request) {
       complianceEnvelope: 'SOC2 / HIPAA BAA Active',
     };
 
+    await saveUnifiedLead({
+      id: ticketId,
+      name: cleanName,
+      email: cleanEmail,
+      company: body.company?.trim() || 'Direct Corporate Inquiry',
+      phone: body.phone?.trim() || undefined,
+      source: body.source?.trim() || 'Website Lead Form',
+      notes: body.notes?.trim() || 'Standard operational intake.',
+      createdAt: timestamp,
+    });
+
     return NextResponse.json(
       {
         success: true,
         message: 'Technical intake dossier received. Dispatched to systems architect.',
         ticketId,
+        persistence: getPersistenceStatus(),
         data: intakeRecord,
       },
       { status: 201 }

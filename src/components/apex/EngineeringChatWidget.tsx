@@ -46,16 +46,17 @@ export default function EngineeringChatWidget() {
 
     setIsSubmitting(true);
     try {
+      const cleanContact = emailOrPhone.trim();
+      const isEmail = cleanContact.includes('@');
       await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          fullName: 'Live Chat Inquiry',
-          workEmail: emailOrPhone.includes('@') ? emailOrPhone : 'provided-phone@chat.inquiry',
-          phone: !emailOrPhone.includes('@') ? emailOrPhone : undefined,
-          bottleneck: selectedTopic || 'Live Chat General Technical Inquiry',
-          currentStack: 'Chat Widget Client Dispatch',
-          projectNotes: message || `User initiated direct chat for: ${selectedTopic || 'General consultation'}`,
+          name: 'Engineering Desk Visitor',
+          email: isEmail ? cleanContact : 'phone-callback@apexcore.local',
+          phone: !isEmail ? cleanContact : undefined,
+          source: 'Engineering Desk Chat',
+          notes: `[TOPIC]: ${selectedTopic || 'General consultation'} | [CONTACT]: ${cleanContact} | [MESSAGE]: ${message || 'Requested callback'}`,
         }),
       });
       setSubmitted(true);

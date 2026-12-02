@@ -63,6 +63,23 @@ interface AdminConsultation {
   message?: string;
 }
 
+interface UnifiedLeadItem {
+  id: string;
+  name: string;
+  email: string;
+  company: string;
+  phone?: string;
+  source: string;
+  notes: string;
+  createdAt: string;
+}
+
+interface PersistenceInfo {
+  persistent: boolean;
+  provider: 'supabase' | 'google-sheets' | 'memory-only';
+  emailAlerts: boolean;
+}
+
 export default function LabAdminPage() {
   const [adminKey, setAdminKey] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -73,7 +90,9 @@ export default function LabAdminPage() {
   const [metrics, setMetrics] = useState<AdminMetrics | null>(null);
   const [reports, setReports] = useState<AdminReportSummary[]>([]);
   const [consultations, setConsultations] = useState<AdminConsultation[]>([]);
-  const [activeTab, setActiveTab] = useState<'reports' | 'leads' | 'config' | 'security'>('reports');
+  const [leads, setLeads] = useState<UnifiedLeadItem[]>([]);
+  const [persistence, setPersistence] = useState<PersistenceInfo | null>(null);
+  const [activeTab, setActiveTab] = useState<'reports' | 'leads' | 'config' | 'security'>('leads');
 
   // Check saved session on load
   useEffect(() => {
@@ -99,6 +118,8 @@ export default function LabAdminPage() {
       setMetrics(data.metrics);
       setReports(data.reports || []);
       setConsultations(data.consultations || []);
+      setLeads(data.leads || []);
+      setPersistence(data.persistence || null);
       setIsAuthenticated(true);
       sessionStorage.setItem('apex_admin_token', key);
     } catch (err: any) {
@@ -300,7 +321,7 @@ export default function LabAdminPage() {
                       : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
-                  Customer Consultation Inquiries ({consultations.length})
+                  All Website Leads ({leads.length || consultations.length})
                 </button>
                 <button
                   type="button"
@@ -394,15 +415,28 @@ export default function LabAdminPage() {
               {/* Tab 2: Leads & Consultations */}
               {activeTab === 'leads' && (
                 <div className="bg-[#14171D] border border-[#232730] rounded-lg overflow-hidden">
-                  <div className="p-4 border-b border-[#232730]">
+                  <div className="p-4 border-b border-[#232730] flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs font-mono uppercase font-bold text-white">
-                      Inbound Customer Consultation Inquiries
+                      All Website Submissions &amp; Demo Unlocks
+                    </span>
+                    <span
+                      className={`px-2.5 py-1 rounded text-[11px] font-mono border ${
+                        persistence?.persistent
+                          ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                          : 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                      }`}
+                    >
+                      {persistence?.provider === 'supabase'
+                        ? 'Storage: Supabase PostgreSQL (Permanent)'
+                        : persistence?.provider === 'google-sheets'
+                        ? 'Storage: Google Sheets + Gmail (Permanent)'
+                        : 'Storage: Temporary Memory (Add LEADS_SCRIPT_URL or SUPABASE_URL in Vercel)'}
                     </span>
                   </div>
 
-                  {consultations.length === 0 ? (
+                  {leads.length === 0 && consultations.length === 0 ? (
                     <div className="p-12 text-center text-xs font-mono text-[#6B7280]">
-                      No consultation inquiries enqueued yet. Submissions from audit reports will appear here in real-time.
+                      No submissions captured yet. Demo phone unlocks, chat inquiries, consultation modals, and contact form leads will appear here.
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
@@ -410,27 +444,32 @@ export default function LabAdminPage() {
                         <thead className="bg-[#101318] text-[#9CA3AF] uppercase text-[10px] border-b border-[#232730]">
                           <tr>
                             <th className="p-3">Lead Contact</th>
-                            <th className="p-3">Company &amp; Domain</th>
-                            <th className="p-3">Primary Service Requested</th>
-                            <th className="p-3">Audit Reference</th>
+                            <th className="p-3">Company</th>
+                            <th className="p-3">Source Form</th>
+                            <th className="p-3">Details / Notes</th>
+                            <th className="p-3 text-right">Time</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#1E232E]">
-                          {consultations.map((lead, idx) => (
-                            <tr key={idx} className="hover:bg-[#1A1F29] transition-colors">
+                          {leads.map((lead) => (
+                            <tr key={lead.id} className="hover:bg-[#1A1F29] transition-colors">
                               <td className="p-3 font-semibold text-white">
                                 <div>{lead.name}</div>
                                 <div className="text-[11px] text-[#38BDF8]">{lead.email}</div>
                                 {lead.phone && <div className="text-[10px] text-[#6B7280]">{lead.phone}</div>}
                               </td>
-                              <td className="p-3 text-[#D1D5DB]">
-                                <div>{lead.company || 'Enterprise Direct'}</div>
-                                <div className="text-[10px] text-[#9CA3AF]">{lead.domain}</div>
+                              <td className="p-3 text-[#D1D5DB]">{lead.company || 'Direct Inquiry'}</td>
+                              <td className="p-3">
+                                <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">
+                                  {lead.source}
+                                </span>
                               </td>
-                              <td className="p-3 text-[#34D399] font-medium">
-                                {lead.primaryRecommendationId || 'Full Architecture Review'}
+                              <td className="p-3 text-[#9CA3AF] max-w-xs truncate" title={lead.notes}>
+                                {lead.notes}
                               </td>
-                              <td className="p-3 text-[#6B7280]">{lead.auditId}</td>
+                              <td className="p-3 text-right text-[#6B7280] whitespace-nowrap">
+                                {new Date(lead.createdAt).toLocaleString()}
+                              </td>
                             </tr>
                           ))}
                         </tbody>

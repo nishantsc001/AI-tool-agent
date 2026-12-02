@@ -50,13 +50,27 @@ export default function OperationalAuditModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
+    try {
+      await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName.trim(),
+          email: workEmail.trim(),
+          company: company.trim() || undefined,
+          source: 'Consultation & Setup Modal',
+          notes: `[FOCUS]: ${targetFocus} | [PREFERRED_WINDOW]: ${preferredWindow}`,
+        }),
+      });
+    } catch {
+      // keep confirmation responsive if offline
+    } finally {
       setIsSubmitting(false);
       setIsConfirmed(true);
-    }, 600);
+    }
   };
 
   return (
