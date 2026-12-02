@@ -23,7 +23,6 @@ import {
   Sparkles,
   ExternalLink,
   Bot,
-  Calendar,
 } from 'lucide-react';
 import { BRAND_INFO, SERVICES } from '@/data/apexData';
 import AnnouncementBar from './AnnouncementBar';
@@ -378,25 +377,17 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               </Link>
             </nav>
 
-            {/* Right Action Icons (44px tap target standard) */}
-            <div className="hidden sm:flex items-center gap-2 shrink-0">
+            {/* Right Action Call Button (44px tap target standard) */}
+            <div className="hidden sm:flex items-center shrink-0">
               <a
                 href={`tel:${BRAND_INFO.phone}`}
-                className="w-10 h-10 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors flex items-center justify-center shrink-0"
+                className="h-10 px-4 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 title={`Call 24/7 Live AI Demo: ${BRAND_INFO.phoneDisplay}`}
                 aria-label={`Call 24/7 Live AI Demo: ${BRAND_INFO.phoneDisplay}`}
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <span>Call AI Demo</span>
               </a>
-              <button
-                type="button"
-                onClick={onOpenConsultationModal}
-                className="btn-institutional-primary w-10 h-10 p-0 shadow-sm flex items-center justify-center shrink-0 cursor-pointer"
-                title="Book a Consultation"
-                aria-label="Book a Consultation"
-              >
-                <Calendar className="w-4 h-4" />
-              </button>
             </div>
 
             {/* Mobile Hamburger Button */}
