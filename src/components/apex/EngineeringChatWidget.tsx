@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {
-  MessageSquare,
   X,
   Send,
   PhoneCall,
@@ -266,31 +265,32 @@ export default function EngineeringChatWidget() {
         </div>
       )}
 
-      {/* Floating Chat Trigger Button */}
+      {/* Glowing Floating Logo Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#14171D] hover:bg-[#1A1F27] border border-[#232730] hover:border-[#3B82F6] shadow-xl text-white transition-all cursor-pointer"
+        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#14171D] hover:bg-[#1A202C] border border-[#3B82F6]/55 hover:border-[#34D399] shadow-[0_0_24px_rgba(59,130,246,0.45)] hover:shadow-[0_0_30px_rgba(16,185,129,0.55)] transition-all duration-300 cursor-pointer"
+        title="Engineering Desk — Direct Chat & Live Demo"
         aria-label="Open Live Engineering Chat Desk"
       >
-        <div className="relative flex items-center justify-center">
-          <MessageSquare className="w-4 h-4 text-[#3B82F6] group-hover:scale-110 transition-transform" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#10B981] animate-ping" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#10B981]" />
-        </div>
+        {/* Ambient Pulsing Glow Halo */}
+        <span
+          aria-hidden="true"
+          className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#3B82F6]/40 via-[#10B981]/30 to-[#3B82F6]/40 blur-md opacity-80 group-hover:opacity-100 animate-pulse pointer-events-none"
+        />
 
-        <div className="text-left hidden sm:block">
-          <div className="text-xs font-semibold text-[#F3F4F6] flex items-center gap-1.5">
-            <span>Engineering Desk</span>
-          </div>
-          <div className="text-[10px] text-[#9CA3AF] leading-none">
-            Direct Chat &amp; Intake
-          </div>
-        </div>
+        {/* Apex & Core Emblem */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo-icon.svg"
+          alt="Apex & Core Engineering Desk"
+          className="relative z-10 w-8 h-8 object-contain group-hover:scale-105 transition-transform drop-shadow-[0_0_8px_rgba(59,130,246,0.65)]"
+        />
 
-        {/* Unread / Status badge */}
-        <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-[#101318] border border-[#232730] text-[#10B981]">
-          LIVE
+        {/* Live Status Dot */}
+        <span className="absolute top-0 right-0 z-20 flex h-3 w-3">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-[#10B981] ring-2 ring-[#0D0F12]" />
         </span>
       </button>
     </div>
