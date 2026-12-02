@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Database, PhoneCall, Code2, Globe } from 'lucide-react';
 import { BRAND_INFO } from '@/data/apexData';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 
 interface HeroProps {
   onOpenConsultationModal: () => void;
@@ -16,6 +17,7 @@ export default function Hero({
   onScrollToServices,
   onScrollToProcess,
 }: HeroProps) {
+  const { isUnlocked, openDemoModal } = useDemoAccess();
   return (
     <section className="relative pt-28 sm:pt-32 md:pt-36 pb-12 sm:pb-16 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
       {/* Enhanced High-Visibility Background Architectural Banner */}
@@ -146,18 +148,34 @@ export default function Hero({
                     <span className="text-[#9CA3AF]">Root Repository Handover:</span>
                     <span className="text-[#3B82F6] font-medium">Included on Every Project</span>
                   </div>
-                  <a
-                    href={`tel:${BRAND_INFO.phone}`}
-                    className="flex items-center justify-between p-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 hover:bg-[#10B981]/20 transition-colors group"
-                  >
-                    <span className="flex items-center gap-2 text-[#10B981] font-semibold">
-                      <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                      <span>24/7 AI Receptionist Demo:</span>
-                    </span>
-                    <span className="text-white font-mono font-bold group-hover:text-[#10B981] transition-colors">
-                      {BRAND_INFO.phoneDisplay}
-                    </span>
-                  </a>
+                  {isUnlocked ? (
+                    <a
+                      href={`tel:${BRAND_INFO.phone}`}
+                      className="flex items-center justify-between p-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 hover:bg-[#10B981]/20 transition-colors group"
+                    >
+                      <span className="flex items-center gap-2 text-[#10B981] font-semibold">
+                        <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                        <span>24/7 AI Receptionist Demo:</span>
+                      </span>
+                      <span className="text-white font-mono font-bold group-hover:text-[#10B981] transition-colors">
+                        {BRAND_INFO.phoneDisplay}
+                      </span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => openDemoModal('hero-showcase-card')}
+                      className="w-full flex items-center justify-between p-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 hover:bg-[#10B981]/20 transition-colors group cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2 text-[#10B981] font-semibold">
+                        <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                        <span>24/7 AI Receptionist Demo:</span>
+                      </span>
+                      <span className="text-white font-mono font-bold group-hover:text-[#10B981] transition-colors">
+                        Unlock Number →
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

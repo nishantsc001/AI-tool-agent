@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { BRAND_INFO, SERVICES } from '@/data/apexData';
 import AnnouncementBar from './AnnouncementBar';
+import { useDemoAccess } from './DemoAccessProvider';
 
 interface NavbarProps {
   onOpenConsultationModal: () => void;
@@ -37,6 +38,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { isUnlocked, openDemoModal } = useDemoAccess();
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -110,13 +112,24 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
             {/* Right: Operational Governance & Telemetry Links */}
             <div className="flex items-center gap-4 text-[11px]">
-              <a
-                href={`tel:${BRAND_INFO.phone}`}
-                className="text-[#10B981] hover:text-white font-semibold transition-colors flex items-center gap-1.5"
-              >
-                <Phone className="w-3 h-3" />
-                <span>Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
-              </a>
+              {isUnlocked ? (
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="text-[#10B981] hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
+                  <Phone className="w-3 h-3" />
+                  <span>Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openDemoModal('navbar-top-bar')}
+                  className="text-[#10B981] hover:text-white font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Phone className="w-3 h-3" />
+                  <span>Unlock Live AI Demo</span>
+                </button>
+              )}
               <span className="text-[#333945]">|</span>
               <Link
                 href="/contract"
@@ -379,15 +392,28 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
             {/* Right Action Call Button (44px tap target standard) */}
             <div className="hidden sm:flex items-center shrink-0">
-              <a
-                href={`tel:${BRAND_INFO.phone}`}
-                className="h-10 px-4 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
-                title={`Call 24/7 Live AI Demo: ${BRAND_INFO.phoneDisplay}`}
-                aria-label={`Call 24/7 Live AI Demo: ${BRAND_INFO.phoneDisplay}`}
-              >
-                <Phone className="w-3.5 h-3.5 shrink-0" />
-                <span>Call AI Demo</span>
-              </a>
+              {isUnlocked ? (
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="h-10 px-4 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  title={`Call 24/7 Live AI Demo: ${BRAND_INFO.phoneDisplay}`}
+                  aria-label={`Call 24/7 Live AI Demo: ${BRAND_INFO.phoneDisplay}`}
+                >
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
+                  <span>{BRAND_INFO.phoneDisplay}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openDemoModal('navbar-call-demo')}
+                  className="h-10 px-4 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                  title="Verify Name & Email to Call 24/7 Live AI Demo"
+                  aria-label="Call AI Demo"
+                >
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
+                  <span>Call AI Demo</span>
+                </button>
+              )}
             </div>
 
             {/* Mobile Hamburger Button */}
@@ -537,14 +563,28 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
             {/* Mobile Bottom Actions */}
             <div className="pt-6 border-t border-[#232730] space-y-2.5">
-              <a
-                href={`tel:${BRAND_INFO.phone}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
-              </a>
+              {isUnlocked ? (
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openDemoModal('navbar-mobile-drawer');
+                  }}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/30 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors cursor-pointer"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Unlock Live AI Demo Call</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {

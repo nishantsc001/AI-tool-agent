@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { BRAND_INFO } from '@/data/apexData';
 import SocialLinks from '@/components/apex/SocialLinks';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 import {
   PhoneCall,
   Mail,
@@ -28,6 +29,7 @@ interface TechnicalIntakeProps {
 }
 
 export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps) {
+  const { isUnlocked, openDemoModal } = useDemoAccess();
   const [fullName, setFullName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -95,8 +97,8 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
     {
       city: 'US Live AI Demo Line',
       tag: '24/7 AI Receptionist',
-      address: '+1 (417) 228-4174',
-      region: 'Call to Test AI Agent & Book Appointment',
+      address: isUnlocked ? BRAND_INFO.phoneDisplay : 'Email-Verified Demo Access',
+      region: 'Verify Name & Email to Call & Book',
       imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
     },
     {
@@ -304,24 +306,44 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                     <div className="text-xs text-[#10B981] font-semibold">
                       24/7 Live AI Demo &amp; Booking Line
                     </div>
-                    <a
-                      href={`tel:${BRAND_INFO.phone}`}
-                      className="text-base font-bold text-[#F3F4F6] hover:text-[#10B981] transition-colors"
-                    >
-                      {BRAND_INFO.phoneDisplay}
-                    </a>
+                    {isUnlocked ? (
+                      <a
+                        href={`tel:${BRAND_INFO.phone}`}
+                        className="text-base font-bold text-[#F3F4F6] hover:text-[#10B981] transition-colors"
+                      >
+                        {BRAND_INFO.phoneDisplay}
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openDemoModal('technical-intake-card')}
+                        className="text-sm font-bold text-[#F3F4F6] hover:text-[#10B981] transition-colors cursor-pointer text-left"
+                      >
+                        +1 (417) •••-•••• (Unlock)
+                      </button>
+                    )}
                   </div>
                 </div>
-                <a
-                  href={`tel:${BRAND_INFO.phone}`}
-                  className="px-3 py-1.5 rounded-sm bg-[#10B981]/15 border border-[#10B981]/35 text-[11px] font-semibold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors shrink-0"
-                >
-                  Call Demo
-                </a>
+                {isUnlocked ? (
+                  <a
+                    href={`tel:${BRAND_INFO.phone}`}
+                    className="px-3 py-1.5 rounded-sm bg-[#10B981]/15 border border-[#10B981]/35 text-[11px] font-semibold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors shrink-0"
+                  >
+                    Dial Now
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal('technical-intake-card')}
+                    className="px-3 py-1.5 rounded-sm bg-[#10B981]/15 border border-[#10B981]/35 text-[11px] font-semibold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors shrink-0 cursor-pointer"
+                  >
+                    Call Demo
+                  </button>
+                )}
               </div>
               <p className="mt-2.5 text-xs text-[#9CA3AF] leading-relaxed">
-                Call anytime to test our live AI voice receptionist, ask about working hours or
-                services, and book an appointment directly over the phone.
+                Enter your name &amp; valid email to unlock and call our 24/7 live AI voice
+                receptionist, ask about working hours, or book an appointment directly.
               </p>
             </div>
 

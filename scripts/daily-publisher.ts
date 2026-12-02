@@ -616,7 +616,7 @@ https://apex-core-eta.vercel.app/ai-receptionist
 
 In a 30-minute technical session, our engineers map your exact stack, pinpoint revenue leaks, and outline a concrete build roadmap—zero fluff, zero hard sell.
 
-Schedule your consultation or call +1 (417) 228-4174:
+Schedule your consultation or test our 24/7 AI Receptionist live:
 https://apex-core-eta.vercel.app/ai-receptionist
 
 #SystemsEngineering #AIAdvisory #B2BAutomation #ApexCore`,

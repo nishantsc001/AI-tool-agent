@@ -17,6 +17,7 @@ import {
   Bot
 } from 'lucide-react';
 import { BRAND_INFO } from '@/data/apexData';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 
 const QUICK_TOPICS = [
   'Request Technical Intake Audit',
@@ -27,6 +28,7 @@ const QUICK_TOPICS = [
 
 export default function EngineeringChatWidget() {
   const pathname = usePathname();
+  const { isUnlocked, openDemoModal } = useDemoAccess();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string>('');
   const [message, setMessage] = useState('');
@@ -143,22 +145,42 @@ export default function EngineeringChatWidget() {
                   </div>
                   <div>
                     {/* US Direct Hotline */}
-                    <a
-                      href={`tel:${BRAND_INFO.phone}`}
-                      className="p-2.5 bg-[#101318] border border-[#10B981]/30 hover:border-[#10B981]/70 rounded flex items-center gap-2 text-left transition-colors group cursor-pointer"
-                    >
-                      <div className="w-6 h-6 rounded bg-[#10B981]/10 flex items-center justify-center text-[#10B981] shrink-0">
-                        <PhoneCall className="w-3.5 h-3.5" />
-                      </div>
-                      <div className="truncate">
-                        <div className="text-[11px] font-bold text-[#F3F4F6] group-hover:text-[#10B981] transition-colors">
-                          Live AI Demo &amp; Book
+                    {isUnlocked ? (
+                      <a
+                        href={`tel:${BRAND_INFO.phone}`}
+                        className="p-2.5 bg-[#101318] border border-[#10B981]/30 hover:border-[#10B981]/70 rounded flex items-center gap-2 text-left transition-colors group cursor-pointer"
+                      >
+                        <div className="w-6 h-6 rounded bg-[#10B981]/10 flex items-center justify-center text-[#10B981] shrink-0">
+                          <PhoneCall className="w-3.5 h-3.5" />
                         </div>
-                        <div className="text-[9px] text-[#9CA3AF] truncate">
-                          {BRAND_INFO.phoneDisplay}
+                        <div className="truncate">
+                          <div className="text-[11px] font-bold text-[#F3F4F6] group-hover:text-[#10B981] transition-colors">
+                            Live AI Demo &amp; Book
+                          </div>
+                          <div className="text-[9px] text-[#9CA3AF] truncate">
+                            {BRAND_INFO.phoneDisplay}
+                          </div>
                         </div>
-                      </div>
-                    </a>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openDemoModal('chat-widget')}
+                        className="w-full p-2.5 bg-[#101318] border border-[#10B981]/30 hover:border-[#10B981]/70 rounded flex items-center gap-2 text-left transition-colors group cursor-pointer"
+                      >
+                        <div className="w-6 h-6 rounded bg-[#10B981]/10 flex items-center justify-center text-[#10B981] shrink-0">
+                          <PhoneCall className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="truncate">
+                          <div className="text-[11px] font-bold text-[#F3F4F6] group-hover:text-[#10B981] transition-colors">
+                            Live AI Demo &amp; Book
+                          </div>
+                          <div className="text-[9px] text-[#9CA3AF] truncate">
+                            Unlock Number (Verify Email)
+                          </div>
+                        </div>
+                      </button>
+                    )}
                   </div>
                 </div>
 

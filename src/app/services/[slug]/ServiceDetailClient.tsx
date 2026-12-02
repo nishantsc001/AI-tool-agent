@@ -6,6 +6,7 @@ import Navbar from '@/components/apex/Navbar';
 import Footer from '@/components/apex/Footer';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
 import { SERVICES, BRAND_INFO } from '@/data/apexData';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 import { ArrowRight, CheckCircle2, ShieldCheck, ArrowLeft, Check, Code2, Server, Clock, ChevronRight, PhoneCall } from 'lucide-react';
 
 interface ServiceDetailClientProps {
@@ -14,6 +15,7 @@ interface ServiceDetailClientProps {
 
 export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { isUnlocked, openDemoModal } = useDemoAccess();
 
   const service = SERVICES.find((s) => s.id === slug) || SERVICES[0];
 
@@ -65,13 +67,24 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
-                <a
-                  href={`tel:${BRAND_INFO.phone}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
-                >
-                  <PhoneCall className="w-4 h-4 shrink-0" />
-                  <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
-                </a>
+                {isUnlocked ? (
+                  <a
+                    href={`tel:${BRAND_INFO.phone}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4 shrink-0" />
+                    <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal(`service-hero-${service.id}`)}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <PhoneCall className="w-4 h-4 shrink-0" />
+                    <span>Unlock Live AI Demo Call</span>
+                  </button>
+                )}
 
                 <Link
                   href="/services"
@@ -202,12 +215,22 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   Call our technical desk directly to discuss endpoints, database schemas, or
                   latency requirements.
                 </p>
-                <a
-                  href={`tel:${BRAND_INFO.phone}`}
-                  className="text-xs font-semibold text-[#3B82F6] hover:underline block"
-                >
-                  Direct: {BRAND_INFO.phoneDisplay}
-                </a>
+                {isUnlocked ? (
+                  <a
+                    href={`tel:${BRAND_INFO.phone}`}
+                    className="text-xs font-semibold text-[#3B82F6] hover:underline block"
+                  >
+                    Direct: {BRAND_INFO.phoneDisplay}
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal(`service-sidebar-${service.id}`)}
+                    className="text-xs font-semibold text-[#3B82F6] hover:underline block cursor-pointer"
+                  >
+                    Unlock Direct Demo Line →
+                  </button>
+                )}
               </div>
             </div>
           </div>

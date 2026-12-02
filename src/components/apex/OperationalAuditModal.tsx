@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, ArrowRight, CheckCircle2, Lock } from 'lucide-react';
 import { BRAND_INFO } from '@/data/apexData';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 
 interface OperationalAuditModalProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ export default function OperationalAuditModal({
   onClose,
   defaultTopic,
 }: OperationalAuditModalProps) {
+  const { isUnlocked, openDemoModal } = useDemoAccess();
   const [fullName, setFullName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -215,12 +217,25 @@ export default function OperationalAuditModal({
                 <Lock className="w-3 h-3 text-[#10B981]" />
                 <span>NDA &amp; Confidentiality Protected</span>
               </span>
-              <a
-                href={`tel:${BRAND_INFO.phone}`}
-                className="text-[#10B981] hover:underline font-medium"
-              >
-                Call Live AI Demo &amp; Book 24/7: {BRAND_INFO.phoneDisplay}
-              </a>
+              {isUnlocked ? (
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="text-[#10B981] hover:underline font-medium"
+                >
+                  Call Live AI Demo &amp; Book 24/7: {BRAND_INFO.phoneDisplay}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    openDemoModal('consultation-modal-footer');
+                  }}
+                  className="text-[#10B981] hover:underline font-medium cursor-pointer"
+                >
+                  Unlock 24/7 Live AI Demo Line →
+                </button>
+              )}
             </div>
           </form>
         )}

@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import EngineeringChatWidget from "@/components/apex/EngineeringChatWidget";
+import DemoAccessProvider from "@/components/apex/DemoAccessProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,7 +47,6 @@ const jsonLd = {
   "url": "https://apexcore.systems",
   "description":
     "Authoritative technical engineering consultancy diagnosing operational bottlenecks and deploying durable digital architectures.",
-  "telephone": "+1-417-228-4174",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "DLF Phase-3",
@@ -82,10 +82,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] antialiased selection:bg-[#2563EB] selection:text-white">
-        {children}
-        <Suspense fallback={null}>
-          <EngineeringChatWidget />
-        </Suspense>
+        <DemoAccessProvider>
+          {children}
+          <Suspense fallback={null}>
+            <EngineeringChatWidget />
+          </Suspense>
+        </DemoAccessProvider>
       </body>
     </html>
   );

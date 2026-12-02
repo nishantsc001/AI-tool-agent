@@ -11,13 +11,17 @@ interface TechnicalIntakePayload {
   notes?: string;
 }
 
+const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
 export async function POST(request: Request) {
   try {
     const body: TechnicalIntakePayload = await request.json();
+    const cleanName = typeof body.name === 'string' ? body.name.trim() : '';
+    const cleanEmail = typeof body.email === 'string' ? body.email.trim() : '';
 
-    if (!body.name || !body.email) {
+    if (cleanName.length < 2 || !EMAIL_REGEX.test(cleanEmail)) {
       return NextResponse.json(
-        { error: 'Name and Work Email are required for technical triage.' },
+        { error: 'Please provide your valid name and email address.' },
         { status: 400 }
       );
     }

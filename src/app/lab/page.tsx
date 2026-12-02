@@ -6,6 +6,7 @@ import Navbar from '@/components/apex/Navbar';
 import Footer from '@/components/apex/Footer';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
 import { BRAND_INFO } from '@/data/apexData';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 import {
   Sparkles,
   Bot,
@@ -272,6 +273,7 @@ const LAB_PRODUCTS: LabProduct[] = [
 ];
 
 export default function LabHubPage() {
+  const { isUnlocked, openDemoModal } = useDemoAccess();
   const [selectedProduct, setSelectedProduct] = useState<LabProduct | null>(null);
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [consultationTopic, setConsultationTopic] = useState<string>('AI Solutions Lab Project');
@@ -319,13 +321,24 @@ export default function LabHubPage() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={`tel:${BRAND_INFO.phone}`}
-                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs sm:text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
-              >
-                <PhoneCall className="w-4 h-4 shrink-0" />
-                <span>Call Live 24/7 AI Receptionist Demo &amp; Book: {BRAND_INFO.phoneDisplay}</span>
-              </a>
+              {isUnlocked ? (
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs sm:text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+                >
+                  <PhoneCall className="w-4 h-4 shrink-0" />
+                  <span>Call Live 24/7 AI Receptionist Demo &amp; Book: {BRAND_INFO.phoneDisplay}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openDemoModal('solutions-lab-header')}
+                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs sm:text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors cursor-pointer"
+                >
+                  <PhoneCall className="w-4 h-4 shrink-0" />
+                  <span>Unlock Live 24/7 AI Receptionist Demo Call</span>
+                </button>
+              )}
             </div>
 
             {/* Telemetry Strip */}
@@ -491,13 +504,24 @@ export default function LabHubPage() {
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       ) : prod.id === 'voice-receptionist' ? (
-                        <a
-                          href={`tel:${BRAND_INFO.phone}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-mono font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors"
-                        >
-                          <PhoneCall className="w-3.5 h-3.5" />
-                          <span>Call Live Demo</span>
-                        </a>
+                        isUnlocked ? (
+                          <a
+                            href={`tel:${BRAND_INFO.phone}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-mono font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors"
+                          >
+                            <PhoneCall className="w-3.5 h-3.5" />
+                            <span>Dial Demo</span>
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => openDemoModal('lab-engine-voice-card')}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-mono font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors cursor-pointer"
+                          >
+                            <PhoneCall className="w-3.5 h-3.5" />
+                            <span>Call Live Demo</span>
+                          </button>
+                        )
                       ) : (
                         <button
                           type="button"
@@ -662,13 +686,27 @@ export default function LabHubPage() {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 ) : selectedProduct.id === 'voice-receptionist' ? (
-                  <a
-                    href={`tel:${BRAND_INFO.phone}`}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5" />
-                    <span>Call Live Demo: {BRAND_INFO.phoneDisplay}</span>
-                  </a>
+                  isUnlocked ? (
+                    <a
+                      href={`tel:${BRAND_INFO.phone}`}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors"
+                    >
+                      <PhoneCall className="w-3.5 h-3.5" />
+                      <span>Call Live Demo: {BRAND_INFO.phoneDisplay}</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedProduct(null);
+                        openDemoModal('lab-engine-voice-modal');
+                      }}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-bold text-[#10B981] hover:bg-[#10B981]/25 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <PhoneCall className="w-3.5 h-3.5" />
+                      <span>Unlock Live AI Demo Call</span>
+                    </button>
+                  )
                 ) : (
                   <button
                     type="button"

@@ -79,8 +79,8 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
       badgeClass: 'text-blue-400 bg-blue-500/10 border-blue-500/25',
       icon: PhoneCall,
       iconColor: 'text-blue-400',
-      text: 'Test our 24/7 AI Voice Receptionist live & book an appointment by calling +1 (417) 228-4174',
-      cta: 'Call +1 (417) 228-4174',
+      text: 'Test our 24/7 AI Voice Receptionist live — unlock instant demo call access & live appointment booking',
+      cta: 'Unlock AI Demo',
     },
     {
       id: 'web-conversion',

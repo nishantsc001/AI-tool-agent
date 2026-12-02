@@ -3,12 +3,14 @@
 import React from 'react';
 import { PROCESS_STEPS, BRAND_INFO } from '@/data/apexData';
 import { ArrowRight, CheckCircle2, FileText, Check, PhoneCall } from 'lucide-react';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 
 interface DiagnosticProtocolProps {
   onOpenConsultationModal: () => void;
 }
 
 export default function DiagnosticProtocol({ onOpenConsultationModal }: DiagnosticProtocolProps) {
+  const { isUnlocked, openDemoModal } = useDemoAccess();
   return (
     <section id="process" className="py-12 sm:py-16 md:py-20 border-b border-[#232730] bg-[#0D0F12]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -104,13 +106,24 @@ export default function DiagnosticProtocol({ onOpenConsultationModal }: Diagnost
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href={`tel:${BRAND_INFO.phone}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
-            >
-              <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-              <span>Test Live AI Line: {BRAND_INFO.phoneDisplay}</span>
-            </a>
+            {isUnlocked ? (
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors"
+              >
+                <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                <span>Test Live AI Line: {BRAND_INFO.phoneDisplay}</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openDemoModal('engineering-process-cta')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/35 text-xs font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-colors cursor-pointer"
+              >
+                <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                <span>Test Live AI Line</span>
+              </button>
+            )}
 
             <button
               type="button"

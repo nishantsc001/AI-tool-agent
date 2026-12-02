@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BRAND_INFO } from '@/data/apexData';
 import SocialLinks from '@/components/apex/SocialLinks';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 import { ShieldCheck, PhoneCall, Mail, ArrowUpRight } from 'lucide-react';
 
 interface FooterProps {
@@ -12,6 +13,7 @@ interface FooterProps {
 
 export default function Footer({ onOpenConsultationModal }: FooterProps) {
   const [currentYear, setCurrentYear] = useState<number>(2026);
+  const { isUnlocked, openDemoModal } = useDemoAccess();
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -194,11 +196,21 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <span className="text-[#10B981] block text-[10px] uppercase font-semibold">24/7 Live AI Demo &amp; Booking Line:</span>
-                <a href={`tel:${BRAND_INFO.phone}`} className="text-[#F3F4F6] hover:text-[#10B981] font-semibold transition-colors block mt-0.5">
-                  {BRAND_INFO.phoneDisplay}
-                </a>
+                {isUnlocked ? (
+                  <a href={`tel:${BRAND_INFO.phone}`} className="text-[#F3F4F6] hover:text-[#10B981] font-semibold transition-colors block mt-0.5">
+                    {BRAND_INFO.phoneDisplay}
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal('footer-direct-contact')}
+                    className="text-[#F3F4F6] hover:text-[#10B981] font-semibold transition-colors block mt-0.5 cursor-pointer text-left"
+                  >
+                    Unlock Demo Number →
+                  </button>
+                )}
                 <span className="text-[#9CA3AF] text-[11px] block mt-0.5">
-                  Call anytime to test AI &amp; book
+                  Verify email to test AI &amp; book
                 </span>
               </li>
               <li>

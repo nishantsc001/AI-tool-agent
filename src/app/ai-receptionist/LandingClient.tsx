@@ -23,6 +23,7 @@ import {
 import { BRAND_INFO } from '@/data/apexData';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
 import SocialLinks from '@/components/apex/SocialLinks';
+import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 
 interface ScenarioData {
   id: 'booking' | 'hours' | 'transfer';
@@ -120,6 +121,7 @@ export default function LandingClient() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalTopic, setModalTopic] = useState('AI Voice Receptionist Setup');
+  const { isUnlocked, openDemoModal } = useDemoAccess();
 
   const scenario = SCENARIOS[scenarioIdx];
 
@@ -157,13 +159,24 @@ export default function LandingClient() {
             />
           </Link>
 
-          <a
-            href={`tel:${BRAND_INFO.phone}`}
-            className="h-11 px-4 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs sm:text-sm font-semibold text-[#34D399] hover:bg-[#10B981]/25 hover:text-white transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
-          >
-            <PhoneCall className="w-4 h-4 shrink-0" />
-            <span>Call AI Demo</span>
-          </a>
+          {isUnlocked ? (
+            <a
+              href={`tel:${BRAND_INFO.phone}`}
+              className="h-11 px-4 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs sm:text-sm font-semibold text-[#34D399] hover:bg-[#10B981]/25 hover:text-white transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            >
+              <PhoneCall className="w-4 h-4 shrink-0" />
+              <span>{BRAND_INFO.phoneDisplay}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => openDemoModal('ai-receptionist-header')}
+              className="h-11 px-4 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs sm:text-sm font-semibold text-[#34D399] hover:bg-[#10B981]/25 hover:text-white transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <PhoneCall className="w-4 h-4 shrink-0" />
+              <span>Call AI Demo</span>
+            </button>
+          )}
         </div>
       </header>
 
@@ -187,13 +200,24 @@ export default function LandingClient() {
 
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-              <a
-                href={`tel:${BRAND_INFO.phone}`}
-                className="min-h-[48px] px-6 py-3.5 rounded-sm bg-[#10B981] hover:bg-[#059669] text-[#0D0F12] font-bold text-sm inline-flex items-center justify-center gap-2.5 transition-colors shadow-sm"
-              >
-                <PhoneCall className="w-4 h-4 shrink-0" />
-                <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
-              </a>
+              {isUnlocked ? (
+                <a
+                  href={`tel:${BRAND_INFO.phone}`}
+                  className="min-h-[48px] px-6 py-3.5 rounded-sm bg-[#10B981] hover:bg-[#059669] text-[#0D0F12] font-bold text-sm inline-flex items-center justify-center gap-2.5 transition-colors shadow-sm"
+                >
+                  <PhoneCall className="w-4 h-4 shrink-0" />
+                  <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openDemoModal('ai-receptionist-hero')}
+                  className="min-h-[48px] px-6 py-3.5 rounded-sm bg-[#10B981] hover:bg-[#059669] text-[#0D0F12] font-bold text-sm inline-flex items-center justify-center gap-2.5 transition-colors shadow-sm cursor-pointer"
+                >
+                  <PhoneCall className="w-4 h-4 shrink-0" />
+                  <span>Call Live AI Demo</span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -534,15 +558,26 @@ export default function LandingClient() {
               {/* Direct Test Prompt Inside Visualizer */}
               <div className="mt-6 pt-5 border-t border-[#232730] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-xs text-[#9CA3AF] text-center sm:text-left">
-                  Want to hear this live right now? Call our demo AI receptionist directly.
+                  Want to hear this live right now? Unlock &amp; call our demo AI receptionist directly.
                 </div>
-                <a
-                  href={`tel:${BRAND_INFO.phone}`}
-                  className="min-h-[44px] px-4 py-2 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-semibold text-[#34D399] hover:bg-[#10B981]/25 hover:text-white inline-flex items-center gap-2 whitespace-nowrap transition-colors"
-                >
-                  <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                  <span>Test Live: {BRAND_INFO.phoneDisplay}</span>
-                </a>
+                {isUnlocked ? (
+                  <a
+                    href={`tel:${BRAND_INFO.phone}`}
+                    className="min-h-[44px] px-4 py-2 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-semibold text-[#34D399] hover:bg-[#10B981]/25 hover:text-white inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                    <span>Dial Live: {BRAND_INFO.phoneDisplay}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal('ai-receptionist-simulator')}
+                    className="min-h-[44px] px-4 py-2 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-xs font-semibold text-[#34D399] hover:bg-[#10B981]/25 hover:text-white inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                    <span>Unlock &amp; Test Live Demo</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -619,13 +654,24 @@ export default function LandingClient() {
               </p>
 
               <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-                <a
-                  href={`tel:${BRAND_INFO.phone}`}
-                  className="min-h-[48px] px-6 py-3 rounded-sm bg-[#10B981] hover:bg-[#059669] text-[#0D0F12] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
-                >
-                  <PhoneCall className="w-4 h-4 shrink-0" />
-                  <span>{BRAND_INFO.phoneDisplay}</span>
-                </a>
+                {isUnlocked ? (
+                  <a
+                    href={`tel:${BRAND_INFO.phone}`}
+                    className="min-h-[48px] px-6 py-3 rounded-sm bg-[#10B981] hover:bg-[#059669] text-[#0D0F12] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4 shrink-0" />
+                    <span>{BRAND_INFO.phoneDisplay}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal('ai-receptionist-bottom-cta')}
+                    className="min-h-[48px] px-6 py-3 rounded-sm bg-[#10B981] hover:bg-[#059669] text-[#0D0F12] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <PhoneCall className="w-4 h-4 shrink-0" />
+                    <span>Unlock Demo Number</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
