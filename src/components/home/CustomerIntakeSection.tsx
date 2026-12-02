@@ -100,20 +100,6 @@ export default function CustomerIntakeSection() {
               </h3>
 
               <div className="space-y-4 text-xs">
-                {/* Business Email */}
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5">
-                  <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider block mb-1">
-                    Direct Business Email
-                  </span>
-                  <a
-                    href="mailto:nishantsc0@proton.me"
-                    className="text-white hover:text-sky-400 font-medium transition-colors flex items-center gap-2 text-sm"
-                  >
-                    <Mail className="w-4 h-4 text-sky-400 shrink-0" />
-                    <span>nishantsc0@proton.me</span>
-                  </a>
-                </div>
-
                 {/* US Phone */}
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5">
                   <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider block mb-1">
@@ -125,27 +111,6 @@ export default function CustomerIntakeSection() {
                   >
                     <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>+1 (650) 491-3377</span>
-                  </a>
-                </div>
-
-                {/* WhatsApp */}
-                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-                  <span className="text-[11px] text-emerald-300 font-semibold uppercase tracking-wider block mb-1">
-                    WhatsApp Direct Line (Global / India)
-                  </span>
-                  <a
-                    href="https://wa.me/918825122097?text=Hi%20Synthetix%20AI,%20I'm%20submitting%20a%20project%20inquiry%20for%20AI%20Voice%20Agents%20and%20Automation."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 hover:text-emerald-300 font-mono font-bold transition-colors flex items-center justify-between text-sm pt-0.5"
-                  >
-                    <div className="flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>+91 88251 22097</span>
-                    </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 font-sans font-semibold">
-                      Chat Now ↗
-                    </span>
                   </a>
                 </div>
               </div>
@@ -368,9 +333,8 @@ export default function CustomerIntakeSection() {
                 </div>
 
                 <p className="text-[11px] text-center text-slate-400">
-                  By submitting, you agree to receive a tailored project proposal. You can also contact us directly at{' '}
-                  <a href="mailto:nishantsc0@proton.me" className="text-sky-400 underline">nishantsc0@proton.me</a> or on WhatsApp at{' '}
-                  <a href="https://wa.me/918825122097" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">+91 88251 22097</a>.
+                  By submitting, you agree to receive a tailored project proposal. You can also call our US desk at{' '}
+                  <a href="tel:+16504913377" className="text-emerald-400 underline">+1 (650) 491-3377</a>.
                 </p>
               </form>
             ) : (
@@ -410,13 +374,11 @@ export default function CustomerIntakeSection() {
 
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href="https://wa.me/918825122097?text=Hi%20Synthetix%20AI,%20I%20just%20submitted%20project%20inquiry%20reference%20"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="tel:+16504913377"
                     className="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg"
                   >
-                    <MessageSquare className="w-4 h-4" />
-                    <span>Ping Directly on WhatsApp</span>
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Call US Desk (+1 650 491-3377)</span>
                   </a>
 
                   <button

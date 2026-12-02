@@ -178,10 +178,6 @@ export default function BookDemoModal({ isOpen, onClose, defaultIndustry }: Book
                   <a href="tel:+16504913377" className="hover:text-sky-400 transition-colors">
                     US: +1 (650) 491-3377
                   </a>
-                  <span className="text-slate-600">•</span>
-                  <a href="https://wa.me/918825122097" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">
-                    WhatsApp: +91 88251 22097
-                  </a>
                 </div>
               </div>
             </form>

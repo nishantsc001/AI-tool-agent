@@ -227,14 +227,6 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
                   {/* Direct Contact strip inside menu */}
                   <div className="pt-2 mt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400 px-1">
                     <span>US Line: <a href="tel:+16504913377" className="text-slate-300 hover:text-white font-mono">+1 (650) 491-3377</a></span>
-                    <a
-                      href="https://wa.me/918825122097"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-emerald-400 hover:underline flex items-center gap-1 font-mono font-medium"
-                    >
-                      <MessageSquare className="w-3 h-3" /> WhatsApp
-                    </a>
                   </div>
 
                 </div>

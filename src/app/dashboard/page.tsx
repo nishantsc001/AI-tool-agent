@@ -1316,7 +1316,7 @@ export default function DashboardPage() {
                   <input
                     type="email"
                     required
-                    placeholder="nishantsc0@proton.me"
+                    placeholder="contact@company.com"
                     value={newLeadForm.email}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, email: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-sky-500"

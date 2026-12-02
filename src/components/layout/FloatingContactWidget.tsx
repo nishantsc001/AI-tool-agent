@@ -50,21 +50,7 @@ export default function FloatingContactWidget({ onOpenVoiceDemo }: FloatingConta
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
-            {/* Action 2: WhatsApp Chat */}
-            <a
-              href="https://wa.me/918825122097?text=Hi%20Synthetix%20AI%20team,%20I'd%20like%20to%20learn%20more%20about%20your%20AI%20Voice%20Agents%20and%20Growth%20solutions."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full p-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-semibold flex items-center justify-between transition-all"
-            >
-              <div className="flex items-center gap-2 font-mono">
-                <MessageSquare className="w-4 h-4 text-emerald-400" />
-                <span>WhatsApp: +91 88251 22097</span>
-              </div>
-              <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 rounded font-sans text-emerald-200">Chat</span>
-            </a>
-
-            {/* Action 3: Direct US Phone Line */}
+            {/* Direct US Phone Line */}
             <a
               href="tel:+16504913377"
               className="w-full p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 font-medium flex items-center justify-between transition-all"
@@ -74,15 +60,6 @@ export default function FloatingContactWidget({ onOpenVoiceDemo }: FloatingConta
                 <span>US Line: +1 (650) 491-3377</span>
               </div>
               <span className="text-[10px] text-slate-400 font-sans">Call</span>
-            </a>
-
-            {/* Action 4: Email */}
-            <a
-              href="mailto:nishantsc0@proton.me"
-              className="w-full p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-medium flex items-center gap-2 transition-all"
-            >
-              <Mail className="w-4 h-4 text-purple-400" />
-              <span>nishantsc0@proton.me</span>
             </a>
           </div>
 

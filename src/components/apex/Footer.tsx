@@ -199,22 +199,10 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
                 </a>
               </li>
               <li>
-                <span className="text-[#6B7280] block text-[10px] uppercase">Engineering Desk:</span>
-                <a href={`mailto:${BRAND_INFO.email}`} className="text-[#D1D5DB] hover:text-white font-medium">
-                  {BRAND_INFO.email}
-                </a>
-              </li>
-              <li>
-                <span className="text-[#6B7280] block text-[10px] uppercase">Direct WhatsApp:</span>
-                <a
-                  href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core%20Systems,%20I%20would%20like%20to%20discuss%20a%20technical%20project.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#22C55E] hover:underline font-medium flex items-center gap-1.5"
-                >
-                  <span>{BRAND_INFO.whatsappDisplay || '+91-8825122097'}</span>
-                  <span>(WhatsApp →)</span>
-                </a>
+                <span className="text-[#6B7280] block text-[10px] uppercase">Technical Intake:</span>
+                <Link href="/contact" className="text-[#3B82F6] hover:underline font-medium">
+                  Submit Project Inquiry →
+                </Link>
               </li>
             </ul>
           </div>

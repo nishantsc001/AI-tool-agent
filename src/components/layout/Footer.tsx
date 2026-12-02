@@ -55,20 +55,6 @@ export default function Footer() {
             </h4>
             
             <ul className="space-y-3 text-xs">
-              {/* Business Email */}
-              <li>
-                <span className="text-[11px] text-slate-500 uppercase tracking-wider block font-semibold mb-0.5">
-                  Business Inquiries &amp; Support:
-                </span>
-                <a
-                  href="mailto:nishantsc0@proton.me"
-                  className="text-slate-200 hover:text-sky-400 transition-colors flex items-center gap-2 font-medium"
-                >
-                  <Mail className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span>nishantsc0@proton.me</span>
-                </a>
-              </li>
-
               {/* US Phone */}
               <li>
                 <span className="text-[11px] text-slate-500 uppercase tracking-wider block font-semibold mb-0.5">
@@ -80,23 +66,6 @@ export default function Footer() {
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>+1 (650) 491-3377</span>
-                </a>
-              </li>
-
-              {/* India / Global WhatsApp */}
-              <li>
-                <span className="text-[11px] text-slate-500 uppercase tracking-wider block font-semibold mb-0.5">
-                  WhatsApp Direct &amp; Global Line:
-                </span>
-                <a
-                  href="https://wa.me/918825122097?text=Hi%20Synthetix%20AI,%20I'm%20interested%20in%20deploying%20AI%20Voice%20Agents%20and%20Automations."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-all font-mono font-semibold"
-                >
-                  <MessageSquare className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>+91 88251 22097</span>
-                  <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 rounded text-emerald-300 font-sans">Chat</span>
                 </a>
               </li>
 
@@ -203,10 +172,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <p className="text-slate-500">
-            © 2026 Synthetix AI Inc. All rights reserved. Direct inquiries:{' '}
-            <a href="mailto:nishantsc0@proton.me" className="text-slate-400 hover:text-white underline">
-              nishantsc0@proton.me
-            </a>
+            © 2026 Synthetix AI Inc. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-slate-400">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

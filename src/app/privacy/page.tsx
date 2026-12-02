@@ -111,7 +111,7 @@ export default function PrivacyPage() {
               <div className="text-xs text-[#9CA3AF]">Our security team dispatches compliance packages under mutual NDA.</div>
             </div>
             <a
-              href={`mailto:${BRAND_INFO.email}?subject=Security%20and%20BAA%20Request`}
+              href="/contact"
               className="btn-institutional-primary text-xs px-4 py-2"
             >
               Request Security Dossier

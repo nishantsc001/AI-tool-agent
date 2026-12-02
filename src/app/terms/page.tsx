@@ -117,7 +117,7 @@ export default function TermsPage() {
               <div className="text-xs text-[#9CA3AF]">Our legal and systems council is available to review standard MSAs.</div>
             </div>
             <a
-              href={`mailto:${BRAND_INFO.email}?subject=Legal%20and%20Terms%20Inquiry`}
+              href="/contact"
               className="btn-institutional-primary text-xs px-4 py-2"
             >
               Contact Legal Council

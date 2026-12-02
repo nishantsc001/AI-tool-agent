@@ -94,9 +94,6 @@ export const BRAND_INFO = {
     "We are a digital engineering and technical advisory consultancy. We design and build modern web platforms, autonomous customer voice systems, and integrated data pipelines that eliminate operational friction and accelerate growth.",
   phone: "+1 (650) 491-3377",
   phoneDisplay: "+1 (650) 491-3377",
-  email: "nishantsc0@proton.me",
-  whatsapp: "918825122097",
-  whatsappDisplay: "+91-8825122097",
   address: "DLF Phase-3, Gurgaon, Haryana, India",
   offices: [
     { city: "Gurgaon", address: "DLF Phase-3", region: "Haryana, India" },

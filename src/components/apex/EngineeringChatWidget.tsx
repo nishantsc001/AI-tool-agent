@@ -139,29 +139,9 @@ export default function EngineeringChatWidget() {
                 {/* Instant Real-Time Channels */}
                 <div>
                   <div className="text-[10px] font-semibold text-[#6B7280] uppercase tracking-wider mb-2">
-                    Instant Communication Channels
+                    Direct Communication Line
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {/* WhatsApp */}
-                    <a
-                      href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core%20Systems,%20I%20would%20like%20to%20discuss%20a%20technical%20project.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2.5 bg-[#101318] border border-[#232730] hover:border-[#22C55E]/60 rounded flex items-center gap-2 text-left transition-colors group cursor-pointer"
-                    >
-                      <div className="w-6 h-6 rounded bg-[#22C55E]/10 flex items-center justify-center text-[#22C55E] shrink-0">
-                        <MessageSquare className="w-3.5 h-3.5" />
-                      </div>
-                      <div className="truncate">
-                        <div className="text-[11px] font-bold text-[#F3F4F6] group-hover:text-[#22C55E] transition-colors">
-                          WhatsApp
-                        </div>
-                        <div className="text-[9px] text-[#9CA3AF] truncate">
-                          {BRAND_INFO.whatsappDisplay || '+91-8825122097'}
-                        </div>
-                      </div>
-                    </a>
-
+                  <div>
                     {/* US Direct Hotline */}
                     <a
                       href={`tel:${BRAND_INFO.phone}`}
@@ -247,17 +227,17 @@ export default function EngineeringChatWidget() {
               </>
             )}
 
-            {/* Direct Email Link in Footer */}
+            {/* Security Badge Footer */}
             <div className="pt-2 border-t border-[#1E232E] flex items-center justify-between text-[10px] text-[#6B7280]">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 text-[#10B981]" />
                 <span>Encrypted &amp; Confidential</span>
               </span>
               <a
-                href={`mailto:${BRAND_INFO.email}`}
+                href="/contact"
                 className="hover:text-white text-[#9CA3AF] transition-colors"
               >
-                {BRAND_INFO.email}
+                Full Intake Form →
               </a>
             </div>
           </div>

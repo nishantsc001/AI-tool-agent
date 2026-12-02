@@ -100,17 +100,17 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
       imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
     },
     {
-      city: 'Direct WhatsApp Line',
-      tag: 'Real-Time Messaging',
-      address: '+91-8825122097',
-      region: 'Direct Engineer Connectivity',
+      city: 'Architecture Intake',
+      tag: 'Project Feasibility Desk',
+      address: 'Online Technical Form',
+      region: 'Direct Review Within 1 Business Day',
       imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
     },
     {
-      city: 'Engineering Inbox',
-      tag: 'Confidential RFP Desk',
-      address: 'nishantsc0@proton.me',
-      region: 'Encrypted Architecture Submissions',
+      city: 'Social & Updates',
+      tag: 'Verified Channels',
+      address: 'LinkedIn • Facebook • Instagram',
+      region: 'Daily Engineering Briefs & Demos',
       imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
     },
   ];
@@ -311,50 +311,6 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
               </div>
               <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
                 Connects directly to our technical intake desk during business hours (08:00 – 18:00 PST).
-              </p>
-            </div>
-
-            {/* Email Card */}
-            <div className="p-5 bg-[#14171D] border border-[#232730] rounded-sm">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded bg-[#101318] border border-[#232730] flex items-center justify-center text-[#10B981]">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs text-[#9CA3AF]">Direct Engineering Inbox</div>
-                  <a
-                    href={`mailto:${BRAND_INFO.email}`}
-                    className="text-base font-bold text-[#F3F4F6] hover:text-[#10B981] transition-colors"
-                  >
-                    {BRAND_INFO.email}
-                  </a>
-                </div>
-              </div>
-              <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
-                Send RFP briefs, architecture diagrams, or NDA requests directly to our team.
-              </p>
-            </div>
-
-            {/* WhatsApp Card */}
-            <div className="p-5 bg-[#14171D] border border-[#232730] rounded-sm">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded bg-[#101318] border border-[#232730] flex items-center justify-center text-[#22C55E]">
-                  <MessageSquare className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs text-[#9CA3AF]">Instant WhatsApp Line</div>
-                  <a
-                    href={`https://wa.me/${BRAND_INFO.whatsapp}?text=Hello%20Apex%20%26%20Core%20Systems,%20I%20would%20like%20to%20discuss%20a%20technical%20project.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-base font-bold text-[#F3F4F6] hover:text-[#22C55E] transition-colors"
-                  >
-                    {BRAND_INFO.whatsappDisplay || '+91-8825122097'}
-                  </a>
-                </div>
-              </div>
-              <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">
-                Connect directly with our engineering team on WhatsApp for fast turnarounds.
               </p>
             </div>
 
