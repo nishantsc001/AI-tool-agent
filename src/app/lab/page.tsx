@@ -282,16 +282,16 @@ export default function LabHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       {/* Primary Navigation */}
       <Navbar onOpenConsultationModal={() => handleOpenConsultation('AI Solutions Lab Overview')} />
 
       <main className="flex-1 pt-28 sm:pt-32 pb-16 md:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Banner */}
-          <div className="border-b border-[#232730] pb-10 sm:pb-12">
+          <div className="border-b border-[#344056] pb-10 sm:pb-12">
             <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#14171D] border border-[#232730] text-xs font-mono font-medium text-[#38BDF8]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20293A] border border-[#344056] text-xs font-mono font-medium text-[#38BDF8]">
                 <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
                 <span>APEX &amp; CORE LABS</span>
               </span>
@@ -301,10 +301,10 @@ export default function LabHubPage() {
               </span>
               <Link
                 href="/lab/admin"
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#14171D] hover:bg-[#1E232E] border border-[#232730] text-xs font-mono text-[#9CA3AF] hover:text-white transition-colors ml-auto"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#20293A] hover:bg-[#2D384D] border border-[#344056] text-xs font-mono text-[#C2CCD9] hover:text-white transition-colors ml-auto"
               >
                 <span>Admin Ops Console</span>
-                <ExternalLink className="w-3 h-3 text-[#6B7280]" />
+                <ExternalLink className="w-3 h-3 text-[#94A3B8]" />
               </Link>
             </div>
 
@@ -312,7 +312,7 @@ export default function LabHubPage() {
               AI Solutions Lab
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-[#9CA3AF] max-w-3xl leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#C2CCD9] max-w-3xl leading-relaxed">
               We do not present static marketing decks. Every product below is an engineered, functional
               autonomous AI system designed to eliminate operational drag, automate patient and client
               workflows, and accelerate commercial growth.
@@ -329,28 +329,28 @@ export default function LabHubPage() {
             </div>
 
             {/* Telemetry Strip */}
-            <div className="mt-8 pt-6 border-t border-[#1E232E] grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-3.5 bg-[#14171D] border border-[#232730] rounded-sm">
-                <div className="text-xs text-[#9CA3AF] uppercase font-mono">Architecture</div>
+            <div className="mt-8 pt-6 border-t border-[#2D384D] grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="p-3.5 bg-[#20293A] border border-[#344056] rounded-sm">
+                <div className="text-xs text-[#C2CCD9] uppercase font-mono">Architecture</div>
                 <div className="text-base font-bold text-[#F3F4F6] mt-0.5">Provider-Independent</div>
               </div>
-              <div className="p-3.5 bg-[#14171D] border border-[#232730] rounded-sm">
-                <div className="text-xs text-[#9CA3AF] uppercase font-mono">Telephony Latency</div>
+              <div className="p-3.5 bg-[#20293A] border border-[#344056] rounded-sm">
+                <div className="text-xs text-[#C2CCD9] uppercase font-mono">Telephony Latency</div>
                 <div className="text-base font-bold text-emerald-400 mt-0.5">&lt;480ms Real-Time</div>
               </div>
-              <div className="p-3.5 bg-[#14171D] border border-[#232730] rounded-sm">
-                <div className="text-xs text-[#9CA3AF] uppercase font-mono">Security Protocol</div>
+              <div className="p-3.5 bg-[#20293A] border border-[#344056] rounded-sm">
+                <div className="text-xs text-[#C2CCD9] uppercase font-mono">Security Protocol</div>
                 <div className="text-base font-bold text-[#38BDF8] mt-0.5">SSRF Guard + HSTS</div>
               </div>
-              <div className="p-3.5 bg-[#14171D] border border-[#232730] rounded-sm">
-                <div className="text-xs text-[#9CA3AF] uppercase font-mono">Client Code IP</div>
+              <div className="p-3.5 bg-[#20293A] border border-[#344056] rounded-sm">
+                <div className="text-xs text-[#C2CCD9] uppercase font-mono">Client Code IP</div>
                 <div className="text-base font-bold text-[#F3F4F6] mt-0.5">100% Handover</div>
               </div>
             </div>
           </div>
 
           {/* Featured Production Flagship Banner: AI Business Audit Agent */}
-          <div className="mt-10 p-6 sm:p-8 bg-gradient-to-r from-[#14171D] via-[#101318] to-[#14171D] border-2 border-emerald-500/30 rounded-lg relative overflow-hidden shadow-2xl">
+          <div className="mt-10 p-6 sm:p-8 bg-gradient-to-r from-[#20293A] via-[#1A2231] to-[#20293A] border-2 border-emerald-500/30 rounded-lg relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="max-w-3xl">
@@ -365,7 +365,7 @@ export default function LabHubPage() {
                   Enter any public business URL to execute an automated, SSRF-safe crawl inspecting mobile responsiveness,
                   appointment booking barriers, SEO posture, and speed-to-lead gaps with an evidence-grounded ROI roadmap.
                 </p>
-                <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-[#9CA3AF]">
+                <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-[#C2CCD9]">
                   <span className="text-emerald-400">✓ Real Live Domain Scanning</span>
                   <span>•</span>
                   <span>✓ 4 Industry Demo Presets</span>
@@ -387,7 +387,7 @@ export default function LabHubPage() {
                   className="btn-institutional-secondary text-xs px-4 py-3 flex items-center justify-center gap-2"
                 >
                   <span>Explore Sample Dossier</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#9CA3AF]" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[#C2CCD9]" />
                 </Link>
               </div>
             </div>
@@ -400,7 +400,7 @@ export default function LabHubPage() {
                 <h3 className="text-xl sm:text-2xl font-bold text-[#F3F4F6]">
                   The Six Autonomous Lab Engines
                 </h3>
-                <p className="text-xs sm:text-sm text-[#9CA3AF] mt-1">
+                <p className="text-xs sm:text-sm text-[#C2CCD9] mt-1">
                   Click any product to inspect its technical architecture, workflow stages, and sample inputs/outputs.
                 </p>
               </div>
@@ -414,16 +414,16 @@ export default function LabHubPage() {
                 return (
                   <div
                     key={prod.id}
-                    className="bg-[#14171D] border border-[#232730] hover:border-[#384152] rounded-sm p-6 flex flex-col justify-between transition-all duration-200 group relative"
+                    className="bg-[#20293A] border border-[#344056] hover:border-[#384152] rounded-sm p-6 flex flex-col justify-between transition-all duration-200 group relative"
                   >
                     <div>
                       {/* Top Header */}
-                      <div className="flex items-center justify-between pb-4 border-b border-[#232730]">
+                      <div className="flex items-center justify-between pb-4 border-b border-[#344056]">
                         <div className="flex items-center gap-2.5">
-                          <div className={`p-2 rounded bg-[#101318] border border-[#232730] ${prod.iconColor}`}>
+                          <div className={`p-2 rounded bg-[#1A2231] border border-[#344056] ${prod.iconColor}`}>
                             <Icon className="w-4 h-4" />
                           </div>
-                          <span className="font-mono text-xs font-bold text-[#6B7280]">
+                          <span className="font-mono text-xs font-bold text-[#94A3B8]">
                             ENGINE {prod.number}
                           </span>
                         </div>
@@ -436,12 +436,12 @@ export default function LabHubPage() {
                       <h4 className="text-lg font-bold text-[#F3F4F6] mt-4 group-hover:text-[#38BDF8] transition-colors">
                         {prod.name}
                       </h4>
-                      <p className="text-xs text-[#9CA3AF] mt-1 line-clamp-1 font-mono">
+                      <p className="text-xs text-[#C2CCD9] mt-1 line-clamp-1 font-mono">
                         {prod.tagline}
                       </p>
 
                       {/* Business Problem */}
-                      <div className="mt-4 p-3 bg-[#101318] border border-[#232730] rounded">
+                      <div className="mt-4 p-3 bg-[#1A2231] border border-[#344056] rounded">
                         <div className="text-[10px] uppercase font-mono font-bold text-[#EF4444] mb-1">
                           Operational Bottleneck Solved
                         </div>
@@ -453,7 +453,7 @@ export default function LabHubPage() {
                       {/* Capabilities Highlights */}
                       <div className="mt-4 space-y-1.5">
                         {prod.capabilities.slice(0, 3).map((cap, i) => (
-                          <div key={i} className="flex items-start gap-2 text-xs text-[#9CA3AF]">
+                          <div key={i} className="flex items-start gap-2 text-xs text-[#C2CCD9]">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                             <span className="line-clamp-1">{cap}</span>
                           </div>
@@ -461,22 +461,22 @@ export default function LabHubPage() {
                       </div>
 
                       {/* ROI Metrics Grid */}
-                      <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#1E232E] text-center">
+                      <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#2D384D] text-center">
                         {prod.roiMetrics.map((metric, i) => (
-                          <div key={i} className="p-1.5 bg-[#101318] border border-[#232730] rounded">
+                          <div key={i} className="p-1.5 bg-[#1A2231] border border-[#344056] rounded">
                             <div className="text-xs font-bold text-white">{metric.value}</div>
-                            <div className="text-[9px] text-[#9CA3AF] truncate mt-0.5">{metric.label}</div>
+                            <div className="text-[9px] text-[#C2CCD9] truncate mt-0.5">{metric.label}</div>
                           </div>
                         ))}
                       </div>
                     </div>
 
                     {/* Bottom Actions */}
-                    <div className="mt-6 pt-4 border-t border-[#1E232E] flex items-center justify-between gap-3">
+                    <div className="mt-6 pt-4 border-t border-[#2D384D] flex items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => setSelectedProduct(prod)}
-                        className="text-xs text-[#9CA3AF] hover:text-white font-medium flex items-center gap-1 transition-colors"
+                        className="text-xs text-[#C2CCD9] hover:text-white font-medium flex items-center gap-1 transition-colors"
                       >
                         <span>Inspect Architecture</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -502,7 +502,7 @@ export default function LabHubPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenConsultation(`Custom Implementation: ${prod.name}`)}
-                          className="px-3 py-1.5 rounded-[2px] bg-[#141820] hover:bg-[#1E232E] text-zinc-300 hover:text-white border border-[#232730] text-xs font-mono font-medium transition-colors"
+                          className="px-3 py-1.5 rounded-[2px] bg-[#141820] hover:bg-[#2D384D] text-zinc-300 hover:text-white border border-[#344056] text-xs font-mono font-medium transition-colors"
                         >
                           Request Pilot →
                         </button>
@@ -525,10 +525,10 @@ export default function LabHubPage() {
           onClick={() => setSelectedProduct(null)}
         >
           <div
-            className="bg-[#14171D] border border-[#232730] rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8"
+            className="bg-[#20293A] border border-[#344056] rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between pb-4 border-b border-[#232730]">
+            <div className="flex items-start justify-between pb-4 border-b border-[#344056]">
               <div>
                 <div className="flex items-center gap-2">
                   <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${selectedProduct.statusColor}`}>
@@ -538,7 +538,7 @@ export default function LabHubPage() {
                 <h3 className="text-xl sm:text-2xl font-bold text-white mt-1.5">
                   {selectedProduct.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#9CA3AF] font-mono mt-0.5">
+                <p className="text-xs sm:text-sm text-[#C2CCD9] font-mono mt-0.5">
                   {selectedProduct.tagline}
                 </p>
               </div>
@@ -546,7 +546,7 @@ export default function LabHubPage() {
               <button
                 type="button"
                 onClick={() => setSelectedProduct(null)}
-                className="p-1.5 rounded bg-[#101318] hover:bg-[#1E232E] text-zinc-400 hover:text-white border border-[#232730] transition-colors"
+                className="p-1.5 rounded bg-[#1A2231] hover:bg-[#2D384D] text-zinc-400 hover:text-white border border-[#344056] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -558,9 +558,9 @@ export default function LabHubPage() {
                 <h4 className="text-xs font-mono uppercase font-bold text-[#38BDF8] tracking-wider mb-2">
                   Operational Problem &amp; Architecture
                 </h4>
-                <div className="p-4 bg-[#101318] border border-[#232730] rounded text-xs text-[#D1D5DB] leading-relaxed">
+                <div className="p-4 bg-[#1A2231] border border-[#344056] rounded text-xs text-[#D1D5DB] leading-relaxed">
                   <p className="font-semibold text-white mb-1">Problem:</p>
-                  <p className="mb-3 text-[#9CA3AF]">{selectedProduct.problem}</p>
+                  <p className="mb-3 text-[#C2CCD9]">{selectedProduct.problem}</p>
                   <p className="font-semibold text-white mb-1">Engineered Solution:</p>
                   <p className="text-[#34D399]">{selectedProduct.solution}</p>
                 </div>
@@ -573,8 +573,8 @@ export default function LabHubPage() {
                 </h4>
                 <div className="space-y-2">
                   {selectedProduct.workflow.map((step, idx) => (
-                    <div key={idx} className="p-2.5 bg-[#101318] border border-[#232730] rounded flex items-center gap-3 text-xs font-mono text-[#D1D5DB]">
-                      <span className="w-5 h-5 rounded-full bg-[#1E232E] flex items-center justify-center text-[10px] text-[#9CA3AF] shrink-0">
+                    <div key={idx} className="p-2.5 bg-[#1A2231] border border-[#344056] rounded flex items-center gap-3 text-xs font-mono text-[#D1D5DB]">
+                      <span className="w-5 h-5 rounded-full bg-[#2D384D] flex items-center justify-center text-[10px] text-[#C2CCD9] shrink-0">
                         {idx + 1}
                       </span>
                       <span>{step}</span>
@@ -589,11 +589,11 @@ export default function LabHubPage() {
                   Verified Input &amp; Output Schema
                 </h4>
                 <div className="space-y-2 text-xs font-mono">
-                  <div className="p-3 bg-[#0A0D12] border border-[#232730] rounded text-[#9CA3AF]">
+                  <div className="p-3 bg-[#0A0D12] border border-[#344056] rounded text-[#C2CCD9]">
                     <span className="text-[#F59E0B] font-bold block mb-1">Sample Input:</span>
                     {selectedProduct.sampleInput}
                   </div>
-                  <div className="p-3 bg-[#0A0D12] border border-[#232730] rounded text-emerald-300">
+                  <div className="p-3 bg-[#0A0D12] border border-[#344056] rounded text-emerald-300">
                     <span className="text-emerald-400 font-bold block mb-1">Sample AI Output:</span>
                     {selectedProduct.sampleOutput}
                   </div>
@@ -603,12 +603,12 @@ export default function LabHubPage() {
               {/* Supported Integrations & Tech Stack */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <h4 className="text-xs font-mono uppercase font-bold text-[#6B7280] tracking-wider mb-2">
+                  <h4 className="text-xs font-mono uppercase font-bold text-[#94A3B8] tracking-wider mb-2">
                     Supported Integrations
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedProduct.integrations.map((item, idx) => (
-                      <span key={idx} className="px-2 py-0.5 rounded bg-[#101318] border border-[#232730] text-[11px] font-mono text-[#D1D5DB]">
+                      <span key={idx} className="px-2 py-0.5 rounded bg-[#1A2231] border border-[#344056] text-[11px] font-mono text-[#D1D5DB]">
                         {item}
                       </span>
                     ))}
@@ -616,12 +616,12 @@ export default function LabHubPage() {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-mono uppercase font-bold text-[#6B7280] tracking-wider mb-2">
+                  <h4 className="text-xs font-mono uppercase font-bold text-[#94A3B8] tracking-wider mb-2">
                     Underlying Tech Stack
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedProduct.technicalStack.map((item, idx) => (
-                      <span key={idx} className="px-2 py-0.5 rounded bg-[#101318] border border-[#232730] text-[11px] font-mono text-[#38BDF8]">
+                      <span key={idx} className="px-2 py-0.5 rounded bg-[#1A2231] border border-[#344056] text-[11px] font-mono text-[#38BDF8]">
                         {item}
                       </span>
                     ))}
@@ -631,11 +631,11 @@ export default function LabHubPage() {
             </div>
 
             {/* Modal Footer Actions */}
-            <div className="mt-8 pt-4 border-t border-[#232730] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="mt-8 pt-4 border-t border-[#344056] flex flex-col sm:flex-row items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedProduct(null)}
-                className="w-full sm:w-auto px-4 py-2 rounded text-xs text-[#9CA3AF] hover:text-white transition-colors"
+                className="w-full sm:w-auto px-4 py-2 rounded text-xs text-[#C2CCD9] hover:text-white transition-colors"
               >
                 Close Blueprint
               </button>

@@ -40,9 +40,9 @@ export default function TaskAgentsHeader({
   apiConnected,
 }: TaskAgentsHeaderProps) {
   return (
-    <header className="border-b border-[#232730] bg-[#0D0F12]/95 backdrop-blur-md sticky top-0 z-30">
+    <header className="border-b border-[#344056] bg-[#161D2A]/95 backdrop-blur-md sticky top-0 z-30">
       {/* Top Notification / Banner */}
-      <div className="bg-gradient-to-r from-blue-900/30 via-emerald-900/20 to-purple-900/30 border-b border-[#232730] px-4 py-1.5 text-xs text-gray-300 flex items-center justify-between">
+      <div className="bg-gradient-to-r from-blue-900/30 via-emerald-900/20 to-purple-900/30 border-b border-[#344056] px-4 py-1.5 text-xs text-gray-300 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -65,7 +65,7 @@ export default function TaskAgentsHeader({
         {/* Brand & Title */}
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-500 p-0.5 shadow-lg shadow-blue-500/20 flex items-center justify-center">
-            <div className="h-full w-full bg-[#0D0F12] rounded-[10px] flex items-center justify-center">
+            <div className="h-full w-full bg-[#161D2A] rounded-[10px] flex items-center justify-center">
               <Bot className="w-5 h-5 text-blue-400" />
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function TaskAgentsHeader({
 
           <button
             onClick={onOpenCreateBot}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1A1E26] hover:bg-[#232730] text-gray-200 border border-[#333945] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#273247] hover:bg-[#344056] text-gray-200 border border-[#333945] transition-all cursor-pointer"
           >
             <PlusCircle className="w-3.5 h-3.5 text-emerald-400" />
             <span>Add AI Bot</span>
@@ -123,7 +123,7 @@ export default function TaskAgentsHeader({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'board'
                 ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-[#14171D]'
+                : 'text-gray-400 hover:text-gray-200 hover:bg-[#20293A]'
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export default function TaskAgentsHeader({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'bots'
                 ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-[#14171D]'
+                : 'text-gray-400 hover:text-gray-200 hover:bg-[#20293A]'
             }`}
           >
             <Bot className="w-3.5 h-3.5" />
@@ -152,7 +152,7 @@ export default function TaskAgentsHeader({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'tickets'
                 ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-[#14171D]'
+                : 'text-gray-400 hover:text-gray-200 hover:bg-[#20293A]'
             }`}
           >
             <Ticket className="w-3.5 h-3.5" />
@@ -168,7 +168,7 @@ export default function TaskAgentsHeader({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'analytics'
                 ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-[#14171D]'
+                : 'text-gray-400 hover:text-gray-200 hover:bg-[#20293A]'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />

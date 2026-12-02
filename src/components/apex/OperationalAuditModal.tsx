@@ -64,11 +64,11 @@ export default function OperationalAuditModal({
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-xl bg-[#0D0F12] border border-[#232730] shadow-2xl p-6 sm:p-8 z-10 font-sans rounded-sm">
+      <div className="relative w-full max-w-xl bg-[#161D2A] border border-[#344056] shadow-2xl p-6 sm:p-8 z-10 font-sans rounded-sm">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#232730]">
+        <div className="flex items-center justify-between pb-4 border-b border-[#344056]">
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded bg-[#14171D] border border-[#232730] p-1">
+            <div className="w-6 h-6 rounded bg-[#20293A] border border-[#344056] p-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo-icon.svg" alt="Apex & Core Logo" className="w-full h-full object-contain" />
             </div>
@@ -79,7 +79,7 @@ export default function OperationalAuditModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 border border-[#232730] text-[#9CA3AF] hover:text-[#F3F4F6] rounded transition-colors"
+            className="p-1 border border-[#344056] text-[#C2CCD9] hover:text-[#F3F4F6] rounded transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -96,7 +96,7 @@ export default function OperationalAuditModal({
               Meeting Confirmed for {preferredWindow}
             </h3>
 
-            <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#C2CCD9] leading-relaxed">
               A calendar invitation and Google Meet link have been sent to{' '}
               <strong className="text-white">{workEmail || 'your email'}</strong>. You will speak
               directly with a senior systems engineer.
@@ -114,13 +114,13 @@ export default function OperationalAuditModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div className="p-3 bg-[#14171D] border-l-2 border-[#3B82F6] rounded text-xs text-[#9CA3AF]">
+            <div className="p-3 bg-[#20293A] border-l-2 border-[#3B82F6] rounded text-xs text-[#C2CCD9]">
               Direct 30-minute session with a systems engineer. No sales pitch, just honest technical review.
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1">
                   Full Name *
                 </label>
                 <input
@@ -129,12 +129,12 @@ export default function OperationalAuditModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Elena Rostova"
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#20293A] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1">
                   Work Email *
                 </label>
                 <input
@@ -143,14 +143,14 @@ export default function OperationalAuditModal({
                   value={workEmail}
                   onChange={(e) => setWorkEmail(e.target.value)}
                   placeholder="e.rostova@sunpeak.com"
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#20293A] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1">
                   Company Name
                 </label>
                 <input
@@ -158,18 +158,18 @@ export default function OperationalAuditModal({
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="SunPeak Infrastructure"
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#20293A] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1">
                   Primary Discussion Area
                 </label>
                 <select
                   value={targetFocus}
                   onChange={(e) => setTargetFocus(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#20293A] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
                 >
                   <option value="24/7 Autonomous Voice Telephony">24/7 Autonomous Voice Telephony</option>
                   <option value="Modern Web Platforms & Cloud Architecture">Modern Web Platforms &amp; Cloud</option>
@@ -181,13 +181,13 @@ export default function OperationalAuditModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1">
                 Preferred Time Window
               </label>
               <select
                 value={preferredWindow}
                 onChange={(e) => setPreferredWindow(e.target.value)}
-                className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 bg-[#20293A] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
               >
                 <option value="Tomorrow, 10:00 AM PST">Tomorrow, 10:00 AM PST</option>
                 <option value="Tomorrow, 02:00 PM PST">Tomorrow, 02:00 PM PST</option>
@@ -210,7 +210,7 @@ export default function OperationalAuditModal({
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B7280]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
               <span className="flex items-center gap-1">
                 <Lock className="w-3 h-3 text-[#10B981]" />
                 <span>NDA &amp; Confidentiality Protected</span>

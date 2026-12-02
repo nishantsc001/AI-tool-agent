@@ -58,7 +58,7 @@ export default function TicketAvailabilityMonitor({
   return (
     <div className="space-y-6">
       {/* Top Banner & Simulator Info */}
-      <div className="p-4 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/40 via-[#14171D] to-purple-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/40 via-[#20293A] to-purple-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <Ticket className="w-5 h-5 text-blue-400" />
@@ -102,7 +102,7 @@ export default function TicketAvailabilityMonitor({
               className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-blue-600 text-white'
-                  : 'bg-[#14171D] text-gray-400 hover:text-white border border-[#232730]'
+                  : 'bg-[#20293A] text-gray-400 hover:text-white border border-[#344056]'
               }`}
             >
               {cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -112,7 +112,7 @@ export default function TicketAvailabilityMonitor({
 
         <button
           onClick={() => setShowJsonRaw(!showJsonRaw)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono text-gray-400 hover:text-white bg-[#14171D] border border-[#282E3C] cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono text-gray-400 hover:text-white bg-[#20293A] border border-[#282E3C] cursor-pointer"
         >
           <Code className="w-3.5 h-3.5 text-blue-400" />
           <span>{showJsonRaw ? 'Hide Raw API JSON' : 'Inspect API JSON'}</span>
@@ -121,7 +121,7 @@ export default function TicketAvailabilityMonitor({
 
       {/* Raw JSON viewer toggle */}
       {showJsonRaw && (
-        <div className="p-4 rounded-xl bg-[#080A0D] border border-[#232730] text-xs font-mono text-emerald-400 overflow-x-auto max-h-64">
+        <div className="p-4 rounded-xl bg-[#080A0D] border border-[#344056] text-xs font-mono text-emerald-400 overflow-x-auto max-h-64">
           <pre>{JSON.stringify(filteredTickets, null, 2)}</pre>
         </div>
       )}
@@ -135,7 +135,7 @@ export default function TicketAvailabilityMonitor({
           return (
             <div
               key={item.id}
-              className="rounded-xl border border-[#232730] bg-[#14171D] hover:border-[#333945] p-4 flex flex-col justify-between transition-all space-y-4 group"
+              className="rounded-xl border border-[#344056] bg-[#20293A] hover:border-[#333945] p-4 flex flex-col justify-between transition-all space-y-4 group"
             >
               <div className="space-y-3">
                 {/* Top Badges */}
@@ -164,7 +164,7 @@ export default function TicketAvailabilityMonitor({
                 </div>
 
                 {/* Inventory & Pricing Metrics */}
-                <div className="p-3 rounded-lg bg-[#0E1116] border border-[#232730] grid grid-cols-2 gap-2 text-xs">
+                <div className="p-3 rounded-lg bg-[#0E1116] border border-[#344056] grid grid-cols-2 gap-2 text-xs">
                   <div>
                     <div className="text-[10px] text-gray-500 uppercase tracking-wider">Available Seats</div>
                     <div className={`font-mono font-bold text-base mt-0.5 ${isFewOrAvailable ? 'text-emerald-400' : 'text-red-400'}`}>
@@ -182,14 +182,14 @@ export default function TicketAvailabilityMonitor({
 
                 {/* Notes Snippet */}
                 {item.notes && (
-                  <p className="text-[11px] text-gray-400 bg-[#161B24] p-2 rounded-lg border border-[#232730] leading-relaxed">
+                  <p className="text-[11px] text-gray-400 bg-[#161B24] p-2 rounded-lg border border-[#344056] leading-relaxed">
                     💡 {item.notes}
                   </p>
                 )}
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 border-t border-[#232730] flex items-center justify-between">
+              <div className="pt-3 border-t border-[#344056] flex items-center justify-between">
                 <span className="text-[10px] text-gray-500">
                   Checked: {item.lastChecked}
                 </span>

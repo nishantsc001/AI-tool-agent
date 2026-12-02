@@ -59,7 +59,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       {/* Navigation Header with Logo */}
       <Navbar onOpenConsultationModal={() => handleOpenModal()} />
 

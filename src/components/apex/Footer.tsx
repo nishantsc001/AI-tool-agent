@@ -18,11 +18,11 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
   }, []);
 
   return (
-    <footer className="bg-[#090B0E] border-t border-[#232730] text-[#9CA3AF] text-xs">
+    <footer className="bg-[#090B0E] border-t border-[#344056] text-[#C2CCD9] text-xs">
       {/* Compliance Strip */}
-      <div className="border-b border-[#1A1E26] py-4 bg-[#0D0F12]">
+      <div className="border-b border-[#273247] py-4 bg-[#161D2A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#9CA3AF]">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#C2CCD9]">
             {BRAND_INFO.certifications.map((item, idx) => (
               <span key={idx} className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
@@ -31,7 +31,7 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-[#6B7280]">
+          <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
             <span>All Global Systems Operational</span>
           </div>
@@ -52,7 +52,7 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
               />
             </Link>
 
-            <p className="text-xs text-[#9CA3AF] leading-relaxed max-w-sm">
+            <p className="text-xs text-[#C2CCD9] leading-relaxed max-w-sm">
               Digital engineering and technical advisory consultancy. We build durable web
               platforms, autonomous voice telephony, and CRM synchronization pipelines for
               growing enterprises.
@@ -70,7 +70,7 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
             </div>
 
             <div className="pt-2 space-y-2">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6B7280]">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
                 Social Channels
               </div>
               <SocialLinks variant="compact" />
@@ -108,10 +108,10 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
                   All Services →
                 </Link>
               </li>
-              <li className="pt-1 border-t border-[#1E232E]">
+              <li className="pt-1 border-t border-[#2D384D]">
                 <Link href="/blog" className="text-[#38BDF8] hover:text-white transition-colors font-medium flex items-center gap-1">
                   <span>Intelligence Journal</span>
-                  <span className="text-[10px] font-mono text-[#6B7280]">NEW</span>
+                  <span className="text-[10px] font-mono text-[#94A3B8]">NEW</span>
                 </Link>
               </li>
             </ul>
@@ -137,34 +137,34 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                <Link href="/lab" className="text-[#C2CCD9] hover:text-white transition-colors">
                   AI Voice Receptionist (Sub-500ms)
                 </Link>
               </li>
               <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                <Link href="/lab" className="text-[#C2CCD9] hover:text-white transition-colors">
                   AI Lead Conversion Engine (&lt;30s)
                 </Link>
               </li>
               <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                <Link href="/lab" className="text-[#C2CCD9] hover:text-white transition-colors">
                   AI Document Processing Agent
                 </Link>
               </li>
               <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                <Link href="/lab" className="text-[#C2CCD9] hover:text-white transition-colors">
                   AI Customer Support OS
                 </Link>
               </li>
               <li>
-                <Link href="/lab" className="text-[#9CA3AF] hover:text-white transition-colors">
+                <Link href="/lab" className="text-[#C2CCD9] hover:text-white transition-colors">
                   AI Revenue Intelligence (Meta CAPI)
                 </Link>
               </li>
-              <li className="pt-1.5 border-t border-[#1E232E]">
+              <li className="pt-1.5 border-t border-[#2D384D]">
                 <Link href="/lab/admin" className="text-[#60A5FA] hover:text-white transition-colors flex items-center gap-1">
                   <span>Admin Operations Console</span>
-                  <span className="text-[9px] font-mono text-[#6B7280]">→</span>
+                  <span className="text-[9px] font-mono text-[#94A3B8]">→</span>
                 </Link>
               </li>
             </ul>
@@ -179,8 +179,8 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
               {BRAND_INFO.offices.map((office) => (
                 <li key={office.city}>
                   <span className="text-[#D1D5DB] block font-medium">{office.city}</span>
-                  <span className="text-[#9CA3AF] text-[11px] block">{office.address}</span>
-                  <span className="text-[#6B7280] text-[11px] block">{office.region}</span>
+                  <span className="text-[#C2CCD9] text-[11px] block">{office.address}</span>
+                  <span className="text-[#94A3B8] text-[11px] block">{office.region}</span>
                 </li>
               ))}
             </ul>
@@ -197,12 +197,12 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
                 <a href={`tel:${BRAND_INFO.phone}`} className="text-[#F3F4F6] hover:text-[#10B981] font-semibold transition-colors block mt-0.5">
                   {BRAND_INFO.phoneDisplay}
                 </a>
-                <span className="text-[#9CA3AF] text-[11px] block mt-0.5">
+                <span className="text-[#C2CCD9] text-[11px] block mt-0.5">
                   Call anytime to test AI &amp; book
                 </span>
               </li>
               <li>
-                <span className="text-[#6B7280] block text-[10px] uppercase">Technical Intake:</span>
+                <span className="text-[#94A3B8] block text-[10px] uppercase">Technical Intake:</span>
                 <Link href="/contact" className="text-[#3B82F6] hover:underline font-medium">
                   Submit Project Inquiry →
                 </Link>
@@ -212,7 +212,7 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
         </div>
 
         {/* Bottom Copyright & Legal Links */}
-        <div className="mt-8 pt-5 border-t border-[#1E232E] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
+        <div className="mt-8 pt-5 border-t border-[#2D384D] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
           <div>
             © {currentYear} {BRAND_INFO.name}. All rights reserved. 100% client code ownership.
           </div>

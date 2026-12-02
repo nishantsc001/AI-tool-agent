@@ -116,7 +116,7 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
       role="banner"
       aria-label="Institutional Technical & Daily Announcements"
       onClick={handleClickBar}
-      className="relative w-full h-[28px] sm:h-[30px] bg-[#07090D] text-zinc-300 overflow-hidden border-b border-[#1E232E] cursor-pointer select-none transition-colors duration-200 pause-on-hover hover:bg-[#0B0E14] group"
+      className="relative w-full h-[28px] sm:h-[30px] bg-[#07090D] text-zinc-300 overflow-hidden border-b border-[#2D384D] cursor-pointer select-none transition-colors duration-200 pause-on-hover hover:bg-[#0B0E14] group"
     >
       {/* Edge gradient fade masks for seamless horizontal flow */}
       <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#07090D] via-[#07090D]/80 to-transparent z-10" />
@@ -153,7 +153,7 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
                 </span>
 
                 {/* Micro Action Pill */}
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[2px] bg-[#141820] hover:bg-[#1F2736] text-[10px] font-mono text-zinc-300 hover:text-white border border-[#232730] transition-colors whitespace-nowrap ml-1">
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[2px] bg-[#141820] hover:bg-[#1F2736] text-[10px] font-mono text-zinc-300 hover:text-white border border-[#344056] transition-colors whitespace-nowrap ml-1">
                   <span>{item.cta}</span>
                   <ArrowRight className="w-2.5 h-2.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
                 </span>
@@ -193,7 +193,7 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
                 </span>
 
                 {/* Micro Action Pill */}
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[2px] bg-[#141820] hover:bg-[#1F2736] text-[10px] font-mono text-zinc-300 hover:text-white border border-[#232730] transition-colors whitespace-nowrap ml-1">
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[2px] bg-[#141820] hover:bg-[#1F2736] text-[10px] font-mono text-zinc-300 hover:text-white border border-[#344056] transition-colors whitespace-nowrap ml-1">
                   <span>{item.cta}</span>
                   <ArrowRight className="w-2.5 h-2.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
                 </span>
@@ -213,7 +213,7 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
         <button
           type="button"
           onClick={handleDismiss}
-          className="w-4.5 h-4.5 rounded-[2px] bg-transparent hover:bg-[#1E232E] text-zinc-400 hover:text-white flex items-center justify-center transition-colors border border-transparent hover:border-[#2D3748] focus:outline-none focus:ring-1 focus:ring-zinc-500"
+          className="w-4.5 h-4.5 rounded-[2px] bg-transparent hover:bg-[#2D384D] text-zinc-400 hover:text-white flex items-center justify-center transition-colors border border-transparent hover:border-[#2D3748] focus:outline-none focus:ring-1 focus:ring-zinc-500"
           title="Dismiss announcement bar"
           aria-label="Close announcement bar"
         >

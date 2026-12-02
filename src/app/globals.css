@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0D0F12;
+  --background: #161D2A;
   --foreground: #F3F4F6;
-  --surface: #14171D;
-  --surface-subtle: #101318;
-  --surface-hover: #1A1E26;
-  --border-hairline: #232730;
+  --surface: #20293A;
+  --surface-subtle: #1A2231;
+  --surface-hover: #273247;
+  --border-hairline: #344056;
   --border-strong: #333945;
   --accent-cobalt: #2563EB;
   --accent-emerald: #059669;
@@ -55,19 +55,19 @@ body {
 }
 
 .bg-canvas {
-  background-color: #0D0F12;
+  background-color: #161D2A;
 }
 
 .bg-surface {
-  background-color: #14171D;
+  background-color: #20293A;
 }
 
 .bg-surface-subtle {
-  background-color: #101318;
+  background-color: #1A2231;
 }
 
 .bg-surface-hover:hover {
-  background-color: #1A1E26;
+  background-color: #273247;
 }
 
 /* Monospace font utility */
@@ -83,7 +83,7 @@ body {
   justify-content: center;
   gap: 0.5rem;
   background-color: #F3F4F6;
-  color: #0D0F12;
+  color: #161D2A;
   font-weight: 500;
   font-size: 0.875rem;
   padding: 0.625rem 1.25rem;
@@ -108,12 +108,12 @@ body {
   font-weight: 500;
   font-size: 0.875rem;
   padding: 0.625rem 1.25rem;
-  border: 1px solid #232730;
+  border: 1px solid #344056;
   border-radius: 2px;
   transition: all 120ms ease;
 }
 .btn-institutional-secondary:hover {
-  background-color: #14171D;
+  background-color: #20293A;
   border-color: #3B4252;
   color: #FFFFFF;
 }
@@ -149,8 +149,8 @@ body {
   padding: 0.2rem 0.55rem;
   border-radius: 2px;
   background-color: #12151B;
-  border: 1px solid #232730;
-  color: #9CA3AF;
+  border: 1px solid #344056;
+  color: #C2CCD9;
 }
 
 .tech-tag-active {
@@ -171,10 +171,10 @@ body {
   height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0F12;
+  background: #161D2A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232730;
+  background: #344056;
   border-radius: 1px;
 }
 ::-webkit-scrollbar-thumb:hover {

@@ -18,34 +18,34 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
   const service = SERVICES.find((s) => s.id === slug) || SERVICES[0];
 
   return (
-    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => setIsModalOpen(true)} />
 
       <main className="flex-1 pt-36 md:pt-44 pb-20">
         {/* Breadcrumb & Hero */}
-        <div className="relative py-16 md:py-20 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
+        <div className="relative py-16 md:py-20 border-b border-[#344056] overflow-hidden bg-[#161D2A]">
           <div className="absolute inset-0 z-0 pointer-events-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={service.imageUrl}
               alt={service.imageAlt}
-              className="w-full h-full object-cover opacity-35"
+              className="w-full h-full object-cover opacity-55 brightness-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0F12] via-[#0D0F12]/85 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#161D2A]/95 via-[#161D2A]/72 to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-xs text-[#9CA3AF] mb-6">
+            <div className="flex items-center gap-2 text-xs text-[#C2CCD9] mb-6">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
-              <ChevronRight className="w-3.5 h-3.5 text-[#6B7280]" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
               <Link href="/services" className="hover:text-white transition-colors">Services</Link>
-              <ChevronRight className="w-3.5 h-3.5 text-[#6B7280]" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
               <span className="text-[#F3F4F6]">{service.title}</span>
             </div>
 
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#14171D] border border-[#232730] text-xs font-medium text-[#3B82F6] mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#20293A] border border-[#344056] text-xs font-medium text-[#3B82F6] mb-4">
                 <span>{service.category}</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#F3F4F6]">
@@ -94,14 +94,14 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                 <h2 className="text-2xl font-bold text-[#F3F4F6]">
                   Architectural Scope &amp; Deliverables
                 </h2>
-                <p className="mt-3 text-sm text-[#9CA3AF] leading-relaxed">
+                <p className="mt-3 text-sm text-[#C2CCD9] leading-relaxed">
                   Our engineering teams deliver production-grade systems without proprietary lock-in.
                   Here is what is included in every deployment of this capability:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                   {service.benefits.map((benefit, idx) => (
-                    <div key={idx} className="p-4 bg-[#14171D] border border-[#232730] rounded">
+                    <div key={idx} className="p-4 bg-[#20293A] border border-[#344056] rounded">
                       <div className="flex items-center gap-2 text-xs font-semibold text-[#10B981] mb-1.5">
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
                         <span>Core Deliverable #{idx + 1}</span>
@@ -115,11 +115,11 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               </div>
 
               {/* Engineering Standards */}
-              <div className="p-6 sm:p-8 bg-[#14171D] border border-[#232730] rounded-sm">
+              <div className="p-6 sm:p-8 bg-[#20293A] border border-[#344056] rounded-sm">
                 <h3 className="text-lg font-bold text-[#F3F4F6] mb-4">
                   Engineering Standards &amp; SLA Commitment
                 </h3>
-                <div className="space-y-3 text-xs sm:text-sm text-[#9CA3AF]">
+                <div className="space-y-3 text-xs sm:text-sm text-[#C2CCD9]">
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
                     <span><strong>100% Client Code Ownership:</strong> Root GitHub/GitLab repository transferred to client admin with full documentation.</span>
@@ -148,7 +148,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   {service.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1.5 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded"
+                      className="px-3 py-1.5 bg-[#20293A] border border-[#344056] text-xs text-[#F3F4F6] rounded"
                     >
                       {tech}
                     </span>
@@ -159,23 +159,23 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
 
             {/* Right Sticky Sidebar (4 cols) */}
             <div className="lg:col-span-4 space-y-6">
-              <div className="p-6 bg-[#14171D] border border-[#232730] rounded-sm space-y-4">
-                <div className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">
+              <div className="p-6 bg-[#20293A] border border-[#344056] rounded-sm space-y-4">
+                <div className="text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
                   Typical Engagement Terms
                 </div>
 
-                <div className="border-b border-[#232730] pb-3">
-                  <div className="text-xs text-[#9CA3AF]">Delivery Timeline</div>
+                <div className="border-b border-[#344056] pb-3">
+                  <div className="text-xs text-[#C2CCD9]">Delivery Timeline</div>
                   <div className="text-base font-bold text-[#F3F4F6] mt-0.5">1 to 3 Weeks</div>
                 </div>
 
-                <div className="border-b border-[#232730] pb-3">
-                  <div className="text-xs text-[#9CA3AF]">Repository Transfer</div>
+                <div className="border-b border-[#344056] pb-3">
+                  <div className="text-xs text-[#C2CCD9]">Repository Transfer</div>
                   <div className="text-base font-bold text-[#34D399] mt-0.5">100% Root Ownership</div>
                 </div>
 
-                <div className="border-b border-[#232730] pb-3">
-                  <div className="text-xs text-[#9CA3AF]">Compliance Baseline</div>
+                <div className="border-b border-[#344056] pb-3">
+                  <div className="text-xs text-[#C2CCD9]">Compliance Baseline</div>
                   <div className="text-base font-bold text-[#60A5FA] mt-0.5">HIPAA BAA &amp; SOC2</div>
                 </div>
 
@@ -188,17 +188,17 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                     <span>Request Engineering Scope</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                  <div className="text-[11px] text-[#6B7280] text-center mt-2">
+                  <div className="text-[11px] text-[#94A3B8] text-center mt-2">
                     Direct call with a systems architect.
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 bg-[#14171D] border border-[#232730] rounded-sm">
+              <div className="p-6 bg-[#20293A] border border-[#344056] rounded-sm">
                 <div className="text-xs font-semibold text-[#F3F4F6] mb-2">
                   Have Technical Questions?
                 </div>
-                <p className="text-xs text-[#9CA3AF] leading-relaxed mb-4">
+                <p className="text-xs text-[#C2CCD9] leading-relaxed mb-4">
                   Call our technical desk directly to discuss endpoints, database schemas, or
                   latency requirements.
                 </p>

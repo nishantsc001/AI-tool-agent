@@ -25,12 +25,12 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => handleOpenModal()} />
 
       <main className="flex-1 pt-36 md:pt-44 pb-20">
         {/* Services Page Hero Banner */}
-        <div className="relative py-16 md:py-24 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
+        <div className="relative py-16 md:py-24 border-b border-[#344056] overflow-hidden bg-[#161D2A]">
           <div className="absolute inset-0 z-0 pointer-events-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -38,12 +38,12 @@ export default function ServicesPage() {
               alt="Apex & Core Systems Architecture"
               className="w-full h-full object-cover opacity-35"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0F12] via-[#0D0F12]/90 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#161D2A] via-[#161D2A]/90 to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#3B82F6] mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#20293A] border border-[#344056] text-xs font-medium text-[#3B82F6] mb-4">
                 <span>Enterprise Engineering Capabilities</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#F3F4F6]">
@@ -69,19 +69,19 @@ export default function ServicesPage() {
                 <div
                   key={service.id}
                   id={service.id}
-                  className={`bg-[#14171D] border border-[#232730] rounded-sm overflow-hidden flex flex-col ${
+                  className={`bg-[#20293A] border border-[#344056] rounded-sm overflow-hidden flex flex-col ${
                     isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
                   }`}
                 >
                   {/* Photo Column */}
-                  <div className="lg:w-1/2 relative min-h-[280px] lg:min-h-full bg-[#101318]">
+                  <div className="lg:w-1/2 relative min-h-[280px] lg:min-h-full bg-[#1A2231]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={service.imageUrl}
                       alt={service.imageAlt}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#14171D]/90 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#20293A]/90 via-transparent to-transparent" />
                   </div>
 
                   {/* Content Column */}
@@ -95,7 +95,7 @@ export default function ServicesPage() {
                         {service.title}
                       </h2>
 
-                      <p className="mt-3 text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
+                      <p className="mt-3 text-sm sm:text-base text-[#C2CCD9] leading-relaxed">
                         {service.description}
                       </p>
 
@@ -112,11 +112,11 @@ export default function ServicesPage() {
                       </div>
 
                       {/* Stack Tags */}
-                      <div className="mt-6 pt-4 border-t border-[#1E232E] flex flex-wrap gap-2">
+                      <div className="mt-6 pt-4 border-t border-[#2D384D] flex flex-wrap gap-2">
                         {service.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="px-2.5 py-1 bg-[#101318] border border-[#232730] text-xs text-[#9CA3AF] rounded"
+                            className="px-2.5 py-1 bg-[#1A2231] border border-[#344056] text-xs text-[#C2CCD9] rounded"
                           >
                             {tech}
                           </span>
@@ -124,7 +124,7 @@ export default function ServicesPage() {
                       </div>
                     </div>
 
-                    <div className="mt-8 pt-6 border-t border-[#1E232E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="mt-8 pt-6 border-t border-[#2D384D] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="text-xs text-[#34D399] font-medium">
                         Typical Outcome: {service.typicalOutcome}
                       </div>
@@ -154,12 +154,12 @@ export default function ServicesPage() {
           </div>
 
           {/* Bottom Consultation Banner */}
-          <div className="mt-20 p-8 sm:p-12 bg-[#14171D] border border-[#232730] rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mt-20 p-8 sm:p-12 bg-[#20293A] border border-[#344056] rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <h3 className="text-2xl font-bold text-[#F3F4F6]">
                 Need a tailored engineering architecture?
               </h3>
-              <p className="text-sm text-[#9CA3AF] mt-1.5 max-w-2xl leading-relaxed">
+              <p className="text-sm text-[#C2CCD9] mt-1.5 max-w-2xl leading-relaxed">
                 We evaluate your existing infrastructure, data models, and team workflows to design
                 a custom build proposal with guaranteed fixed scope and root code ownership.
               </p>

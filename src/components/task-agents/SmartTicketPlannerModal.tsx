@@ -124,11 +124,11 @@ export default function SmartTicketPlannerModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-xl bg-[#14171D] border border-[#2A303C] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-xl bg-[#20293A] border border-[#2A303C] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#232730] flex items-center justify-between bg-[#0E1116]">
+        <div className="px-6 py-4 border-b border-[#344056] flex items-center justify-between bg-[#0E1116]">
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
               <Sparkles className="w-5 h-5" />
@@ -142,7 +142,7 @@ export default function SmartTicketPlannerModal({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#232730] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#344056] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -161,7 +161,7 @@ export default function SmartTicketPlannerModal({
                   type="button"
                   key={idx}
                   onClick={() => handleApplyPreset(preset)}
-                  className="p-2 rounded-lg bg-[#0E1116] border border-[#232730] hover:border-blue-500/50 hover:bg-[#161B24] text-left transition-all cursor-pointer group"
+                  className="p-2 rounded-lg bg-[#0E1116] border border-[#344056] hover:border-blue-500/50 hover:bg-[#161B24] text-left transition-all cursor-pointer group"
                 >
                   <div className="font-medium text-xs text-gray-200 group-hover:text-blue-400">
                     {preset.title}
@@ -235,11 +235,11 @@ export default function SmartTicketPlannerModal({
           </div>
 
           {/* Modal Actions */}
-          <div className="pt-3 border-t border-[#232730] flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#344056] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-[#1E232E] transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-[#2D384D] transition-colors cursor-pointer"
             >
               Cancel
             </button>

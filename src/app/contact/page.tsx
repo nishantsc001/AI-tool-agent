@@ -12,12 +12,12 @@ export default function ContactPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => setIsModalOpen(true)} />
 
       <main className="flex-1 pt-36 md:pt-44 pb-20">
         {/* Contact Hero Banner */}
-        <div className="relative py-16 md:py-24 border-b border-[#232730] overflow-hidden bg-[#0D0F12]">
+        <div className="relative py-16 md:py-24 border-b border-[#344056] overflow-hidden bg-[#161D2A]">
           <div className="absolute inset-0 z-0 pointer-events-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -25,12 +25,12 @@ export default function ContactPage() {
               alt="Apex & Core Systems Engineering Headquarters"
               className="w-full h-full object-cover opacity-40"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0F12] via-[#0D0F12]/85 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#161D2A] via-[#161D2A]/85 to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#3B82F6] mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#20293A] border border-[#344056] text-xs font-medium text-[#3B82F6] mb-4">
                 <span>Technical Advisory &amp; Client Engagement</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#F3F4F6]">

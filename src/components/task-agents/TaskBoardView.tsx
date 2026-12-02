@@ -100,7 +100,7 @@ export default function TaskBoardView({
   return (
     <div className="space-y-4">
       {/* Filter and Control Bar */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#14171D] p-3 rounded-xl border border-[#232730]">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-[#20293A] p-3 rounded-xl border border-[#344056]">
         {/* Status Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-1">
           {[
@@ -115,7 +115,7 @@ export default function TaskBoardView({
               className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 statusFilter === tab.id
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-gray-400 hover:text-white hover:bg-[#1E232E]'
+                  : 'text-gray-400 hover:text-white hover:bg-[#2D384D]'
               }`}
             >
               <span>{tab.label}</span>
@@ -171,14 +171,14 @@ export default function TaskBoardView({
             return (
               <div
                 key={col.status}
-                className="rounded-xl border border-[#232730] bg-[#101318] p-3 flex flex-col min-h-[500px]"
+                className="rounded-xl border border-[#344056] bg-[#1A2231] p-3 flex flex-col min-h-[500px]"
               >
                 {/* Column Header */}
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#232730]">
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#344056]">
                   <div>
                     <h3 className={`text-xs font-bold uppercase tracking-wider ${col.color} flex items-center gap-1.5`}>
                       <span>{col.title}</span>
-                      <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#1E232E] text-gray-300">
+                      <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#2D384D] text-gray-300">
                         {columnTasks.length}
                       </span>
                     </h3>
@@ -189,7 +189,7 @@ export default function TaskBoardView({
                 {/* Column Cards */}
                 <div className="space-y-3 flex-1 overflow-y-auto">
                   {columnTasks.length === 0 ? (
-                    <div className="h-32 border border-dashed border-[#232730] rounded-xl flex items-center justify-center text-center p-4">
+                    <div className="h-32 border border-dashed border-[#344056] rounded-xl flex items-center justify-center text-center p-4">
                       <span className="text-xs text-gray-500">No tasks in this lane</span>
                     </div>
                   ) : (
@@ -200,7 +200,7 @@ export default function TaskBoardView({
                       return (
                         <div
                           key={task.id}
-                          className="group relative rounded-xl border border-[#232730] bg-[#14171D] hover:border-[#384152] p-3.5 transition-all shadow-sm space-y-3 cursor-pointer"
+                          className="group relative rounded-xl border border-[#344056] bg-[#20293A] hover:border-[#384152] p-3.5 transition-all shadow-sm space-y-3 cursor-pointer"
                           onClick={() => onSelectTask(task)}
                         >
                           {/* Top Tag Row */}
@@ -228,7 +228,7 @@ export default function TaskBoardView({
 
                           {/* Live Ticket Availability Badge if connected */}
                           {task.apiData && (
-                            <div className="p-2 rounded-lg bg-[#0E1116] border border-[#232730] text-[11px] space-y-1">
+                            <div className="p-2 rounded-lg bg-[#0E1116] border border-[#344056] text-[11px] space-y-1">
                               <div className="flex items-center justify-between">
                                 <span className="text-gray-400 flex items-center gap-1">
                                   <Ticket className="w-3 h-3 text-blue-400" />
@@ -278,7 +278,7 @@ export default function TaskBoardView({
                                   type="button"
                                   onClick={() => onCheckApiForTask(task)}
                                   disabled={isCheckingApi}
-                                  className="p-1 rounded text-gray-400 hover:text-blue-400 hover:bg-[#1E232E] transition-colors cursor-pointer"
+                                  className="p-1 rounded text-gray-400 hover:text-blue-400 hover:bg-[#2D384D] transition-colors cursor-pointer"
                                   title="Poll live API now"
                                 >
                                   <RefreshCw className={`w-3.5 h-3.5 ${isCheckingApi ? 'animate-spin text-blue-400' : ''}`} />
@@ -326,10 +326,10 @@ export default function TaskBoardView({
         </div>
       ) : (
         /* List Table View */
-        <div className="rounded-xl border border-[#232730] bg-[#14171D] overflow-hidden">
+        <div className="rounded-xl border border-[#344056] bg-[#20293A] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-gray-300">
-              <thead className="bg-[#0E1116] border-b border-[#232730] text-[11px] uppercase tracking-wider text-gray-400">
+              <thead className="bg-[#0E1116] border-b border-[#344056] text-[11px] uppercase tracking-wider text-gray-400">
                 <tr>
                   <th className="px-4 py-3">Task / Ticket</th>
                   <th className="px-4 py-3">Priority</th>

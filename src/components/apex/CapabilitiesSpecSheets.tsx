@@ -24,17 +24,17 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
   };
 
   return (
-    <section id="services" className="py-12 sm:py-16 md:py-20 border-b border-[#232730] bg-[#0D0F12]">
+    <section id="services" className="py-12 sm:py-16 md:py-20 border-b border-[#344056] bg-[#161D2A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl pb-8 sm:pb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#60A5FA] mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#20293A] border border-[#344056] text-xs font-medium text-[#60A5FA] mb-3">
             <span>Core Engineering Services</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6]">
             Architected for reliability, speed, and real business impact.
           </h2>
-          <p className="mt-3 text-base text-[#9CA3AF] leading-relaxed">
+          <p className="mt-3 text-base text-[#C2CCD9] leading-relaxed">
             We don’t build throwaway prototypes or lock you into proprietary black boxes. Every
             system is engineered on modern open stacks with clean documentation and complete code
             handover.
@@ -46,21 +46,21 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
           {SERVICES.map((service) => (
             <div
               key={service.id}
-              className="bg-[#14171D] border border-[#232730] rounded-sm overflow-hidden flex flex-col justify-between hover:border-[#384152] transition-colors group"
+              className="bg-[#20293A] border border-[#344056] rounded-sm overflow-hidden flex flex-col justify-between hover:border-[#384152] transition-colors group"
             >
               <div>
                 {/* Real Photography Banner for each Service */}
-                <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#101318]">
+                <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#1A2231]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={service.imageUrl}
                     alt={service.imageAlt}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-[#14171D]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#20293A] via-[#20293A]/40 to-transparent" />
                   
                   {/* Category Pill on Image */}
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#0D0F12]/80 backdrop-blur-md border border-[#232730] text-xs font-medium text-[#F3F4F6]">
+                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#161D2A]/80 backdrop-blur-md border border-[#344056] text-xs font-medium text-[#F3F4F6]">
                     {getIcon(service.id)}
                     <span>{service.category}</span>
                   </div>
@@ -72,7 +72,7 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
                     {service.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                  <p className="mt-2.5 text-sm text-[#C2CCD9] leading-relaxed">
                     {service.description}
                   </p>
 
@@ -87,11 +87,11 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
                   </div>
 
                   {/* Technology Tags */}
-                  <div className="mt-5 pt-4 border-t border-[#1E232E] flex flex-wrap gap-1.5">
+                  <div className="mt-5 pt-4 border-t border-[#2D384D] flex flex-wrap gap-1.5">
                     {service.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 bg-[#101318] border border-[#232730] text-[11px] text-[#9CA3AF] rounded"
+                        className="px-2 py-0.5 bg-[#1A2231] border border-[#344056] text-[11px] text-[#C2CCD9] rounded"
                       >
                         {tech}
                       </span>
@@ -101,7 +101,7 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
               </div>
 
               {/* Card Footer / Action */}
-              <div className="p-6 sm:px-7 sm:pb-7 pt-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[#1E232E]/60 mt-4">
+              <div className="p-6 sm:px-7 sm:pb-7 pt-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[#2D384D]/60 mt-4">
                 <div className="text-xs text-[#34D399] font-medium">
                   {service.typicalOutcome}
                 </div>
@@ -109,7 +109,7 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
                 <div className="flex items-center gap-3">
                   <Link
                     href={`/services/${service.id}`}
-                    className="text-xs font-medium text-[#9CA3AF] hover:text-white transition-colors"
+                    className="text-xs font-medium text-[#C2CCD9] hover:text-white transition-colors"
                   >
                     View Specs
                   </Link>
