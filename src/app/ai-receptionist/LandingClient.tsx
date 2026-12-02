@@ -765,7 +765,7 @@ export default function LandingClient() {
         </section>
 
         {/* 4. OPTIONAL ADD-ONS AT THE BOTTOM */}
-        <section className="py-14 sm:py-20 border-b border-slate-200/70">
+        <section className="py-10 sm:py-16 border-b border-slate-200/70">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#64748B] mb-2">
@@ -826,7 +826,7 @@ export default function LandingClient() {
         />
 
         {/* 6. SIMPLE CLOSING CTA */}
-        <section className="py-14 sm:py-16">
+        <section className="py-8 sm:py-16">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <div className="p-8 sm:p-10 bg-gradient-to-br from-white/95 via-emerald-50/60 to-sky-50/70 backdrop-blur-md border border-slate-200 rounded-2xl shadow-[0_12px_36px_-10px_rgba(15,23,42,0.08)]">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700 mb-3">
