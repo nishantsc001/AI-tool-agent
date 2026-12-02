@@ -53,7 +53,7 @@ export default function Hero({
             </p>
 
             {/* Action Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <button
                 type="button"
                 onClick={onOpenConsultationModal}
@@ -63,18 +63,9 @@ export default function Hero({
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
 
-              <a
-                href={`tel:${BRAND_INFO.phone}`}
-                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-sm bg-[#10B981]/10 border border-[#10B981]/40 text-sm font-semibold text-[#10B981] hover:bg-[#10B981]/20 hover:text-white transition-all shadow-sm cursor-pointer"
-                title="Call our 24/7 Live AI Voice Receptionist Demo to test and book an appointment"
-              >
-                <PhoneCall className="w-4 h-4 shrink-0" />
-                <span>Call Live AI Demo: {BRAND_INFO.phoneDisplay}</span>
-              </a>
-
               <Link
                 href="/services"
-                className="btn-institutional-secondary group cursor-pointer text-sm px-5 py-3.5 text-center"
+                className="btn-institutional-secondary group cursor-pointer text-sm px-6 py-3.5 text-center"
               >
                 <span>View All Services</span>
                 <ArrowRight className="w-4 h-4 text-[#9CA3AF] group-hover:translate-x-0.5 transition-transform" />
