@@ -24,6 +24,13 @@ interface DemoAccessContextValue {
   unlockedLead: UnlockedLead | null;
   openDemoModal: (source?: string) => void;
   closeDemoModal: () => void;
+  unlockWithLead: (input: {
+    name: string;
+    email: string;
+    company?: string;
+    source: string;
+    notes?: string;
+  }) => Promise<{ ok: boolean; error?: string }>;
 }
 
 const DemoAccessContext = createContext<DemoAccessContextValue>({
@@ -31,6 +38,7 @@ const DemoAccessContext = createContext<DemoAccessContextValue>({
   unlockedLead: null,
   openDemoModal: () => {},
   closeDemoModal: () => {},
+  unlockWithLead: async () => ({ ok: false }),
 });
 
 export function useDemoAccess() {
@@ -101,63 +109,95 @@ export default function DemoAccessProvider({
     };
   }, [isOpen, closeDemoModal]);
 
+  const unlockWithLead = useCallback(
+    async ({
+      name,
+      email: rawEmail,
+      company: rawCompany,
+      source,
+      notes,
+    }: {
+      name: string;
+      email: string;
+      company?: string;
+      source: string;
+      notes?: string;
+    }): Promise<{ ok: boolean; error?: string }> => {
+      const cleanName = name.trim();
+      const cleanEmail = rawEmail.trim();
+      const cleanCompany = (rawCompany || '').trim();
+
+      if (cleanName.length < 2) {
+        return { ok: false, error: 'Please enter your full name.' };
+      }
+
+      if (!EMAIL_REGEX.test(cleanEmail)) {
+        return {
+          ok: false,
+          error: 'Please enter a valid email address (for example, name@company.com).',
+        };
+      }
+
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: cleanName,
+            email: cleanEmail,
+            company: cleanCompany || undefined,
+            source,
+            notes: notes || `Unlocked gated access via ${source}`,
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          return {
+            ok: false,
+            error: data?.error || 'Could not verify details. Please check your email and try again.',
+          };
+        }
+
+        const leadData: UnlockedLead = {
+          name: cleanName,
+          email: cleanEmail,
+          ...(cleanCompany ? { company: cleanCompany } : {}),
+        };
+
+        setUnlockedLead(leadData);
+        setIsUnlocked(true);
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(leadData));
+        } catch {
+          // ignore
+        }
+        return { ok: true };
+      } catch {
+        return {
+          ok: false,
+          error: 'Network error while verifying your details. Please try again.',
+        };
+      }
+    },
+    []
+  );
+
   const handleUnlockSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
-
-    const cleanName = fullName.trim();
-    const cleanEmail = email.trim();
-    const cleanCompany = company.trim();
-
-    if (cleanName.length < 2) {
-      setErrorMsg('Please enter your full name.');
-      return;
-    }
-
-    if (!EMAIL_REGEX.test(cleanEmail)) {
-      setErrorMsg('Please enter a valid email address (for example, name@company.com).');
-      return;
-    }
-
     setIsSubmitting(true);
-    try {
-      const res = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: cleanName,
-          email: cleanEmail,
-          company: cleanCompany || undefined,
-          source: sourceContext,
-          notes: `Unlocked 24/7 Live AI Voice Demo dial access via ${sourceContext}`,
-        }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setErrorMsg(data?.error || 'Could not verify details. Please check your email and try again.');
-        setIsSubmitting(false);
-        return;
-      }
-
-      const leadData: UnlockedLead = {
-        name: cleanName,
-        email: cleanEmail,
-        ...(cleanCompany ? { company: cleanCompany } : {}),
-      };
-
-      setUnlockedLead(leadData);
-      setIsUnlocked(true);
-      try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(leadData));
-      } catch {
-        // ignore
-      }
-    } catch {
-      setErrorMsg('Network error while verifying your details. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+    const result = await unlockWithLead({
+      name: fullName,
+      email,
+      company,
+      source: sourceContext,
+      notes: `Unlocked 24/7 Live AI Voice Demo dial access via ${sourceContext}`,
+    });
+    if (!result.ok && result.error) {
+      setErrorMsg(result.error);
     }
+    setIsSubmitting(false);
   };
 
   const handleCopyNumber = async () => {
@@ -177,6 +217,7 @@ export default function DemoAccessProvider({
         unlockedLead,
         openDemoModal,
         closeDemoModal,
+        unlockWithLead,
       }}
     >
       {children}

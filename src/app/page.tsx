@@ -7,6 +7,7 @@ import CapabilitiesSpecSheets from '@/components/apex/CapabilitiesSpecSheets';
 import DiagnosticProtocol from '@/components/apex/DiagnosticProtocol';
 import CaseHistories from '@/components/apex/CaseHistories';
 import FeasibilityDiagnostic from '@/components/apex/FeasibilityDiagnostic';
+import PricingSection from '@/components/apex/PricingSection';
 import TechnicalIntake from '@/components/apex/TechnicalIntake';
 import Footer from '@/components/apex/Footer';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
@@ -82,6 +83,9 @@ export default function HomePage() {
 
         {/* Interactive Project & ROI Estimator */}
         <FeasibilityDiagnostic onSelectConfiguration={handleEstimatorSelect} />
+
+        {/* Gated Package Pricing Matrix */}
+        <PricingSection variant="dark" onSelectPlan={(plan) => handleOpenModal(plan)} />
 
         {/* Direct Contact & Project Consultation Section */}
         <TechnicalIntake initialConfig={contactConfig} />

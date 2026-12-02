@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { BRAND_INFO } from '@/data/apexData';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
+import PricingSection from '@/components/apex/PricingSection';
 import SocialLinks from '@/components/apex/SocialLinks';
 import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
 
@@ -817,7 +818,14 @@ export default function LandingClient() {
           </div>
         </section>
 
-        {/* 5. SIMPLE CLOSING CTA */}
+        {/* 5. GATED TRANSPARENT PRICING (UNLOCKED WITH NAME + EMAIL + OPTIONAL COMPANY) */}
+        <PricingSection
+          variant="light"
+          sourceTag="ai-receptionist-pricing-gate"
+          onSelectPlan={(plan) => handleOpenSetup(plan)}
+        />
+
+        {/* 6. SIMPLE CLOSING CTA */}
         <section className="py-14 sm:py-16">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <div className="p-8 sm:p-10 bg-gradient-to-br from-white/95 via-emerald-50/60 to-sky-50/70 backdrop-blur-md border border-slate-200 rounded-2xl shadow-[0_12px_36px_-10px_rgba(15,23,42,0.08)]">

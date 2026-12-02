@@ -110,6 +110,11 @@ export default function Footer({ onOpenConsultationModal }: FooterProps) {
                   All Services →
                 </Link>
               </li>
+              <li>
+                <Link href="/pricing" className="text-[#34D399] hover:underline transition-colors font-medium">
+                  Pricing &amp; Packages →
+                </Link>
+              </li>
               <li className="pt-1 border-t border-[#1E232E]">
                 <Link href="/blog" className="text-[#38BDF8] hover:text-white transition-colors font-medium flex items-center gap-1">
                   <span>Intelligence Journal</span>

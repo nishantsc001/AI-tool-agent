@@ -324,3 +324,109 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
 ];
+
+export interface PricingTier {
+  id: string;
+  name: string;
+  badge?: string;
+  monthlyPrice: string;
+  setupFee: string;
+  billingNote: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+  ctaLabel: string;
+}
+
+export interface PricingAddon {
+  id: string;
+  name: string;
+  price: string;
+  billingCycle: string;
+  description: string;
+}
+
+export const PRICING_TIERS: PricingTier[] = [
+  {
+    id: "voice-core",
+    name: "AI Voice Receptionist",
+    badge: "Most Popular",
+    monthlyPrice: "$497",
+    setupFee: "$950 one-time engineering setup",
+    billingNote: "per month • up to 1,000 voice minutes",
+    description:
+      "24/7 natural AI receptionist that answers every inbound call under 0.5s, qualifies leads, and books directly into your calendar.",
+    features: [
+      "24/7 inbound call answering (<0.5s pickup latency)",
+      "Live Google, Outlook, Calendly, or Dentrix booking",
+      "Instant caller transcript, lead log & SMS confirmation",
+      "Warm human call transfer for urgent inquiries",
+      "Spam call filtering & custom business FAQ training",
+    ],
+    highlighted: true,
+    ctaLabel: "Deploy Voice Receptionist",
+  },
+  {
+    id: "growth-suite",
+    name: "Growth Systems Suite",
+    badge: "Voice + Web + CRM",
+    monthlyPrice: "$1,250",
+    setupFee: "$2,400 one-time architecture setup",
+    billingNote: "per month • full-stack automation",
+    description:
+      "Complete customer capture system pairing our 24/7 AI Voice Receptionist with a fast booking website and bidirectional CRM sync.",
+    features: [
+      "Everything in AI Voice Receptionist (2,500 mins/mo)",
+      "High-speed Next.js landing & live booking web platform",
+      "Bidirectional HubSpot, Salesforce, or Postgres sync",
+      "Automated <45s speed-to-lead outbound form callback",
+      "Real-time telemetry console & monthly optimization",
+    ],
+    ctaLabel: "Select Growth Suite",
+  },
+  {
+    id: "enterprise-custom",
+    name: "Enterprise Architecture",
+    badge: "Multi-Location / BAA",
+    monthlyPrice: "From $3,500",
+    setupFee: "Custom scoped Statement of Work (SOW)",
+    billingNote: "per month • dedicated cloud & SLA",
+    description:
+      "Custom-engineered multi-location voice telephony, offline ad attribution (Meta CAPI / Google OCT), and full repository handover.",
+    features: [
+      "Multi-location SIP trunking & custom call queues",
+      "Closed-loop Meta CAPI & Google Ads revenue sync",
+      "HIPAA BAA & SOC2 Type II isolated deployment",
+      "100% client-owned GitHub repository & Terraform code",
+      "Dedicated senior systems engineer & priority SLA",
+    ],
+    ctaLabel: "Request Enterprise Scope",
+  },
+];
+
+export const PRICING_ADDONS: PricingAddon[] = [
+  {
+    id: "addon-website",
+    name: "Website & Booking Page",
+    price: "$750",
+    billingCycle: "one-time setup (or $199/mo managed)",
+    description:
+      "Mobile-ready landing page built specifically to convert social media traffic into scheduled appointments.",
+  },
+  {
+    id: "addon-crm",
+    name: "CRM & Calendar Sync",
+    price: "$250",
+    billingCycle: "per month",
+    description:
+      "Zero manual entry: caller details, call summaries, and booked appointments sync live into your CRM.",
+  },
+  {
+    id: "addon-attribution",
+    name: "Ad ROI & Conversion Tracking",
+    price: "$350",
+    billingCycle: "per month",
+    description:
+      "Server-side Meta CAPI & Google Offline Conversion tracking linking booked phone revenue back to ad spend.",
+  },
+];
