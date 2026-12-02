@@ -14,14 +14,22 @@
  */
 
 const ADMIN_KEY = 'apex-lab-secret-2026';
-const ALERT_EMAIL = Session.getActiveUser().getEmail();
+const ALERT_EMAIL = Session.getEffectiveUser().getEmail() || 'jow.nishantsc@gmail.com';
 const SHEET_NAME = 'Website Leads';
 
 function getLeadsSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    const first = ss.getSheets()[0];
+    if (first && first.getLastRow() <= 1) {
+      first.setName(SHEET_NAME);
+      sheet = first;
+    } else {
+      sheet = ss.insertSheet(SHEET_NAME);
+    }
+  }
+  if (sheet.getLastRow() === 0) {
     sheet.appendRow([
       'Timestamp',
       'Lead ID',
@@ -32,8 +40,8 @@ function getLeadsSheet() {
       'Phone',
       'Notes',
     ]);
-    sheet.setFrozenRows(1);
   }
+  sheet.setFrozenRows(1);
   return sheet;
 }
 
