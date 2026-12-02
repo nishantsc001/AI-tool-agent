@@ -117,11 +117,11 @@ export default function ActionPlannerDrawer({
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div 
-          className="w-screen max-w-xl bg-[#20293A] border-l border-[#282E3C] shadow-2xl flex flex-col justify-between"
+          className="w-screen max-w-xl bg-[#14171D] border-l border-[#282E3C] shadow-2xl flex flex-col justify-between"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Drawer Header */}
-          <div className="p-6 border-b border-[#344056] bg-[#0E1116] space-y-3">
+          <div className="p-6 border-b border-[#232730] bg-[#0E1116] space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-xl">{task.assignedBotAvatar}</span>
@@ -136,7 +136,7 @@ export default function ActionPlannerDrawer({
               </div>
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#344056] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#232730] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -221,7 +221,7 @@ export default function ActionPlannerDrawer({
                           ? 'border-emerald-500/30 bg-emerald-500/5'
                           : isRunning
                           ? 'border-blue-500/50 bg-blue-500/5 ring-1 ring-blue-500/20'
-                          : 'border-[#344056] bg-[#0E1116]'
+                          : 'border-[#232730] bg-[#0E1116]'
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -291,7 +291,7 @@ export default function ActionPlannerDrawer({
           </div>
 
           {/* Drawer Footer */}
-          <div className="p-4 border-t border-[#344056] bg-[#0E1116] flex items-center justify-between">
+          <div className="p-4 border-t border-[#232730] bg-[#0E1116] flex items-center justify-between">
             <button
               onClick={onClose}
               className="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white cursor-pointer"

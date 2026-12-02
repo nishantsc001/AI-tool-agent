@@ -96,17 +96,17 @@ export default function FeasibilityDiagnostic({
   };
 
   return (
-    <section id="estimator" className="py-12 sm:py-16 md:py-20 border-b border-[#344056] bg-[#161D2A]">
+    <section id="estimator" className="py-12 sm:py-16 md:py-20 border-b border-[#232730] bg-[#0D0F12]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl pb-8 sm:pb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#20293A] border border-[#344056] text-xs font-medium text-[#F59E0B] mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#F59E0B] mb-3">
             <span>Interactive ROI &amp; Impact Estimator</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6]">
             Estimate your operational savings and revenue upside.
           </h2>
-          <p className="mt-3 text-base text-[#C2CCD9] leading-relaxed">
+          <p className="mt-3 text-base text-[#9CA3AF] leading-relaxed">
             Select your organization&apos;s primary workflow friction, monthly volume, and target conversion lift
             to calculate potential staff hours saved and top-line revenue recovered each month.
           </p>
@@ -118,7 +118,7 @@ export default function FeasibilityDiagnostic({
           <div className="lg:col-span-7 space-y-6">
             {/* Step 1: Challenge Selection */}
             <div>
-              <label className="block text-xs font-semibold text-[#C2CCD9] uppercase tracking-wider mb-3">
+              <label className="block text-xs font-semibold text-[#9CA3AF] uppercase tracking-wider mb-3">
                 1. Select Your Primary Operational Bottleneck
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -132,7 +132,7 @@ export default function FeasibilityDiagnostic({
                       className={`p-4 border text-left rounded transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-[#181C24] border-[#3B82F6]'
-                          : 'bg-[#20293A] border-[#344056] hover:border-[#384152]'
+                          : 'bg-[#14171D] border-[#232730] hover:border-[#384152]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -145,7 +145,7 @@ export default function FeasibilityDiagnostic({
                           }`}
                         />
                       </div>
-                      <p className="text-xs text-[#C2CCD9] mt-1.5 leading-relaxed">
+                      <p className="text-xs text-[#9CA3AF] mt-1.5 leading-relaxed">
                         {c.desc}
                       </p>
                     </button>
@@ -155,12 +155,12 @@ export default function FeasibilityDiagnostic({
             </div>
 
             {/* Step 2: Inbound Volume Slider */}
-            <div className="p-6 bg-[#20293A] border border-[#344056] rounded">
+            <div className="p-6 bg-[#14171D] border border-[#232730] rounded">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-[#C2CCD9] uppercase">
+                <span className="text-xs font-semibold text-[#9CA3AF] uppercase">
                   2. Monthly Inbound Calls or Inquiries
                 </span>
-                <span className="text-base font-bold text-[#F3F4F6] px-3 py-1 bg-[#1A2231] border border-[#344056] rounded">
+                <span className="text-base font-bold text-[#F3F4F6] px-3 py-1 bg-[#101318] border border-[#232730] rounded">
                   {monthlyVolume.toLocaleString()} inquiries / mo
                 </span>
               </div>
@@ -173,7 +173,7 @@ export default function FeasibilityDiagnostic({
                 onChange={(e) => setMonthlyVolume(Number(e.target.value))}
                 className="w-full accent-[#2563EB] cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-[#94A3B8] mt-2">
+              <div className="flex justify-between text-xs text-[#6B7280] mt-2">
                 <span>50</span>
                 <span>500</span>
                 <span>1,000</span>
@@ -182,12 +182,12 @@ export default function FeasibilityDiagnostic({
             </div>
 
             {/* Step 3: Average Transaction / Contract Value Slider */}
-            <div className="p-6 bg-[#20293A] border border-[#344056] rounded">
+            <div className="p-6 bg-[#14171D] border border-[#232730] rounded">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-[#C2CCD9] uppercase">
+                <span className="text-xs font-semibold text-[#9CA3AF] uppercase">
                   3. Average Value of a Client / Transaction
                 </span>
-                <span className="text-base font-bold text-[#34D399] px-3 py-1 bg-[#1A2231] border border-[#344056] rounded">
+                <span className="text-base font-bold text-[#34D399] px-3 py-1 bg-[#101318] border border-[#232730] rounded">
                   ${dealValue.toLocaleString()} USD
                 </span>
               </div>
@@ -200,7 +200,7 @@ export default function FeasibilityDiagnostic({
                 onChange={(e) => setDealValue(Number(e.target.value))}
                 className="w-full accent-[#2563EB] cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-[#94A3B8] mt-2">
+              <div className="flex justify-between text-xs text-[#6B7280] mt-2">
                 <span>$300</span>
                 <span>$2,500</span>
                 <span>$5,000</span>
@@ -209,15 +209,15 @@ export default function FeasibilityDiagnostic({
             </div>
 
             {/* Step 4: Percent Conversion Rate Toggle & Slider */}
-            <div className="p-6 bg-[#20293A] border border-[#344056] rounded">
+            <div className="p-6 bg-[#14171D] border border-[#232730] rounded">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <Percent className="w-4 h-4 text-[#3B82F6]" />
-                  <span className="text-xs font-semibold text-[#C2CCD9] uppercase">
+                  <span className="text-xs font-semibold text-[#9CA3AF] uppercase">
                     4. Target Conversion Rate Lift Toggle
                   </span>
                 </div>
-                <span className="text-base font-bold text-[#60A5FA] px-3 py-1 bg-[#1A2231] border border-[#344056] rounded">
+                <span className="text-base font-bold text-[#60A5FA] px-3 py-1 bg-[#101318] border border-[#232730] rounded">
                   +{conversionLift.toFixed(1)}% Lift
                 </span>
               </div>
@@ -234,11 +234,11 @@ export default function FeasibilityDiagnostic({
                       className={`py-2 px-2.5 rounded border text-center transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#1E293B] border-[#3B82F6] text-white shadow-sm'
-                          : 'bg-[#1A2231] border-[#344056] text-[#C2CCD9] hover:text-white hover:border-[#384152]'
+                          : 'bg-[#101318] border-[#232730] text-[#9CA3AF] hover:text-white hover:border-[#384152]'
                       }`}
                     >
                       <div className="text-xs font-bold text-[#F3F4F6]">{preset.label.split(' ')[0]}</div>
-                      <div className="text-[10px] text-[#94A3B8] truncate">{preset.label.split(' ')[1]}</div>
+                      <div className="text-[10px] text-[#6B7280] truncate">{preset.label.split(' ')[1]}</div>
                     </button>
                   );
                 })}
@@ -254,7 +254,7 @@ export default function FeasibilityDiagnostic({
                 onChange={(e) => setConversionLift(Number(e.target.value))}
                 className="w-full accent-[#2563EB] cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-[#94A3B8] mt-2">
+              <div className="flex justify-between text-xs text-[#6B7280] mt-2">
                 <span>+1.0% (Minor fix)</span>
                 <span>+5.0% (Baseline)</span>
                 <span>+10.0% (Voice Triage)</span>
@@ -265,37 +265,37 @@ export default function FeasibilityDiagnostic({
 
           {/* Results Summary Box (5 cols) */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="bg-[#20293A] border border-[#344056] rounded p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div className="bg-[#14171D] border border-[#232730] rounded p-6 sm:p-8 flex-1 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-[#344056]">
+                <div className="flex items-center justify-between pb-3 border-b border-[#232730]">
                   <span className="text-xs font-semibold text-[#3B82F6] uppercase tracking-wider">
                     Projected Operational Impact
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-[#1A2231] border border-[#344056] text-[10px] text-[#60A5FA] font-medium">
+                  <span className="px-2 py-0.5 rounded bg-[#101318] border border-[#232730] text-[10px] text-[#60A5FA] font-medium">
                     +{conversionLift.toFixed(1)}% Conversion Lift
                   </span>
                 </div>
 
                 {/* Metric 1: Hours Saved */}
-                <div className="mt-6 p-4 bg-[#1A2231] border border-[#344056] rounded">
-                  <div className="text-xs text-[#C2CCD9] flex items-center justify-between">
+                <div className="mt-6 p-4 bg-[#101318] border border-[#232730] rounded">
+                  <div className="text-xs text-[#9CA3AF] flex items-center justify-between">
                     <span>Estimated Staff Hours Saved</span>
-                    <Clock className="w-3.5 h-3.5 text-[#C2CCD9]" />
+                    <Clock className="w-3.5 h-3.5 text-[#9CA3AF]" />
                   </div>
                   <div className="mt-1 flex items-baseline gap-2">
                     <span className="text-3xl font-bold text-[#F3F4F6]">
                       ~{calculated.hoursSaved}
                     </span>
-                    <span className="text-xs text-[#C2CCD9]">hours / month</span>
+                    <span className="text-xs text-[#9CA3AF]">hours / month</span>
                   </div>
-                  <div className="text-[11px] text-[#94A3B8] mt-1">
+                  <div className="text-[11px] text-[#6B7280] mt-1">
                     Freeing up your administrative or sales team from manual triage.
                   </div>
                 </div>
 
                 {/* Metric 2: Additional Deals & Monthly Revenue Impact */}
-                <div className="mt-4 p-4 bg-[#1A2231] border border-[#344056] rounded">
-                  <div className="text-xs text-[#C2CCD9] flex items-center justify-between">
+                <div className="mt-4 p-4 bg-[#101318] border border-[#232730] rounded">
+                  <div className="text-xs text-[#9CA3AF] flex items-center justify-between">
                     <span>Estimated Monthly Revenue Lift</span>
                     <DollarSign className="w-3.5 h-3.5 text-[#34D399]" />
                   </div>
@@ -303,7 +303,7 @@ export default function FeasibilityDiagnostic({
                     <span className="text-3xl font-bold text-[#34D399]">
                       +${calculated.revenueImpact.toLocaleString()}
                     </span>
-                    <span className="text-xs text-[#C2CCD9]">/ month</span>
+                    <span className="text-xs text-[#9CA3AF]">/ month</span>
                   </div>
                   <div className="text-[11px] text-[#A7F3D0] mt-1 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
@@ -312,8 +312,8 @@ export default function FeasibilityDiagnostic({
                 </div>
 
                 {/* Metric 3: Annualized Run-Rate Impact */}
-                <div className="mt-4 p-4 bg-[#1A2231] border border-[#344056] rounded">
-                  <div className="text-xs text-[#C2CCD9] flex items-center justify-between">
+                <div className="mt-4 p-4 bg-[#101318] border border-[#232730] rounded">
+                  <div className="text-xs text-[#9CA3AF] flex items-center justify-between">
                     <span>Annualized Run-Rate Value</span>
                     <TrendingUp className="w-3.5 h-3.5 text-[#60A5FA]" />
                   </div>
@@ -321,15 +321,15 @@ export default function FeasibilityDiagnostic({
                     <span className="text-2xl font-bold text-[#60A5FA]">
                       +${calculated.annualizedImpact.toLocaleString()}
                     </span>
-                    <span className="text-xs text-[#C2CCD9]">/ year</span>
+                    <span className="text-xs text-[#9CA3AF]">/ year</span>
                   </div>
-                  <div className="text-[11px] text-[#94A3B8] mt-1">
+                  <div className="text-[11px] text-[#6B7280] mt-1">
                     Direct top-line expansion without adding incremental payroll.
                   </div>
                 </div>
 
                 {/* Recommendation */}
-                <div className="mt-4 p-4 bg-[#1A2231] border border-[#344056] rounded">
+                <div className="mt-4 p-4 bg-[#101318] border border-[#232730] rounded">
                   <div className="text-xs font-semibold text-[#60A5FA] uppercase mb-1">
                     Recommended Engineering Solution:
                   </div>
@@ -340,7 +340,7 @@ export default function FeasibilityDiagnostic({
               </div>
 
               {/* Action Button */}
-              <div className="mt-8 pt-6 border-t border-[#344056]">
+              <div className="mt-8 pt-6 border-t border-[#232730]">
                 <button
                   type="button"
                   onClick={handleDiscuss}
@@ -349,7 +349,7 @@ export default function FeasibilityDiagnostic({
                   <span>Discuss This Solution With Our Team</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <div className="text-xs text-[#94A3B8] text-center mt-2.5">
+                <div className="text-xs text-[#6B7280] text-center mt-2.5">
                   Direct conversation with an engineer. No high-pressure sales calls.
                 </div>
               </div>

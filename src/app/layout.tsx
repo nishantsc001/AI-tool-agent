@@ -81,7 +81,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#161D2A] text-[#F3F4F6] antialiased selection:bg-[#2563EB] selection:text-white">
+      <body className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] antialiased selection:bg-[#2563EB] selection:text-white">
         {children}
         <Suspense fallback={null}>
           <EngineeringChatWidget />

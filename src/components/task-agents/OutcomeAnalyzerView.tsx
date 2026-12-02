@@ -54,7 +54,7 @@ Key Insights:
     <div className="space-y-6">
       {/* Metric Cards Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl border border-[#344056] bg-[#20293A] space-y-1">
+        <div className="p-4 rounded-xl border border-[#232730] bg-[#14171D] space-y-1">
           <div className="flex items-center justify-between text-xs text-gray-400">
             <span>Success Rate</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -68,7 +68,7 @@ Key Insights:
           </div>
         </div>
 
-        <div className="p-4 rounded-xl border border-[#344056] bg-[#20293A] space-y-1">
+        <div className="p-4 rounded-xl border border-[#232730] bg-[#14171D] space-y-1">
           <div className="flex items-center justify-between text-xs text-gray-400">
             <span>Hours Saved</span>
             <Clock className="w-4 h-4 text-blue-400" />
@@ -81,7 +81,7 @@ Key Insights:
           </div>
         </div>
 
-        <div className="p-4 rounded-xl border border-[#344056] bg-[#20293A] space-y-1">
+        <div className="p-4 rounded-xl border border-[#232730] bg-[#14171D] space-y-1">
           <div className="flex items-center justify-between text-xs text-gray-400">
             <span>Average Velocity</span>
             <Zap className="w-4 h-4 text-amber-400" />
@@ -94,7 +94,7 @@ Key Insights:
           </div>
         </div>
 
-        <div className="p-4 rounded-xl border border-[#344056] bg-[#20293A] space-y-1">
+        <div className="p-4 rounded-xl border border-[#232730] bg-[#14171D] space-y-1">
           <div className="flex items-center justify-between text-xs text-gray-400">
             <span>API Availability Hits</span>
             <Award className="w-4 h-4 text-purple-400" />
@@ -109,7 +109,7 @@ Key Insights:
       </div>
 
       {/* Main Executive Summary & Recommendations Card */}
-      <div className="p-6 rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-950/20 via-[#20293A] to-blue-950/20 space-y-5">
+      <div className="p-6 rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-950/20 via-[#14171D] to-blue-950/20 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center border border-purple-500/30">
@@ -136,7 +136,7 @@ Key Insights:
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           {/* Key Findings */}
-          <div className="p-4 rounded-xl bg-[#0E1116] border border-[#344056] space-y-2">
+          <div className="p-4 rounded-xl bg-[#0E1116] border border-[#232730] space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-blue-400 uppercase tracking-wider">
               <BarChart3 className="w-3.5 h-3.5" />
               <span>Velocity Diagnosis</span>
@@ -147,7 +147,7 @@ Key Insights:
           </div>
 
           {/* Bottlenecks */}
-          <div className="p-4 rounded-xl bg-[#0E1116] border border-[#344056] space-y-2">
+          <div className="p-4 rounded-xl bg-[#0E1116] border border-[#232730] space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-amber-400 uppercase tracking-wider">
               <AlertTriangle className="w-3.5 h-3.5" />
               <span>Bottlenecks Identified</span>
@@ -158,7 +158,7 @@ Key Insights:
           </div>
 
           {/* Recommendations */}
-          <div className="p-4 rounded-xl bg-[#0E1116] border border-[#344056] space-y-2">
+          <div className="p-4 rounded-xl bg-[#0E1116] border border-[#232730] space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 uppercase tracking-wider">
               <Lightbulb className="w-3.5 h-3.5" />
               <span>AI Recommendations</span>
@@ -179,7 +179,7 @@ Key Insights:
 
         <div className="space-y-3">
           {completedTasks.length === 0 ? (
-            <div className="p-8 rounded-xl border border-dashed border-[#344056] text-center text-xs text-gray-500">
+            <div className="p-8 rounded-xl border border-dashed border-[#232730] text-center text-xs text-gray-500">
               No completed tasks yet. Finish an action plan to generate its outcome evaluation.
             </div>
           ) : (
@@ -189,7 +189,7 @@ Key Insights:
               return (
                 <div
                   key={task.id}
-                  className="rounded-xl border border-[#344056] bg-[#20293A] p-4 space-y-3"
+                  className="rounded-xl border border-[#232730] bg-[#14171D] p-4 space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -224,7 +224,7 @@ Key Insights:
                   </div>
 
                   {outcome && (
-                    <div className="p-3 rounded-lg bg-[#0E1116] border border-[#344056] space-y-2 text-xs">
+                    <div className="p-3 rounded-lg bg-[#0E1116] border border-[#232730] space-y-2 text-xs">
                       <p className="text-gray-300 leading-relaxed">
                         {outcome.summary}
                       </p>

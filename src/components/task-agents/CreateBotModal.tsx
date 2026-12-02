@@ -166,11 +166,11 @@ export default function CreateBotModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-2xl bg-[#20293A] border border-[#2A303C] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-2xl bg-[#14171D] border border-[#2A303C] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-[#344056] flex items-center justify-between bg-[#0E1116]">
+        <div className="px-6 py-4 border-b border-[#232730] flex items-center justify-between bg-[#0E1116]">
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center border border-blue-500/30">
               <Bot className="w-5 h-5" />
@@ -184,7 +184,7 @@ export default function CreateBotModal({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#344056] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#232730] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -206,7 +206,7 @@ export default function CreateBotModal({
                   className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2.5 ${
                     selectedRole === preset.role
                       ? 'border-blue-500 bg-blue-500/10 text-white ring-1 ring-blue-500/30'
-                      : 'border-[#344056] bg-[#1A2231] hover:border-[#333945] text-gray-300'
+                      : 'border-[#232730] bg-[#101318] hover:border-[#333945] text-gray-300'
                   }`}
                 >
                   <div className="text-lg mt-0.5">
@@ -253,7 +253,7 @@ export default function CreateBotModal({
                     className={`h-8 w-8 rounded-lg flex items-center justify-center text-sm border cursor-pointer ${
                       avatar === emoji
                         ? 'border-blue-500 bg-blue-500/20 text-white'
-                        : 'border-[#344056] bg-[#0E1116] hover:bg-[#1C212B]'
+                        : 'border-[#232730] bg-[#0E1116] hover:bg-[#1C212B]'
                     }`}
                   >
                     {emoji}
@@ -381,11 +381,11 @@ export default function CreateBotModal({
           </div>
 
           {/* Modal Footer Actions */}
-          <div className="pt-4 border-t border-[#344056] flex items-center justify-end gap-2.5">
+          <div className="pt-4 border-t border-[#232730] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-[#2D384D] transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-[#1E232E] transition-colors cursor-pointer"
             >
               Cancel
             </button>

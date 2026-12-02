@@ -94,7 +94,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
         <AnnouncementBar onOpenConsultationModal={onOpenConsultationModal} />
 
         {/* 1. TOP UTILITY STATUS STRIP (Precision 32px height) */}
-        <div className="hidden lg:block bg-[#090B0E] border-b border-[#2D384D] text-xs text-[#C2CCD9] py-1.5 font-sans">
+        <div className="hidden lg:block bg-[#090B0E] border-b border-[#1E232E] text-xs text-[#9CA3AF] py-1.5 font-sans">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
             {/* Left: Operational Status */}
             <div className="flex items-center gap-4 text-[11px]">
@@ -103,9 +103,9 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 <span>Production Systems Operational</span>
               </span>
               <span className="text-[#333945]">|</span>
-              <span className="text-[#C2CCD9]">SLA: Sub-480ms Telemetry Response</span>
+              <span className="text-[#9CA3AF]">SLA: Sub-480ms Telemetry Response</span>
               <span className="text-[#333945]">|</span>
-              <span className="text-[#C2CCD9]">SOC2 &amp; HIPAA Baseline</span>
+              <span className="text-[#9CA3AF]">SOC2 &amp; HIPAA Baseline</span>
             </div>
 
             {/* Right: Operational Governance & Telemetry Links */}
@@ -149,8 +149,8 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
         ref={dropdownRef}
         className={`transition-colors duration-200 ${
           isScrolled
-            ? 'bg-[#161D2A]/95 backdrop-blur-md border-b border-[#344056] shadow-xl'
-            : 'bg-[#161D2A]/90 backdrop-blur-sm border-b border-[#1F242E]'
+            ? 'bg-[#0D0F12]/95 backdrop-blur-md border-b border-[#232730] shadow-xl'
+            : 'bg-[#0D0F12]/90 backdrop-blur-sm border-b border-[#1F242E]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -179,15 +179,15 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                   onMouseEnter={() => setActiveDropdown('services')}
                   className={`px-3 py-2 text-xs font-semibold rounded flex items-center gap-1 transition-colors ${
                     activeDropdown === 'services' || pathname.startsWith('/services')
-                      ? 'text-[#F3F4F6] bg-[#20293A]'
-                      : 'text-[#C2CCD9] hover:text-[#F3F4F6] hover:bg-[#20293A]/60'
+                      ? 'text-[#F3F4F6] bg-[#14171D]'
+                      : 'text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60'
                   }`}
                   aria-expanded={activeDropdown === 'services'}
                 >
                   <span>Services</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      activeDropdown === 'services' ? 'rotate-180 text-[#3B82F6]' : 'text-[#94A3B8]'
+                      activeDropdown === 'services' ? 'rotate-180 text-[#3B82F6]' : 'text-[#6B7280]'
                     }`}
                   />
                 </button>
@@ -196,18 +196,18 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 {activeDropdown === 'services' && (
                   <div
                     onMouseLeave={() => setActiveDropdown(null)}
-                    className="absolute top-full left-0 w-[580px] bg-[#161D2A] border border-[#344056] shadow-2xl p-4 rounded-md mt-1 grid grid-cols-2 gap-2 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="absolute top-full left-0 w-[580px] bg-[#0D0F12] border border-[#232730] shadow-2xl p-4 rounded-md mt-1 grid grid-cols-2 gap-2 animate-in fade-in slide-in-from-top-1 duration-150"
                   >
                     <Link
                       href="/services/web-platforms"
-                      className="p-3 bg-[#20293A] hover:bg-[#1A1F29] border border-[#344056] rounded transition-colors group flex gap-3"
+                      className="p-3 bg-[#14171D] hover:bg-[#1A1F29] border border-[#232730] rounded transition-colors group flex gap-3"
                     >
                       <Globe className="w-5 h-5 text-[#3B82F6] shrink-0 mt-0.5" />
                       <div>
                         <div className="text-xs font-bold text-[#F3F4F6] group-hover:text-[#3B82F6] transition-colors">
                           Web Platforms &amp; Edge
                         </div>
-                        <div className="text-[11px] text-[#C2CCD9] mt-1 leading-relaxed">
+                        <div className="text-[11px] text-[#9CA3AF] mt-1 leading-relaxed">
                           Sub-second load times, headless App Router, and programmatic SEO.
                         </div>
                       </div>
@@ -215,14 +215,14 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
                     <Link
                       href="/services/voice-telephony"
-                      className="p-3 bg-[#20293A] hover:bg-[#1A1F29] border border-[#344056] rounded transition-colors group flex gap-3"
+                      className="p-3 bg-[#14171D] hover:bg-[#1A1F29] border border-[#232730] rounded transition-colors group flex gap-3"
                     >
                       <Phone className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
                       <div>
                         <div className="text-xs font-bold text-[#F3F4F6] group-hover:text-[#10B981] transition-colors">
                           24/7 Voice Telephony
                         </div>
-                        <div className="text-[11px] text-[#C2CCD9] mt-1 leading-relaxed">
+                        <div className="text-[11px] text-[#9CA3AF] mt-1 leading-relaxed">
                           Sub-480ms autonomous phone triage and calendar booking.
                         </div>
                       </div>
@@ -230,14 +230,14 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
                     <Link
                       href="/services/crm-database"
-                      className="p-3 bg-[#20293A] hover:bg-[#1A1F29] border border-[#344056] rounded transition-colors group flex gap-3"
+                      className="p-3 bg-[#14171D] hover:bg-[#1A1F29] border border-[#232730] rounded transition-colors group flex gap-3"
                     >
                       <Database className="w-5 h-5 text-[#8B5CF6] shrink-0 mt-0.5" />
                       <div>
                         <div className="text-xs font-bold text-[#F3F4F6] group-hover:text-[#8B5CF6] transition-colors">
                           CRM &amp; Database Sync
                         </div>
-                        <div className="text-[11px] text-[#C2CCD9] mt-1 leading-relaxed">
+                        <div className="text-[11px] text-[#9CA3AF] mt-1 leading-relaxed">
                           Postgres, Dentrix, Salesforce, and zero duplicate data entry.
                         </div>
                       </div>
@@ -245,21 +245,21 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
                     <Link
                       href="/services/attribution-engineering"
-                      className="p-3 bg-[#20293A] hover:bg-[#1A1F29] border border-[#344056] rounded transition-colors group flex gap-3"
+                      className="p-3 bg-[#14171D] hover:bg-[#1A1F29] border border-[#232730] rounded transition-colors group flex gap-3"
                     >
                       <TrendingUp className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
                       <div>
                         <div className="text-xs font-bold text-[#F3F4F6] group-hover:text-[#F59E0B] transition-colors">
                           Closed-Loop Attribution
                         </div>
-                        <div className="text-[11px] text-[#C2CCD9] mt-1 leading-relaxed">
+                        <div className="text-[11px] text-[#9CA3AF] mt-1 leading-relaxed">
                           Meta CAPI &amp; Google OCT server-to-server value bidding.
                         </div>
                       </div>
                     </Link>
 
-                    <div className="col-span-2 pt-2 border-t border-[#2D384D] flex items-center justify-between px-2 text-xs">
-                      <span className="text-[#C2CCD9]">Want an end-to-end scope?</span>
+                    <div className="col-span-2 pt-2 border-t border-[#1E232E] flex items-center justify-between px-2 text-xs">
+                      <span className="text-[#9CA3AF]">Want an end-to-end scope?</span>
                       <Link href="/services" className="text-[#3B82F6] hover:underline font-semibold flex items-center gap-1">
                         <span>View All Capabilities &amp; Pricing</span>
                         <ArrowRight className="w-3 h-3" />
@@ -272,7 +272,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               {/* Menu 2: Our Process */}
               <Link
                 href="/#process"
-                className="px-3 py-2 text-xs font-semibold text-[#C2CCD9] hover:text-[#F3F4F6] hover:bg-[#20293A]/60 rounded transition-colors"
+                className="px-3 py-2 text-xs font-semibold text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60 rounded transition-colors"
               >
                 Our Process
               </Link>
@@ -280,7 +280,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               {/* Menu 3: Case Studies */}
               <Link
                 href="/#case-studies"
-                className="px-3 py-2 text-xs font-semibold text-[#C2CCD9] hover:text-[#F3F4F6] hover:bg-[#20293A]/60 rounded transition-colors"
+                className="px-3 py-2 text-xs font-semibold text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60 rounded transition-colors"
               >
                 Case Studies
               </Link>
@@ -288,7 +288,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               {/* Menu 4: Project Estimator */}
               <Link
                 href="/#estimator"
-                className="px-3 py-2 text-xs font-semibold text-[#C2CCD9] hover:text-[#F3F4F6] hover:bg-[#20293A]/60 rounded transition-colors flex items-center gap-1.5"
+                className="px-3 py-2 text-xs font-semibold text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60 rounded transition-colors flex items-center gap-1.5"
               >
                 <Sliders className="w-3.5 h-3.5 text-[#F59E0B]" />
                 <span>Estimator</span>
@@ -302,15 +302,15 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                   onMouseEnter={() => setActiveDropdown('governance')}
                   className={`px-3 py-2 text-xs font-semibold rounded flex items-center gap-1 transition-colors ${
                     activeDropdown === 'governance' || pathname === '/contract' || pathname === '/terms' || pathname === '/privacy'
-                      ? 'text-[#F3F4F6] bg-[#20293A]'
-                      : 'text-[#C2CCD9] hover:text-[#F3F4F6] hover:bg-[#20293A]/60'
+                      ? 'text-[#F3F4F6] bg-[#14171D]'
+                      : 'text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60'
                   }`}
                   aria-expanded={activeDropdown === 'governance'}
                 >
                   <span>Governance &amp; Terms</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      activeDropdown === 'governance' ? 'rotate-180 text-[#3B82F6]' : 'text-[#94A3B8]'
+                      activeDropdown === 'governance' ? 'rotate-180 text-[#3B82F6]' : 'text-[#6B7280]'
                     }`}
                   />
                 </button>
@@ -318,43 +318,43 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 {activeDropdown === 'governance' && (
                   <div
                     onMouseLeave={() => setActiveDropdown(null)}
-                    className="absolute top-full left-0 w-80 bg-[#161D2A] border border-[#344056] shadow-2xl p-3 rounded-md mt-1 space-y-1.5 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="absolute top-full left-0 w-80 bg-[#0D0F12] border border-[#232730] shadow-2xl p-3 rounded-md mt-1 space-y-1.5 animate-in fade-in slide-in-from-top-1 duration-150"
                   >
                     <Link
                       href="/contract"
-                      className="p-2.5 bg-[#20293A] hover:bg-[#1A1F29] border border-[#344056] rounded block transition-colors"
+                      className="p-2.5 bg-[#14171D] hover:bg-[#1A1F29] border border-[#232730] rounded block transition-colors"
                     >
                       <div className="flex items-center gap-2 text-xs font-bold text-[#F3F4F6]">
                         <FileCheck className="w-3.5 h-3.5 text-[#3B82F6]" />
                         <span>Client Contract &amp; SOW</span>
                       </div>
-                      <div className="text-[11px] text-[#C2CCD9] mt-0.5">
+                      <div className="text-[11px] text-[#9CA3AF] mt-0.5">
                         Mandatory 100% root code ownership standard.
                       </div>
                     </Link>
 
                     <Link
                       href="/terms"
-                      className="p-2.5 bg-[#20293A] hover:bg-[#1A1F29] border border-[#344056] rounded block transition-colors"
+                      className="p-2.5 bg-[#14171D] hover:bg-[#1A1F29] border border-[#232730] rounded block transition-colors"
                     >
                       <div className="flex items-center gap-2 text-xs font-bold text-[#F3F4F6]">
                         <FileText className="w-3.5 h-3.5 text-[#D1D5DB]" />
                         <span>Terms of Engagement (MSA)</span>
                       </div>
-                      <div className="text-[11px] text-[#C2CCD9] mt-0.5">
+                      <div className="text-[11px] text-[#9CA3AF] mt-0.5">
                         Fixed milestones, acceptance testing &amp; 30-day warranty.
                       </div>
                     </Link>
 
                     <Link
                       href="/privacy"
-                      className="p-2.5 bg-[#20293A] hover:bg-[#1A1F29] border border-[#344056] rounded block transition-colors"
+                      className="p-2.5 bg-[#14171D] hover:bg-[#1A1F29] border border-[#232730] rounded block transition-colors"
                     >
                       <div className="flex items-center gap-2 text-xs font-bold text-[#F3F4F6]">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
                         <span>Privacy Policy &amp; HIPAA</span>
                       </div>
-                      <div className="text-[11px] text-[#C2CCD9] mt-0.5">
+                      <div className="text-[11px] text-[#9CA3AF] mt-0.5">
                         Clinical BAA isolation, zero data monetization.
                       </div>
                     </Link>
@@ -369,8 +369,8 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 href="/contact"
                 className={`px-3 py-2 text-xs font-semibold rounded transition-colors ${
                   pathname === '/contact'
-                    ? 'text-[#3B82F6] bg-[#20293A]'
-                    : 'text-[#C2CCD9] hover:text-[#F3F4F6] hover:bg-[#20293A]/60'
+                    ? 'text-[#3B82F6] bg-[#14171D]'
+                    : 'text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#14171D]/60'
                 }`}
               >
                 Contact Desk
@@ -395,7 +395,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="p-2.5 border border-[#344056] bg-[#20293A] text-[#C2CCD9] hover:text-[#F3F4F6] rounded min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="p-2.5 border border-[#232730] bg-[#14171D] text-[#9CA3AF] hover:text-[#F3F4F6] rounded min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label="Open Navigation Menu"
               >
                 <Menu className="w-5 h-5" />
@@ -413,10 +413,10 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
             onClick={() => setMobileMenuOpen(false)}
           />
 
-          <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-[#161D2A] border-l border-[#344056] p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+          <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-[#0D0F12] border-l border-[#232730] p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
             <div>
               {/* Drawer Top */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#344056]">
+              <div className="flex items-center justify-between pb-4 border-b border-[#232730]">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
@@ -433,7 +433,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 border border-[#344056] text-[#C2CCD9] hover:text-[#F3F4F6] rounded min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  className="p-2 border border-[#232730] text-[#9CA3AF] hover:text-[#F3F4F6] rounded min-w-[44px] min-h-[44px] flex items-center justify-center"
                   aria-label="Close Navigation Menu"
                 >
                   <X className="w-5 h-5" />
@@ -442,13 +442,13 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
 
               {/* Mobile Navigation Links */}
               <nav className="mt-6 space-y-2">
-                <div className="text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider px-2 py-1">
+                <div className="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-2 py-1">
                   Services
                 </div>
                 <Link
                   href="/services"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm text-[#D1D5DB] hover:text-white rounded bg-[#20293A] border border-[#344056]"
+                  className="block px-3 py-2 text-sm text-[#D1D5DB] hover:text-white rounded bg-[#14171D] border border-[#232730]"
                 >
                   All Engineering Services →
                 </Link>
@@ -456,52 +456,52 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                   <Link
                     href="/services/web-platforms"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 text-xs text-[#C2CCD9] hover:text-white rounded bg-[#1A2231] border border-[#344056]"
+                    className="p-2 text-xs text-[#9CA3AF] hover:text-white rounded bg-[#101318] border border-[#232730]"
                   >
                     Web Platforms
                   </Link>
                   <Link
                     href="/services/voice-telephony"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 text-xs text-[#C2CCD9] hover:text-white rounded bg-[#1A2231] border border-[#344056]"
+                    className="p-2 text-xs text-[#9CA3AF] hover:text-white rounded bg-[#101318] border border-[#232730]"
                   >
                     Voice Telephony
                   </Link>
                   <Link
                     href="/services/crm-database"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 text-xs text-[#C2CCD9] hover:text-white rounded bg-[#1A2231] border border-[#344056]"
+                    className="p-2 text-xs text-[#9CA3AF] hover:text-white rounded bg-[#101318] border border-[#232730]"
                   >
                     CRM &amp; Database
                   </Link>
                   <Link
                     href="/services/attribution-engineering"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 text-xs text-[#C2CCD9] hover:text-white rounded bg-[#1A2231] border border-[#344056]"
+                    className="p-2 text-xs text-[#9CA3AF] hover:text-white rounded bg-[#101318] border border-[#232730]"
                   >
                     Attribution (CAPI)
                   </Link>
                 </div>
 
-                <div className="text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider px-2 pt-4 pb-1">
+                <div className="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-2 pt-4 pb-1">
                   Navigation
                 </div>
                 <Link
                   href="/#process"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2.5 text-sm text-[#D1D5DB] hover:text-white border-b border-[#2D384D]"
+                  className="block px-3 py-2.5 text-sm text-[#D1D5DB] hover:text-white border-b border-[#1E232E]"
                 >
                   Our Process
                 </Link>
                 <Link
                   href="/#case-studies"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2.5 text-sm text-[#D1D5DB] hover:text-white border-b border-[#2D384D]"
+                  className="block px-3 py-2.5 text-sm text-[#D1D5DB] hover:text-white border-b border-[#1E232E]"
                 >
                   Case Studies
                 </Link>
 
-                <div className="text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider px-2 pt-4 pb-1">
+                <div className="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-2 pt-4 pb-1">
                   Governance &amp; Terms
                 </div>
                 <Link
@@ -528,7 +528,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2.5 text-sm font-semibold text-[#3B82F6] hover:text-white border-t border-[#2D384D] mt-2"
+                  className="block px-3 py-2.5 text-sm font-semibold text-[#3B82F6] hover:text-white border-t border-[#1E232E] mt-2"
                 >
                   Contact &amp; Office Directory →
                 </Link>
@@ -536,7 +536,7 @@ export default function Navbar({ onOpenConsultationModal }: NavbarProps) {
             </div>
 
             {/* Mobile Bottom Actions */}
-            <div className="pt-6 border-t border-[#344056] space-y-2.5">
+            <div className="pt-6 border-t border-[#232730] space-y-2.5">
               <a
                 href={`tel:${BRAND_INFO.phone}`}
                 onClick={() => setMobileMenuOpen(false)}

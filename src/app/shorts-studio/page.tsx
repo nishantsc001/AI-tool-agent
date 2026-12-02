@@ -670,9 +670,9 @@ export default function ShortsStudioPage() {
   const selectedDuration = Math.max(0, endTime - startTime).toFixed(1);
 
   return (
-    <div className="h-screen bg-[#161D2A] text-[#F3F4F6] font-sans flex flex-col overflow-hidden selection:bg-[#2563EB]">
+    <div className="h-screen bg-[#0D0F12] text-[#F3F4F6] font-sans flex flex-col overflow-hidden selection:bg-[#2563EB]">
       {/* Top Navigation Bar */}
-      <header className="h-14 shrink-0 border-b border-[#344056] bg-[#20293A]/90 backdrop-blur-md px-6 py-2.5 flex items-center justify-between z-50">
+      <header className="h-14 shrink-0 border-b border-[#232730] bg-[#14171D]/90 backdrop-blur-md px-6 py-2.5 flex items-center justify-between z-50">
         <div className="flex items-center gap-4">
           <Link
             href="/"
@@ -680,7 +680,7 @@ export default function ShortsStudioPage() {
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back
           </Link>
-          <div className="h-4 w-px bg-[#344056]" />
+          <div className="h-4 w-px bg-[#232730]" />
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-md bg-gradient-to-tr from-[#2563EB] to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
               <Film className="w-4 h-4" />
@@ -697,7 +697,7 @@ export default function ShortsStudioPage() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[#273247] border border-[#344056] text-xs font-mono text-neutral-300">
+          <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1E26] border border-[#232730] text-xs font-mono text-neutral-300">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             yt-dlp & FFmpeg Ready
           </div>
@@ -707,7 +707,7 @@ export default function ShortsStudioPage() {
             className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border transition ${
               sourceMode === 'url'
                 ? 'bg-blue-600/20 border-blue-500 text-blue-300'
-                : 'bg-[#273247] hover:bg-[#344056] border-[#333945] text-neutral-300'
+                : 'bg-[#1A1E26] hover:bg-[#232730] border-[#333945] text-neutral-300'
             }`}
           >
             <Link2 className="w-3.5 h-3.5" />
@@ -719,7 +719,7 @@ export default function ShortsStudioPage() {
               setSourceMode('upload');
               fileInputRef.current?.click();
             }}
-            className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md bg-[#273247] hover:bg-[#344056] border border-[#333945] text-neutral-300 transition"
+            className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md bg-[#1A1E26] hover:bg-[#232730] border border-[#333945] text-neutral-300 transition"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload File
@@ -755,9 +755,9 @@ export default function ShortsStudioPage() {
       {/* Main Studio Grid */}
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden">
         {/* Left Column: Timeline & Editor Controls (4 cols) */}
-        <aside className="lg:col-span-4 h-full border-r border-[#344056] bg-[#1A2231] p-5 overflow-y-auto space-y-6">
+        <aside className="lg:col-span-4 h-full border-r border-[#232730] bg-[#101318] p-5 overflow-y-auto space-y-6">
           {/* Source video information & Source Mode Switcher */}
-          <div className="bg-[#20293A] rounded-lg p-4 border border-[#344056] space-y-3.5">
+          <div className="bg-[#14171D] rounded-lg p-4 border border-[#232730] space-y-3.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Film className="w-3.5 h-3.5 text-blue-400" /> Source Media
@@ -766,7 +766,7 @@ export default function ShortsStudioPage() {
             </div>
 
             {/* Source Mode Tabs */}
-            <div className="grid grid-cols-3 gap-1 bg-[#1A2231] p-1 rounded-md border border-[#344056]">
+            <div className="grid grid-cols-3 gap-1 bg-[#101318] p-1 rounded-md border border-[#232730]">
               <button
                 onClick={() => setSourceMode('url')}
                 className={`text-[11px] font-mono py-1 rounded transition flex items-center justify-center gap-1.5 ${
@@ -828,7 +828,7 @@ export default function ShortsStudioPage() {
                         if (e.key === 'Enter') handleImportUrl();
                       }}
                       placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
-                      className="w-full bg-[#1A2231] border border-[#344056] rounded pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 font-mono"
+                      className="w-full bg-[#101318] border border-[#232730] rounded pl-8 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 font-mono"
                     />
                   </div>
                   <button
@@ -869,7 +869,7 @@ export default function ShortsStudioPage() {
                       setUrlInput(testUrl);
                       handleImportUrl(testUrl);
                     }}
-                    className="px-2 py-0.5 rounded bg-[#273247] hover:bg-[#344056] border border-[#344056] text-neutral-300"
+                    className="px-2 py-0.5 rounded bg-[#1A1E26] hover:bg-[#232730] border border-[#232730] text-neutral-300"
                   >
                     Direct MP4
                   </button>
@@ -900,7 +900,7 @@ export default function ShortsStudioPage() {
             )}
 
             {/* Currently Active Media Name */}
-            <div className="pt-1 border-t border-[#344056]/60 flex items-center justify-between text-xs text-neutral-400">
+            <div className="pt-1 border-t border-[#232730]/60 flex items-center justify-between text-xs text-neutral-400">
               <span className="font-mono text-[11px]">Active Video:</span>
               <span className="font-medium text-neutral-200 truncate max-w-[200px]" title={videoFileName}>
                 {videoFileName}
@@ -909,7 +909,7 @@ export default function ShortsStudioPage() {
           </div>
 
           {/* Timeline & Trimming Section */}
-          <div className="bg-[#20293A] rounded-lg p-4 border border-[#344056] space-y-4">
+          <div className="bg-[#14171D] rounded-lg p-4 border border-[#232730] space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Scissors className="w-3.5 h-3.5 text-amber-400" /> Trimmer & Duration
@@ -929,7 +929,7 @@ export default function ShortsStudioPage() {
                   className={`text-xs px-2.5 py-1 rounded font-mono transition border ${
                     Math.abs(Number(selectedDuration) - sec) < 1
                       ? 'bg-blue-600 border-blue-500 text-white'
-                      : 'bg-[#273247] border-[#344056] text-neutral-300 hover:bg-[#344056]'
+                      : 'bg-[#1A1E26] border-[#232730] text-neutral-300 hover:bg-[#232730]'
                   }`}
                 >
                   {sec}s
@@ -941,7 +941,7 @@ export default function ShortsStudioPage() {
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div>
                 <label className="text-[11px] font-mono text-neutral-400 block mb-1">Start Time (sec)</label>
-                <div className="flex items-center gap-1.5 bg-[#1A2231] border border-[#344056] rounded px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 bg-[#101318] border border-[#232730] rounded px-2.5 py-1.5">
                   <Clock className="w-3 h-3 text-neutral-400" />
                   <input
                     type="number"
@@ -961,7 +961,7 @@ export default function ShortsStudioPage() {
 
               <div>
                 <label className="text-[11px] font-mono text-neutral-400 block mb-1">End Time (sec)</label>
-                <div className="flex items-center gap-1.5 bg-[#1A2231] border border-[#344056] rounded px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 bg-[#101318] border border-[#232730] rounded px-2.5 py-1.5">
                   <Clock className="w-3 h-3 text-neutral-400" />
                   <input
                     type="number"
@@ -992,13 +992,13 @@ export default function ShortsStudioPage() {
                 step="0.1"
                 value={Math.min(Math.max(currentTime, startTime), endTime)}
                 onChange={(e) => seekTo(parseFloat(e.target.value))}
-                className="w-full accent-blue-500 h-1.5 bg-[#344056] rounded-lg cursor-pointer"
+                className="w-full accent-blue-500 h-1.5 bg-[#232730] rounded-lg cursor-pointer"
               />
             </div>
           </div>
 
           {/* 9:16 Reframe & Layout */}
-          <div className="bg-[#20293A] rounded-lg p-4 border border-[#344056] space-y-3">
+          <div className="bg-[#14171D] rounded-lg p-4 border border-[#232730] space-y-3">
             <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-cyan-400" /> 9:16 Reframe Layout
             </span>
@@ -1009,7 +1009,7 @@ export default function ShortsStudioPage() {
                 className={`p-2.5 rounded-lg border text-left transition ${
                   cropMode === 'blur-bg'
                     ? 'border-blue-500 bg-blue-500/10 text-white'
-                    : 'border-[#344056] bg-[#273247] text-neutral-400 hover:text-white'
+                    : 'border-[#232730] bg-[#1A1E26] text-neutral-400 hover:text-white'
                 }`}
               >
                 <div className="text-xs font-semibold">Blur Background</div>
@@ -1021,7 +1021,7 @@ export default function ShortsStudioPage() {
                 className={`p-2.5 rounded-lg border text-left transition ${
                   cropMode === 'center-crop'
                     ? 'border-blue-500 bg-blue-500/10 text-white'
-                    : 'border-[#344056] bg-[#273247] text-neutral-400 hover:text-white'
+                    : 'border-[#232730] bg-[#1A1E26] text-neutral-400 hover:text-white'
                 }`}
               >
                 <div className="text-xs font-semibold">Center Crop</div>
@@ -1033,7 +1033,7 @@ export default function ShortsStudioPage() {
                 className={`p-2.5 rounded-lg border text-left transition ${
                   cropMode === 'fit'
                     ? 'border-blue-500 bg-blue-500/10 text-white'
-                    : 'border-[#344056] bg-[#273247] text-neutral-400 hover:text-white'
+                    : 'border-[#232730] bg-[#1A1E26] text-neutral-400 hover:text-white'
                 }`}
               >
                 <div className="text-xs font-semibold">Fit / Letterbox</div>
@@ -1053,7 +1053,7 @@ export default function ShortsStudioPage() {
                   max="50"
                   value={cropOffset}
                   onChange={(e) => setCropOffset(parseInt(e.target.value))}
-                  className="w-full accent-cyan-500 h-1.5 bg-[#344056] rounded-lg cursor-pointer"
+                  className="w-full accent-cyan-500 h-1.5 bg-[#232730] rounded-lg cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
                   <span>Left Speaker</span>
@@ -1065,7 +1065,7 @@ export default function ShortsStudioPage() {
           </div>
 
           {/* Hooks & Dynamic Captions */}
-          <div className="bg-[#20293A] rounded-lg p-4 border border-[#344056] space-y-3">
+          <div className="bg-[#14171D] rounded-lg p-4 border border-[#232730] space-y-3">
             <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-purple-400" /> Hook Banner & Subtitles
             </span>
@@ -1086,7 +1086,7 @@ export default function ShortsStudioPage() {
                 value={hookText}
                 onChange={(e) => setHookText(e.target.value)}
                 placeholder="E.g. NEVER DO THIS WHEN CODING ❌"
-                className="w-full bg-[#1A2231] border border-[#344056] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
+                className="w-full bg-[#101318] border border-[#232730] rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
               />
 
               {/* Quick Hook Templates */}
@@ -1101,7 +1101,7 @@ export default function ShortsStudioPage() {
                   <button
                     key={tpl}
                     onClick={() => setHookText(tpl)}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1A2231] hover:bg-[#273247] border border-[#344056] hover:border-amber-400/40 text-neutral-300 hover:text-amber-300 transition"
+                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101318] hover:bg-[#1A1E26] border border-[#232730] hover:border-amber-400/40 text-neutral-300 hover:text-amber-300 transition"
                   >
                     {tpl}
                   </button>
@@ -1124,7 +1124,7 @@ export default function ShortsStudioPage() {
                     className={`p-2 rounded border text-left transition ${
                       subtitlePreset === preset.id
                         ? 'border-purple-500 bg-purple-500/10 text-white'
-                        : 'border-[#344056] bg-[#273247] text-neutral-400 hover:text-white'
+                        : 'border-[#232730] bg-[#1A1E26] text-neutral-400 hover:text-white'
                     }`}
                   >
                     <div className="text-xs font-semibold">{preset.name}</div>
@@ -1137,7 +1137,7 @@ export default function ShortsStudioPage() {
         </aside>
 
         {/* Center Column: Live 9:16 Reel Simulator Phone (5 cols) */}
-        <main className="lg:col-span-5 h-full flex flex-col items-center justify-center p-4 sm:p-6 bg-[#161D2A] relative overflow-y-auto">
+        <main className="lg:col-span-5 h-full flex flex-col items-center justify-center p-4 sm:p-6 bg-[#0D0F12] relative overflow-y-auto">
           {/* Controls bar above phone */}
           <div className="w-full max-w-[340px] flex items-center justify-between mb-3 px-1">
             <div className="flex items-center gap-2">
@@ -1146,7 +1146,7 @@ export default function ShortsStudioPage() {
                 className={`text-xs px-2.5 py-1 rounded-md border flex items-center gap-1.5 transition ${
                   showSafeZone
                     ? 'bg-blue-500/10 border-blue-500 text-blue-400'
-                    : 'bg-[#20293A] border-[#344056] text-neutral-400'
+                    : 'bg-[#14171D] border-[#232730] text-neutral-400'
                 }`}
               >
                 {showSafeZone ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -1157,13 +1157,13 @@ export default function ShortsStudioPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsMuted(!isMuted)}
-                className="p-1.5 rounded-md bg-[#20293A] border border-[#344056] text-neutral-400 hover:text-white transition"
+                className="p-1.5 rounded-md bg-[#14171D] border border-[#232730] text-neutral-400 hover:text-white transition"
               >
                 {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-blue-400" />}
               </button>
               <button
                 onClick={() => seekTo(startTime)}
-                className="p-1.5 rounded-md bg-[#20293A] border border-[#344056] text-neutral-400 hover:text-white transition"
+                className="p-1.5 rounded-md bg-[#14171D] border border-[#232730] text-neutral-400 hover:text-white transition"
                 title="Rewind to clip start"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1172,7 +1172,7 @@ export default function ShortsStudioPage() {
           </div>
 
           {/* 9:16 Smartphone Mockup Canvas */}
-          <div className="relative w-[320px] h-[568px] sm:w-[340px] sm:h-[604px] bg-black rounded-[36px] border-[6px] border-[#344056] shadow-2xl overflow-hidden flex flex-col items-center justify-center select-none">
+          <div className="relative w-[320px] h-[568px] sm:w-[340px] sm:h-[604px] bg-black rounded-[36px] border-[6px] border-[#232730] shadow-2xl overflow-hidden flex flex-col items-center justify-center select-none">
             {/* Phone Notch / Dynamic Island */}
             <div className="absolute top-2.5 z-40 w-24 h-4 bg-black rounded-full flex items-center justify-center">
               <div className="w-2.5 h-2.5 rounded-full bg-neutral-900 border border-neutral-800" />
@@ -1345,7 +1345,7 @@ export default function ShortsStudioPage() {
           <div className="mt-3 flex items-center gap-3">
             <button
               onClick={togglePlay}
-              className="flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full bg-[#20293A] border border-[#344056] text-neutral-300 hover:text-white hover:border-[#333945] transition"
+              className="flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full bg-[#14171D] border border-[#232730] text-neutral-300 hover:text-white hover:border-[#333945] transition"
             >
               {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
               {isPlaying ? 'Pause' : 'Play Preview'}
@@ -1357,9 +1357,9 @@ export default function ShortsStudioPage() {
         </main>
 
         {/* Right Column: AI Highlights, Approval & Dispatch (3 cols) */}
-        <aside className="lg:col-span-3 h-full border-l border-[#344056] bg-[#1A2231] p-5 overflow-y-auto space-y-6 pb-28">
+        <aside className="lg:col-span-3 h-full border-l border-[#232730] bg-[#101318] p-5 overflow-y-auto space-y-6 pb-28">
           {/* Studio Tab Switcher: Viral Moments vs Approval Queue */}
-          <div className="grid grid-cols-2 gap-1 bg-[#20293A] p-1 rounded-lg border border-[#344056]">
+          <div className="grid grid-cols-2 gap-1 bg-[#14171D] p-1 rounded-lg border border-[#232730]">
             <button
               onClick={() => setActiveRightTab('moments')}
               className={`py-1.5 text-xs font-semibold rounded-md transition flex items-center justify-center gap-1.5 ${
@@ -1412,7 +1412,7 @@ export default function ShortsStudioPage() {
                       className={`p-3 rounded-lg border transition ${
                         isActive
                           ? 'border-blue-500 bg-blue-500/10 shadow-lg shadow-blue-500/10'
-                          : 'border-[#344056] bg-[#20293A] hover:border-[#333945]'
+                          : 'border-[#232730] bg-[#14171D] hover:border-[#333945]'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
@@ -1466,7 +1466,7 @@ export default function ShortsStudioPage() {
                                 href={res.postUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1A2231] hover:bg-[#273247] text-neutral-200 border border-emerald-500/30 flex items-center gap-1"
+                                className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#101318] hover:bg-[#1A1E26] text-neutral-200 border border-emerald-500/30 flex items-center gap-1"
                               >
                                 {res.platform === 'instagram' && '📸 IG'}
                                 {res.platform === 'facebook' && '👤 FB'}
@@ -1478,7 +1478,7 @@ export default function ShortsStudioPage() {
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 pt-1 border-t border-[#344056]/60">
+                      <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 pt-1 border-t border-[#232730]/60">
                         <span onClick={() => applyClip(clip)} className="cursor-pointer">
                           {clip.startTime.toFixed(1)}s – {clip.endTime.toFixed(1)}s
                         </span>
@@ -1508,7 +1508,7 @@ export default function ShortsStudioPage() {
           {/* TAB 2: Human-in-the-Loop Approval & Social Dispatch Hub */}
           {activeRightTab === 'approval' && (
             <div className="space-y-4">
-              <div className="bg-[#20293A] p-3 rounded-lg border border-[#344056] space-y-2">
+              <div className="bg-[#14171D] p-3 rounded-lg border border-[#232730] space-y-2">
                 <span className="text-xs font-semibold text-white flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-amber-400" /> Automated Social Dispatcher
                 </span>
@@ -1516,9 +1516,9 @@ export default function ShortsStudioPage() {
                   Review generated clips, approve high-performing moments, and publish or schedule across Meta and YouTube in 1 click.
                 </p>
                 <div className="pt-1 flex items-center gap-2 text-[10px] font-mono text-neutral-300">
-                  <span className="px-1.5 py-0.5 rounded bg-[#1A2231] border border-[#344056]">📸 Instagram Reels</span>
-                  <span className="px-1.5 py-0.5 rounded bg-[#1A2231] border border-[#344056]">👤 Facebook Reels</span>
-                  <span className="px-1.5 py-0.5 rounded bg-[#1A2231] border border-[#344056]">▶️ YouTube Shorts</span>
+                  <span className="px-1.5 py-0.5 rounded bg-[#101318] border border-[#232730]">📸 Instagram Reels</span>
+                  <span className="px-1.5 py-0.5 rounded bg-[#101318] border border-[#232730]">👤 Facebook Reels</span>
+                  <span className="px-1.5 py-0.5 rounded bg-[#101318] border border-[#232730]">▶️ YouTube Shorts</span>
                 </div>
               </div>
 
@@ -1530,7 +1530,7 @@ export default function ShortsStudioPage() {
                   return (
                     <div
                       key={clip.id}
-                      className="p-3 bg-[#20293A] rounded-lg border border-[#344056] space-y-2.5"
+                      className="p-3 bg-[#14171D] rounded-lg border border-[#232730] space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white truncate max-w-[170px]">
@@ -1541,7 +1541,7 @@ export default function ShortsStudioPage() {
                         </span>
                       </div>
 
-                      <div className="bg-[#1A2231] p-2 rounded text-[10px] text-neutral-300 font-mono line-clamp-3 border border-[#344056]">
+                      <div className="bg-[#101318] p-2 rounded text-[10px] text-neutral-300 font-mono line-clamp-3 border border-[#232730]">
                         {generateViralCaption(clip)}
                       </div>
 
@@ -1557,7 +1557,7 @@ export default function ShortsStudioPage() {
                                 href={res.postUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1A2231] text-neutral-200 border border-emerald-500/30 flex items-center gap-1 hover:text-white"
+                                className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101318] text-neutral-200 border border-emerald-500/30 flex items-center gap-1 hover:text-white"
                               >
                                 {res.platform === 'instagram' && '📸 Instagram'}
                                 {res.platform === 'facebook' && '👤 Facebook'}
@@ -1592,7 +1592,7 @@ export default function ShortsStudioPage() {
           )}
 
           {/* Export Action Card */}
-          <div className="bg-[#20293A] rounded-lg p-4 border border-[#344056] space-y-4">
+          <div className="bg-[#14171D] rounded-lg p-4 border border-[#232730] space-y-4">
             <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
               <Download className="w-3.5 h-3.5 text-emerald-400" /> Export & Deliver
             </span>
@@ -1640,7 +1640,7 @@ export default function ShortsStudioPage() {
             </div>
 
             {/* Copy FFmpeg CLI Command */}
-            <div className="pt-2 border-t border-[#344056] space-y-1.5">
+            <div className="pt-2 border-t border-[#232730] space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono text-neutral-400">Terminal Command</span>
                 <button
@@ -1651,14 +1651,14 @@ export default function ShortsStudioPage() {
                   {copiedCommand ? 'Copied!' : 'Copy'}
                 </button>
               </div>
-              <div className="bg-[#1A2231] p-2 rounded border border-[#344056] text-[10px] font-mono text-neutral-300 break-all select-all">
+              <div className="bg-[#101318] p-2 rounded border border-[#232730] text-[10px] font-mono text-neutral-300 break-all select-all">
                 {getFfmpegCommand()}
               </div>
             </div>
           </div>
 
           {/* Social Platform Compliance Checklist */}
-          <div className="bg-[#20293A] rounded-lg p-4 border border-[#344056] space-y-2">
+          <div className="bg-[#14171D] rounded-lg p-4 border border-[#232730] space-y-2">
             <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
               Upload Verification
             </span>
@@ -1683,9 +1683,9 @@ export default function ShortsStudioPage() {
       {/* Content Approval & Social Dispatch Modal */}
       {publishModalOpen && targetClipForPublish && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-[#20293A] border border-[#344056] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="w-full max-w-lg bg-[#14171D] border border-[#232730] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-[#344056] flex items-center justify-between bg-[#1A2231]">
+            <div className="px-5 py-4 border-b border-[#232730] flex items-center justify-between bg-[#101318]">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-md bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white">
                   <Send className="w-3.5 h-3.5" />
@@ -1697,7 +1697,7 @@ export default function ShortsStudioPage() {
               </div>
               <button
                 onClick={() => setPublishModalOpen(false)}
-                className="p-1.5 rounded-md hover:bg-[#344056] text-neutral-400 hover:text-white transition"
+                className="p-1.5 rounded-md hover:bg-[#232730] text-neutral-400 hover:text-white transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1706,7 +1706,7 @@ export default function ShortsStudioPage() {
             {/* Modal Body */}
             <div className="p-5 overflow-y-auto space-y-4">
               {/* Selected Clip Highlight Card */}
-              <div className="p-3 rounded-lg bg-[#1A2231] border border-[#344056] space-y-1.5">
+              <div className="p-3 rounded-lg bg-[#101318] border border-[#232730] space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white">{targetClipForPublish.title}</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -1735,7 +1735,7 @@ export default function ShortsStudioPage() {
                     className={`p-2.5 rounded-lg border text-left transition flex flex-col justify-between ${
                       publishPlatforms.instagram
                         ? 'border-pink-500 bg-pink-500/10 text-white'
-                        : 'border-[#344056] bg-[#1A2231] text-neutral-500'
+                        : 'border-[#232730] bg-[#101318] text-neutral-500'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -1753,7 +1753,7 @@ export default function ShortsStudioPage() {
                     className={`p-2.5 rounded-lg border text-left transition flex flex-col justify-between ${
                       publishPlatforms.facebook
                         ? 'border-blue-500 bg-blue-500/10 text-white'
-                        : 'border-[#344056] bg-[#1A2231] text-neutral-500'
+                        : 'border-[#232730] bg-[#101318] text-neutral-500'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -1771,7 +1771,7 @@ export default function ShortsStudioPage() {
                     className={`p-2.5 rounded-lg border text-left transition flex flex-col justify-between ${
                       publishPlatforms.youtube
                         ? 'border-red-500 bg-red-500/10 text-white'
-                        : 'border-[#344056] bg-[#1A2231] text-neutral-500'
+                        : 'border-[#232730] bg-[#101318] text-neutral-500'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -1798,7 +1798,7 @@ export default function ShortsStudioPage() {
                   value={publishCaption}
                   onChange={(e) => setPublishCaption(e.target.value)}
                   placeholder="Enter caption for Instagram, Facebook, and YouTube..."
-                  className="w-full bg-[#1A2231] border border-[#344056] rounded-lg p-3 text-xs text-white focus:outline-none focus:border-blue-500 font-sans"
+                  className="w-full bg-[#101318] border border-[#232730] rounded-lg p-3 text-xs text-white focus:outline-none focus:border-blue-500 font-sans"
                 />
 
                 {/* Quick Hashtag Chips */}
@@ -1813,7 +1813,7 @@ export default function ShortsStudioPage() {
                             setPublishCaption((prev) => `${prev} ${tag}`);
                           }
                         }}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1A2231] hover:bg-[#273247] border border-[#344056] text-neutral-400 hover:text-blue-300 transition"
+                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#101318] hover:bg-[#1A1E26] border border-[#232730] text-neutral-400 hover:text-blue-300 transition"
                       >
                         +{tag}
                       </button>
@@ -1834,7 +1834,7 @@ export default function ShortsStudioPage() {
                     className={`py-2 px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                       scheduleMode === 'now'
                         ? 'border-blue-500 bg-blue-500/10 text-white'
-                        : 'border-[#344056] bg-[#1A2231] text-neutral-400'
+                        : 'border-[#232730] bg-[#101318] text-neutral-400'
                     }`}
                   >
                     <Zap className="w-3.5 h-3.5 text-amber-400" />
@@ -1847,7 +1847,7 @@ export default function ShortsStudioPage() {
                     className={`py-2 px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                       scheduleMode === 'schedule'
                         ? 'border-blue-500 bg-blue-500/10 text-white'
-                        : 'border-[#344056] bg-[#1A2231] text-neutral-400'
+                        : 'border-[#232730] bg-[#101318] text-neutral-400'
                     }`}
                   >
                     <Calendar className="w-3.5 h-3.5 text-blue-400" />
@@ -1861,7 +1861,7 @@ export default function ShortsStudioPage() {
                       type="datetime-local"
                       value={scheduleDateTime}
                       onChange={(e) => setScheduleDateTime(e.target.value)}
-                      className="w-full bg-[#1A2231] border border-[#344056] rounded px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#101318] border border-[#232730] rounded px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 )}
@@ -1908,7 +1908,7 @@ export default function ShortsStudioPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-5 py-3 border-t border-[#344056] bg-[#1A2231] flex items-center justify-between">
+            <div className="px-5 py-3 border-t border-[#232730] bg-[#101318] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => setPublishModalOpen(false)}

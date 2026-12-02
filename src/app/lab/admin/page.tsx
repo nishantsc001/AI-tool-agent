@@ -123,20 +123,20 @@ export default function LabAdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => {}} />
 
       <main className="flex-1 pt-28 sm:pt-32 pb-16 md:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#344056] mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#232730] mb-8">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#20293A] border border-[#344056] text-xs font-mono text-[#38BDF8]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#14171D] border border-[#232730] text-xs font-mono text-[#38BDF8]">
                   <Lock className="w-3 h-3 text-[#38BDF8]" />
                   <span>PROTECTED OPERATIONS DASHBOARD</span>
                 </span>
-                <span className="text-xs font-mono text-[#94A3B8]">v2.4 Telemetry</span>
+                <span className="text-xs font-mono text-[#6B7280]">v2.4 Telemetry</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold text-white">
                 AI Solutions Lab — Operations &amp; Audit Admin
@@ -166,13 +166,13 @@ export default function LabAdminPage() {
 
           {!isAuthenticated ? (
             /* Login Gate */
-            <div className="max-w-md mx-auto p-8 bg-[#20293A] border border-[#344056] rounded-lg shadow-2xl my-12">
+            <div className="max-w-md mx-auto p-8 bg-[#14171D] border border-[#232730] rounded-lg shadow-2xl my-12">
               <div className="text-center mb-6">
-                <div className="w-12 h-12 rounded-full bg-[#1A2231] border border-[#344056] flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 rounded-full bg-[#101318] border border-[#232730] flex items-center justify-center mx-auto mb-3">
                   <Key className="w-5 h-5 text-emerald-400" />
                 </div>
                 <h2 className="text-lg font-bold text-white">Administrator Access Required</h2>
-                <p className="text-xs text-[#C2CCD9] mt-1">
+                <p className="text-xs text-[#9CA3AF] mt-1">
                   Enter your assigned APEX_ADMIN_KEY to manage audit jobs, telemetry logs, and customer leads.
                 </p>
               </div>
@@ -188,9 +188,9 @@ export default function LabAdminPage() {
                     placeholder="Enter APEX_ADMIN_KEY..."
                     value={adminKey}
                     onChange={(e) => setAdminKey(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#0A0D12] border border-[#344056] rounded focus:outline-none focus:border-[#38BDF8] text-sm text-white font-mono"
+                    className="w-full px-3.5 py-2.5 bg-[#0A0D12] border border-[#232730] rounded focus:outline-none focus:border-[#38BDF8] text-sm text-white font-mono"
                   />
-                  <div className="text-[10px] font-mono text-[#94A3B8] mt-1.5">
+                  <div className="text-[10px] font-mono text-[#6B7280] mt-1.5">
                     Default demo key: <code className="text-emerald-400">apex-lab-secret-2026</code>
                   </div>
                 </div>
@@ -226,52 +226,52 @@ export default function LabAdminPage() {
               {/* High-Level KPI Strip */}
               {metrics && (
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-                  <div className="p-4 bg-[#20293A] border border-[#344056] rounded">
-                    <div className="text-xs font-mono text-[#C2CCD9]">Total Audits</div>
+                  <div className="p-4 bg-[#14171D] border border-[#232730] rounded">
+                    <div className="text-xs font-mono text-[#9CA3AF]">Total Audits</div>
                     <div className="text-2xl font-bold font-mono text-white mt-1">
                       {metrics.totalAudits}
                     </div>
-                    <div className="text-[10px] font-mono text-[#94A3B8] mt-1">
+                    <div className="text-[10px] font-mono text-[#6B7280] mt-1">
                       {metrics.liveAudits} Live • {metrics.demoAudits} Presets
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#20293A] border border-[#344056] rounded">
-                    <div className="text-xs font-mono text-[#C2CCD9]">Failed Jobs</div>
+                  <div className="p-4 bg-[#14171D] border border-[#232730] rounded">
+                    <div className="text-xs font-mono text-[#9CA3AF]">Failed Jobs</div>
                     <div className="text-2xl font-bold font-mono text-rose-400 mt-1">
                       {metrics.failedScans}
                     </div>
-                    <div className="text-[10px] font-mono text-[#94A3B8] mt-1">
+                    <div className="text-[10px] font-mono text-[#6B7280] mt-1">
                       Timeouts / Unreachable
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#20293A] border border-[#344056] rounded">
-                    <div className="text-xs font-mono text-[#C2CCD9]">Consultation Leads</div>
+                  <div className="p-4 bg-[#14171D] border border-[#232730] rounded">
+                    <div className="text-xs font-mono text-[#9CA3AF]">Consultation Leads</div>
                     <div className="text-2xl font-bold font-mono text-emerald-400 mt-1">
                       {metrics.consultationInquiries}
                     </div>
-                    <div className="text-[10px] font-mono text-[#94A3B8] mt-1">
+                    <div className="text-[10px] font-mono text-[#6B7280] mt-1">
                       Enqueued Inquiries
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#20293A] border border-[#344056] rounded">
-                    <div className="text-xs font-mono text-[#C2CCD9]">Tokens Consumed</div>
+                  <div className="p-4 bg-[#14171D] border border-[#232730] rounded">
+                    <div className="text-xs font-mono text-[#9CA3AF]">Tokens Consumed</div>
                     <div className="text-2xl font-bold font-mono text-[#38BDF8] mt-1">
                       {(metrics.estimatedTokensConsumed / 1000).toFixed(1)}k
                     </div>
-                    <div className="text-[10px] font-mono text-[#94A3B8] mt-1">
+                    <div className="text-[10px] font-mono text-[#6B7280] mt-1">
                       Est. Cost: ${metrics.estimatedCostUsd}
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#20293A] border border-[#344056] rounded">
-                    <div className="text-xs font-mono text-[#C2CCD9]">Rate Limits</div>
+                  <div className="p-4 bg-[#14171D] border border-[#232730] rounded">
+                    <div className="text-xs font-mono text-[#9CA3AF]">Rate Limits</div>
                     <div className="text-xs font-bold font-mono text-[#D1D5DB] mt-2">
                       IP: {metrics.activeRateLimitRules.ipLimit}
                     </div>
-                    <div className="text-[10px] font-mono text-[#94A3B8] mt-0.5">
+                    <div className="text-[10px] font-mono text-[#6B7280] mt-0.5">
                       Cooldown: {metrics.activeRateLimitRules.domainCooldown}
                     </div>
                   </div>
@@ -279,14 +279,14 @@ export default function LabAdminPage() {
               )}
 
               {/* Navigation Tabs */}
-              <div className="flex items-center gap-2 border-b border-[#344056] pb-3 text-xs font-mono">
+              <div className="flex items-center gap-2 border-b border-[#232730] pb-3 text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setActiveTab('reports')}
                   className={`px-3 py-1.5 rounded transition-colors ${
                     activeTab === 'reports'
                       ? 'bg-emerald-500/20 text-emerald-300 font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   Audit Reports Ledger ({reports.length})
@@ -297,7 +297,7 @@ export default function LabAdminPage() {
                   className={`px-3 py-1.5 rounded transition-colors ${
                     activeTab === 'leads'
                       ? 'bg-blue-500/20 text-blue-300 font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   Customer Consultation Inquiries ({consultations.length})
@@ -308,7 +308,7 @@ export default function LabAdminPage() {
                   className={`px-3 py-1.5 rounded transition-colors ${
                     activeTab === 'config'
                       ? 'bg-purple-500/20 text-purple-300 font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   AI Provider &amp; Model Config
@@ -319,7 +319,7 @@ export default function LabAdminPage() {
                   className={`px-3 py-1.5 rounded transition-colors ${
                     activeTab === 'security'
                       ? 'bg-cyan-500/20 text-cyan-300 font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   SSRF &amp; Security Firewall
@@ -328,19 +328,19 @@ export default function LabAdminPage() {
 
               {/* Tab 1: Audit Reports */}
               {activeTab === 'reports' && (
-                <div className="bg-[#20293A] border border-[#344056] rounded-lg overflow-hidden">
-                  <div className="p-4 border-b border-[#344056] flex items-center justify-between">
+                <div className="bg-[#14171D] border border-[#232730] rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-[#232730] flex items-center justify-between">
                     <span className="text-xs font-mono uppercase font-bold text-white">
                       Generated Audit Records
                     </span>
-                    <span className="text-xs font-mono text-[#94A3B8]">
+                    <span className="text-xs font-mono text-[#6B7280]">
                       Showing {reports.length} records
                     </span>
                   </div>
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs font-mono">
-                      <thead className="bg-[#1A2231] text-[#C2CCD9] uppercase text-[10px] border-b border-[#344056]">
+                      <thead className="bg-[#101318] text-[#9CA3AF] uppercase text-[10px] border-b border-[#232730]">
                         <tr>
                           <th className="p-3">Domain</th>
                           <th className="p-3">Industry</th>
@@ -351,14 +351,14 @@ export default function LabAdminPage() {
                           <th className="p-3 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#2D384D]">
+                      <tbody className="divide-y divide-[#1E232E]">
                         {reports.map((r) => (
                           <tr key={r.id} className="hover:bg-[#1A1F29] transition-colors">
                             <td className="p-3 font-semibold text-white">
                               <div>{r.domain}</div>
-                              <div className="text-[10px] text-[#94A3B8]">{r.id}</div>
+                              <div className="text-[10px] text-[#6B7280]">{r.id}</div>
                             </td>
-                            <td className="p-3 text-[#C2CCD9]">{r.industry}</td>
+                            <td className="p-3 text-[#9CA3AF]">{r.industry}</td>
                             <td className="p-3">
                               <span className="font-bold text-white">{r.overallScore}/100</span>
                               <span className="ml-1 text-[10px] text-emerald-400">({r.grade})</span>
@@ -372,8 +372,8 @@ export default function LabAdminPage() {
                                 {r.mode}
                               </span>
                             </td>
-                            <td className="p-3 text-[#94A3B8] truncate max-w-[140px]">{r.aiProvider}</td>
-                            <td className="p-3 text-[#94A3B8]">{new Date(r.scannedAt).toLocaleTimeString()}</td>
+                            <td className="p-3 text-[#6B7280] truncate max-w-[140px]">{r.aiProvider}</td>
+                            <td className="p-3 text-[#6B7280]">{new Date(r.scannedAt).toLocaleTimeString()}</td>
                             <td className="p-3 text-right">
                               <Link
                                 href={`/lab/audit/report/${r.id}`}
@@ -393,21 +393,21 @@ export default function LabAdminPage() {
 
               {/* Tab 2: Leads & Consultations */}
               {activeTab === 'leads' && (
-                <div className="bg-[#20293A] border border-[#344056] rounded-lg overflow-hidden">
-                  <div className="p-4 border-b border-[#344056]">
+                <div className="bg-[#14171D] border border-[#232730] rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-[#232730]">
                     <span className="text-xs font-mono uppercase font-bold text-white">
                       Inbound Customer Consultation Inquiries
                     </span>
                   </div>
 
                   {consultations.length === 0 ? (
-                    <div className="p-12 text-center text-xs font-mono text-[#94A3B8]">
+                    <div className="p-12 text-center text-xs font-mono text-[#6B7280]">
                       No consultation inquiries enqueued yet. Submissions from audit reports will appear here in real-time.
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs font-mono">
-                        <thead className="bg-[#1A2231] text-[#C2CCD9] uppercase text-[10px] border-b border-[#344056]">
+                        <thead className="bg-[#101318] text-[#9CA3AF] uppercase text-[10px] border-b border-[#232730]">
                           <tr>
                             <th className="p-3">Lead Contact</th>
                             <th className="p-3">Company &amp; Domain</th>
@@ -415,22 +415,22 @@ export default function LabAdminPage() {
                             <th className="p-3">Audit Reference</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#2D384D]">
+                        <tbody className="divide-y divide-[#1E232E]">
                           {consultations.map((lead, idx) => (
                             <tr key={idx} className="hover:bg-[#1A1F29] transition-colors">
                               <td className="p-3 font-semibold text-white">
                                 <div>{lead.name}</div>
                                 <div className="text-[11px] text-[#38BDF8]">{lead.email}</div>
-                                {lead.phone && <div className="text-[10px] text-[#94A3B8]">{lead.phone}</div>}
+                                {lead.phone && <div className="text-[10px] text-[#6B7280]">{lead.phone}</div>}
                               </td>
                               <td className="p-3 text-[#D1D5DB]">
                                 <div>{lead.company || 'Enterprise Direct'}</div>
-                                <div className="text-[10px] text-[#C2CCD9]">{lead.domain}</div>
+                                <div className="text-[10px] text-[#9CA3AF]">{lead.domain}</div>
                               </td>
                               <td className="p-3 text-[#34D399] font-medium">
                                 {lead.primaryRecommendationId || 'Full Architecture Review'}
                               </td>
-                              <td className="p-3 text-[#94A3B8]">{lead.auditId}</td>
+                              <td className="p-3 text-[#6B7280]">{lead.auditId}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -442,43 +442,43 @@ export default function LabAdminPage() {
 
               {/* Tab 3: AI Configuration */}
               {activeTab === 'config' && (
-                <div className="p-6 bg-[#20293A] border border-[#344056] rounded-lg space-y-6">
+                <div className="p-6 bg-[#14171D] border border-[#232730] rounded-lg space-y-6">
                   <div>
                     <h3 className="text-sm font-bold text-white font-mono uppercase mb-1">
                       Provider-Independent AI Orchestration
                     </h3>
-                    <p className="text-xs text-[#C2CCD9]">
+                    <p className="text-xs text-[#9CA3AF]">
                       Configure model endpoints, temperature thresholds, and fallback rules across providers.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-[#1A2231] border border-emerald-500/30 rounded">
+                    <div className="p-4 bg-[#101318] border border-emerald-500/30 rounded">
                       <div className="flex items-center justify-between text-xs font-mono text-emerald-400 font-bold mb-2">
                         <span>Google Gemini API</span>
                         <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">ACTIVE / READY</span>
                       </div>
-                      <p className="text-xs text-[#C2CCD9] leading-relaxed">
+                      <p className="text-xs text-[#9CA3AF] leading-relaxed">
                         Utilizes <code>gemini-1.5-flash</code> with structured JSON output and low-latency synthesis.
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#1A2231] border border-[#344056] rounded">
+                    <div className="p-4 bg-[#101318] border border-[#232730] rounded">
                       <div className="flex items-center justify-between text-xs font-mono text-white font-bold mb-2">
                         <span>OpenAI API</span>
-                        <span className="px-1.5 py-0.5 rounded bg-[#2D384D] text-[#C2CCD9] text-[10px]">STANDBY</span>
+                        <span className="px-1.5 py-0.5 rounded bg-[#1E232E] text-[#9CA3AF] text-[10px]">STANDBY</span>
                       </div>
-                      <p className="text-xs text-[#C2CCD9] leading-relaxed">
+                      <p className="text-xs text-[#9CA3AF] leading-relaxed">
                         Configured for <code>gpt-4o-mini</code> with strict response format schema enforcement.
                       </p>
                     </div>
 
-                    <div className="p-4 bg-[#1A2231] border border-blue-500/30 rounded">
+                    <div className="p-4 bg-[#101318] border border-blue-500/30 rounded">
                       <div className="flex items-center justify-between text-xs font-mono text-blue-400 font-bold mb-2">
                         <span>Apex Rule Engine</span>
                         <span className="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px]">ZERO-COST FALLBACK</span>
                       </div>
-                      <p className="text-xs text-[#C2CCD9] leading-relaxed">
+                      <p className="text-xs text-[#9CA3AF] leading-relaxed">
                         Guarantees 100% uptime and offline demo operation using deterministic heuristic analysis.
                       </p>
                     </div>
@@ -488,30 +488,30 @@ export default function LabAdminPage() {
 
               {/* Tab 4: Security Posture */}
               {activeTab === 'security' && (
-                <div className="p-6 bg-[#20293A] border border-[#344056] rounded-lg space-y-4">
+                <div className="p-6 bg-[#14171D] border border-[#232730] rounded-lg space-y-4">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase font-bold text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
                     <span>SSRF &amp; Infrastructure Security Enforcement</span>
                   </div>
 
                   <div className="space-y-2 text-xs font-mono text-[#D1D5DB]">
-                    <div className="p-3 bg-[#1A2231] border border-[#344056] rounded flex items-center justify-between">
+                    <div className="p-3 bg-[#101318] border border-[#232730] rounded flex items-center justify-between">
                       <span>RFC 1918 Private IP Filter (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16)</span>
                       <span className="text-emerald-400 font-bold">ENFORCED</span>
                     </div>
-                    <div className="p-3 bg-[#1A2231] border border-[#344056] rounded flex items-center justify-between">
+                    <div className="p-3 bg-[#101318] border border-[#232730] rounded flex items-center justify-between">
                       <span>Loopback &amp; Localhost Block (127.0.0.0/8, ::1, 0.0.0.0)</span>
                       <span className="text-emerald-400 font-bold">ENFORCED</span>
                     </div>
-                    <div className="p-3 bg-[#1A2231] border border-[#344056] rounded flex items-center justify-between">
+                    <div className="p-3 bg-[#101318] border border-[#232730] rounded flex items-center justify-between">
                       <span>Cloud Metadata Isolation (169.254.169.254 / metadata.google.internal)</span>
                       <span className="text-emerald-400 font-bold">BLOCKED</span>
                     </div>
-                    <div className="p-3 bg-[#1A2231] border border-[#344056] rounded flex items-center justify-between">
+                    <div className="p-3 bg-[#101318] border border-[#232730] rounded flex items-center justify-between">
                       <span>Maximum Crawl Timeout Ceiling</span>
                       <span className="text-white font-bold">8.0 Seconds</span>
                     </div>
-                    <div className="p-3 bg-[#1A2231] border border-[#344056] rounded flex items-center justify-between">
+                    <div className="p-3 bg-[#101318] border border-[#232730] rounded flex items-center justify-between">
                       <span>Maximum HTML Payload Size Ingest</span>
                       <span className="text-white font-bold">2.5 Megabytes</span>
                     </div>

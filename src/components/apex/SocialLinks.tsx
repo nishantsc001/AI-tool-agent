@@ -68,7 +68,7 @@ export default function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${BRAND_INFO.name} on ${item.label} (${item.handle})`}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 bg-[#1A2231] border border-[#344056] rounded text-xs font-medium text-[#E5E7EB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${item.hoverClass}`}
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 bg-[#101318] border border-[#232730] rounded text-xs font-medium text-[#E5E7EB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${item.hoverClass}`}
           >
             {item.icon}
             <span>{item.label}</span>
@@ -89,7 +89,7 @@ export default function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
           rel="noopener noreferrer"
           aria-label={`${BRAND_INFO.name} on ${item.label}`}
           title={`${item.label} — ${item.handle}`}
-          className={`inline-flex items-center justify-center w-10 h-10 bg-[#20293A] border border-[#344056] rounded text-[#D1D5DB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${item.hoverClass}`}
+          className={`inline-flex items-center justify-center w-10 h-10 bg-[#14171D] border border-[#232730] rounded text-[#D1D5DB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${item.hoverClass}`}
         >
           {item.icon}
         </a>

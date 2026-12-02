@@ -217,22 +217,22 @@ function AuditScannerContent() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Breadcrumb & Navigation */}
-      <div className="flex items-center gap-2 text-xs font-mono text-[#94A3B8] mb-4">
+      <div className="flex items-center gap-2 text-xs font-mono text-[#6B7280] mb-4">
         <Link href="/" className="hover:text-white transition-colors">Home</Link>
         <span>/</span>
         <Link href="/lab" className="hover:text-[#38BDF8] transition-colors">AI Solutions Lab</Link>
         <span>/</span>
-        <span className="text-[#C2CCD9]">AI Business Audit Agent</span>
+        <span className="text-[#9CA3AF]">AI Business Audit Agent</span>
       </div>
 
       {/* Main Scanner Hero Banner */}
-      <div className="border-b border-[#344056] pb-8 sm:pb-10">
+      <div className="border-b border-[#232730] pb-8 sm:pb-10">
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium text-emerald-400">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>AUTONOMOUS ENGINE • PHASE 3 MVP</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#20293A] border border-[#344056] text-xs font-mono text-[#C2CCD9]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#14171D] border border-[#232730] text-xs font-mono text-[#9CA3AF]">
             SSRF Guard Active
           </span>
         </div>
@@ -241,23 +241,23 @@ function AuditScannerContent() {
           Apex Intelligence — AI Business Audit Agent
         </h1>
 
-        <p className="mt-3 text-sm sm:text-base text-[#C2CCD9] max-w-3xl leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base text-[#9CA3AF] max-w-3xl leading-relaxed">
           Perform a non-invasive, evidence-based diagnostic of any commercial web address. The engine
           inspects page latency, appointment booking friction, mobile viewport responsiveness, and
           security headers to engineer an actionable ROI improvement roadmap.
         </p>
 
         {/* Audit Mode Selector & Form */}
-        <div className="mt-8 p-6 bg-[#20293A] border border-[#344056] rounded-lg shadow-xl">
+        <div className="mt-8 p-6 bg-[#14171D] border border-[#232730] rounded-lg shadow-xl">
           {/* Operating Mode Tabs */}
-          <div className="flex flex-wrap items-center gap-2 pb-5 border-b border-[#2D384D]">
+          <div className="flex flex-wrap items-center gap-2 pb-5 border-b border-[#1E232E]">
             <button
               type="button"
               onClick={() => { setMode('live'); setError(null); }}
               className={`px-4 py-2 rounded text-xs font-mono font-semibold transition-all ${
                 mode === 'live'
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                  : 'bg-[#1A2231] text-[#C2CCD9] hover:text-white border border-[#344056]'
+                  : 'bg-[#101318] text-[#9CA3AF] hover:text-white border border-[#232730]'
               }`}
             >
               1. Live Website Scan (Real Domain Crawl)
@@ -268,7 +268,7 @@ function AuditScannerContent() {
               className={`px-4 py-2 rounded text-xs font-mono font-semibold transition-all ${
                 mode === 'demo'
                   ? 'bg-[#2563EB]/20 text-[#60A5FA] border border-[#2563EB]/40 shadow-sm'
-                  : 'bg-[#1A2231] text-[#C2CCD9] hover:text-white border border-[#344056]'
+                  : 'bg-[#101318] text-[#9CA3AF] hover:text-white border border-[#232730]'
               }`}
             >
               2. Instant Demo Presets (Zero-Cost Dossiers)
@@ -284,7 +284,7 @@ function AuditScannerContent() {
                 </label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-1">
-                    <Globe className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Globe className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       id="url-input"
                       type="text"
@@ -292,7 +292,7 @@ function AuditScannerContent() {
                       value={urlInput}
                       onChange={(e) => setUrlInput(e.target.value)}
                       disabled={isScanning}
-                      className="w-full pl-10 pr-4 py-3 bg-[#0A0D12] border border-[#344056] rounded focus:outline-none focus:border-[#38BDF8] text-sm text-[#F3F4F6] font-mono placeholder:text-[#4B5563]"
+                      className="w-full pl-10 pr-4 py-3 bg-[#0A0D12] border border-[#232730] rounded focus:outline-none focus:border-[#38BDF8] text-sm text-[#F3F4F6] font-mono placeholder:text-[#4B5563]"
                     />
                   </div>
                   <button
@@ -313,7 +313,7 @@ function AuditScannerContent() {
                     )}
                   </button>
                 </div>
-                <div className="mt-2 text-[11px] font-mono text-[#94A3B8] flex items-center gap-2">
+                <div className="mt-2 text-[11px] font-mono text-[#6B7280] flex items-center gap-2">
                   <span>Protected by SSRF firewall</span>
                   <span>•</span>
                   <span>8s timeout guard</span>
@@ -336,8 +336,8 @@ function AuditScannerContent() {
                         onClick={() => handleSelectPreset(preset.id)}
                         className={`p-3.5 rounded text-left border transition-all ${
                           isSelected
-                            ? 'bg-[#1A2231] border-emerald-500/50 shadow-md ring-1 ring-emerald-500/30'
-                            : 'bg-[#0A0D12] border-[#344056] hover:border-[#384152]'
+                            ? 'bg-[#101318] border-emerald-500/50 shadow-md ring-1 ring-emerald-500/30'
+                            : 'bg-[#0A0D12] border-[#232730] hover:border-[#384152]'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-mono font-bold text-white mb-1">
@@ -349,7 +349,7 @@ function AuditScannerContent() {
                         <div className="text-[11px] font-mono text-[#38BDF8] mb-1.5">
                           {preset.domain}
                         </div>
-                        <p className="text-[11px] text-[#C2CCD9] line-clamp-2">
+                        <p className="text-[11px] text-[#9CA3AF] line-clamp-2">
                           {preset.highlight}
                         </p>
                       </button>
@@ -362,15 +362,15 @@ function AuditScannerContent() {
 
           {/* Animated Scanning Progress Indicator */}
           {isScanning && (
-            <div className="mt-6 p-4 bg-[#0A0D12] border border-[#344056] rounded">
+            <div className="mt-6 p-4 bg-[#0A0D12] border border-[#232730] rounded">
               <div className="flex items-center justify-between text-xs font-mono mb-2">
                 <span className="text-[#38BDF8] flex items-center gap-2">
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                   <span>{SCAN_STEPS[scanStepIndex]}</span>
                 </span>
-                <span className="text-[#94A3B8]">Stage {scanStepIndex + 1} of 4</span>
+                <span className="text-[#6B7280]">Stage {scanStepIndex + 1} of 4</span>
               </div>
-              <div className="w-full h-1.5 bg-[#2D384D] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-[#1E232E] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-emerald-500 via-blue-500 to-cyan-400 transition-all duration-500"
                   style={{ width: `${((scanStepIndex + 1) / SCAN_STEPS.length) * 100}%` }}
@@ -393,7 +393,7 @@ function AuditScannerContent() {
       {report && (
         <div id="audit-dossier" className="mt-10 space-y-8">
           {/* Dossier Top Bar */}
-          <div className="p-6 bg-[#20293A] border border-[#344056] rounded-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
+          <div className="p-6 bg-[#14171D] border border-[#232730] rounded-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 {getGradeBadge(report.scorecard.grade)}
@@ -404,14 +404,14 @@ function AuditScannerContent() {
                 }`}>
                   {report.mode === 'live' ? 'Verified Live Inspection' : 'Verified Case Dossier'}
                 </span>
-                <span className="text-xs font-mono text-[#94A3B8]">
+                <span className="text-xs font-mono text-[#6B7280]">
                   Scanned: {new Date(report.scannedAt).toLocaleTimeString()} • ID: {report.id}
                 </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
                 <span>{report.businessName}</span>
-                <span className="text-xs font-mono font-normal text-[#C2CCD9] px-2 py-1 rounded bg-[#1A2231] border border-[#344056]">
+                <span className="text-xs font-mono font-normal text-[#9CA3AF] px-2 py-1 rounded bg-[#101318] border border-[#232730]">
                   {report.detectedIndustry}
                 </span>
               </h2>
@@ -432,7 +432,7 @@ function AuditScannerContent() {
                 className="btn-institutional-secondary text-xs px-3.5 py-2 font-mono flex items-center gap-1.5"
                 title="Print or Save as PDF"
               >
-                <Download className="w-3.5 h-3.5 text-[#C2CCD9]" />
+                <Download className="w-3.5 h-3.5 text-[#9CA3AF]" />
                 <span>Export PDF</span>
               </button>
 
@@ -442,7 +442,7 @@ function AuditScannerContent() {
                 className="btn-institutional-secondary text-xs px-3.5 py-2 font-mono flex items-center gap-1.5"
                 title="Copy share link to clipboard"
               >
-                <Share2 className="w-3.5 h-3.5 text-[#C2CCD9]" />
+                <Share2 className="w-3.5 h-3.5 text-[#9CA3AF]" />
                 <span>{isCopied ? 'Link Copied!' : 'Share Dossier'}</span>
               </button>
 
@@ -463,10 +463,10 @@ function AuditScannerContent() {
           {/* Executive Summary & Scorecard Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left 4 cols: Operational Scorecard */}
-            <div className="lg:col-span-4 bg-[#20293A] border border-[#344056] rounded-lg p-6 flex flex-col justify-between">
+            <div className="lg:col-span-4 bg-[#14171D] border border-[#232730] rounded-lg p-6 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-[#344056]">
-                  <span className="text-xs font-mono uppercase font-bold text-[#C2CCD9]">
+                <div className="flex items-center justify-between pb-3 border-b border-[#232730]">
+                  <span className="text-xs font-mono uppercase font-bold text-[#9CA3AF]">
                     Operational Scorecard
                   </span>
                   <button
@@ -483,9 +483,9 @@ function AuditScannerContent() {
                 <div className="my-6 text-center">
                   <div className="text-5xl font-black font-mono tracking-tight text-white">
                     {report.scorecard.overallScore}
-                    <span className="text-lg text-[#94A3B8]">/100</span>
+                    <span className="text-lg text-[#6B7280]">/100</span>
                   </div>
-                  <div className="text-xs font-mono text-[#C2CCD9] mt-1">
+                  <div className="text-xs font-mono text-[#9CA3AF] mt-1">
                     Composite Operational Index ({report.scorecard.grade})
                   </div>
                 </div>
@@ -497,7 +497,7 @@ function AuditScannerContent() {
                       <span>Performance &amp; Speed (20%)</span>
                       <span className="font-bold">{report.scorecard.performanceScore}/100</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#1A2231] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#101318] rounded-full overflow-hidden">
                       <div className="h-full bg-blue-500 rounded-full" style={{ width: `${report.scorecard.performanceScore}%` }} />
                     </div>
                   </div>
@@ -507,7 +507,7 @@ function AuditScannerContent() {
                       <span>Conversion Architecture (25%)</span>
                       <span className="font-bold">{report.scorecard.conversionScore}/100</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#1A2231] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#101318] rounded-full overflow-hidden">
                       <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${report.scorecard.conversionScore}%` }} />
                     </div>
                   </div>
@@ -517,7 +517,7 @@ function AuditScannerContent() {
                       <span>Automation Readiness (25%)</span>
                       <span className="font-bold">{report.scorecard.automationScore}/100</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#1A2231] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#101318] rounded-full overflow-hidden">
                       <div className="h-full bg-purple-500 rounded-full" style={{ width: `${report.scorecard.automationScore}%` }} />
                     </div>
                   </div>
@@ -527,7 +527,7 @@ function AuditScannerContent() {
                       <span>SEO &amp; Findability (15%)</span>
                       <span className="font-bold">{report.scorecard.seoScore}/100</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#1A2231] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#101318] rounded-full overflow-hidden">
                       <div className="h-full bg-amber-500 rounded-full" style={{ width: `${report.scorecard.seoScore}%` }} />
                     </div>
                   </div>
@@ -537,7 +537,7 @@ function AuditScannerContent() {
                       <span>Security Posture (15%)</span>
                       <span className="font-bold">{report.scorecard.securityScore}/100</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#1A2231] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#101318] rounded-full overflow-hidden">
                       <div className="h-full bg-cyan-400 rounded-full" style={{ width: `${report.scorecard.securityScore}%` }} />
                     </div>
                   </div>
@@ -545,7 +545,7 @@ function AuditScannerContent() {
               </div>
 
               {/* Crawl Diagnostics */}
-              <div className="mt-6 pt-4 border-t border-[#2D384D] text-[11px] font-mono text-[#94A3B8] space-y-1">
+              <div className="mt-6 pt-4 border-t border-[#1E232E] text-[11px] font-mono text-[#6B7280] space-y-1">
                 <div>Latency: {report.metrics.crawlLatencyMs}ms</div>
                 <div>DOM Elements: {report.metrics.domElementsScanned}</div>
                 <div>Provider: {report.aiProviderUsed}</div>
@@ -556,7 +556,7 @@ function AuditScannerContent() {
             {/* Right 8 cols: Executive Summary & Detected Tech Stack */}
             <div className="lg:col-span-8 space-y-6">
               {/* Executive Summary Card */}
-              <div className="p-6 bg-[#20293A] border border-[#344056] rounded-lg">
+              <div className="p-6 bg-[#14171D] border border-[#232730] rounded-lg">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase font-bold text-emerald-400 mb-2">
                   <FileCheck className="w-4 h-4" />
                   <span>Executive Diagnostic Summary</span>
@@ -566,13 +566,13 @@ function AuditScannerContent() {
                 </p>
 
                 {/* Detected Tech Stack Tags */}
-                <div className="mt-5 pt-4 border-t border-[#2D384D]">
-                  <span className="text-xs font-mono text-[#94A3B8] block mb-2 uppercase">
+                <div className="mt-5 pt-4 border-t border-[#1E232E]">
+                  <span className="text-xs font-mono text-[#6B7280] block mb-2 uppercase">
                     Detected Production Stack:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {report.detectedTechStack.map((tech, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded bg-[#1A2231] border border-[#344056] text-[11px] font-mono text-[#D1D5DB]">
+                      <span key={i} className="px-2 py-0.5 rounded bg-[#101318] border border-[#232730] text-[11px] font-mono text-[#D1D5DB]">
                         {tech}
                       </span>
                     ))}
@@ -582,7 +582,7 @@ function AuditScannerContent() {
 
               {/* Evidence-Based Methodology Explainer Drawer */}
               {showMethodology && (
-                <div className="p-5 bg-[#1A2231] border border-cyan-500/30 rounded-lg text-xs font-mono text-[#C2CCD9] space-y-2">
+                <div className="p-5 bg-[#101318] border border-cyan-500/30 rounded-lg text-xs font-mono text-[#9CA3AF] space-y-2">
                   <div className="font-bold text-white uppercase text-[11px]">
                     Transparent Scoring Methodology &amp; Strict Evidence Rules:
                   </div>
@@ -596,14 +596,14 @@ function AuditScannerContent() {
               )}
 
               {/* Navigation Tabs for Findings */}
-              <div className="flex items-center gap-2 border-b border-[#344056] pb-2 text-xs font-mono">
+              <div className="flex items-center gap-2 border-b border-[#232730] pb-2 text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setActiveTab('all')}
                   className={`px-3 py-1.5 rounded transition-colors ${
                     activeTab === 'all'
-                      ? 'bg-[#2D384D] text-white font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      ? 'bg-[#1E232E] text-white font-bold'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   All Insights ({report.verifiedFindings.length + report.hypotheses.length})
@@ -614,7 +614,7 @@ function AuditScannerContent() {
                   className={`px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 ${
                     activeTab === 'verified'
                       ? 'bg-emerald-500/20 text-emerald-300 font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -626,7 +626,7 @@ function AuditScannerContent() {
                   className={`px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 ${
                     activeTab === 'hypotheses'
                       ? 'bg-amber-500/20 text-amber-300 font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
@@ -638,7 +638,7 @@ function AuditScannerContent() {
                   className={`px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 ${
                     activeTab === 'recommendations'
                       ? 'bg-blue-500/20 text-blue-300 font-bold'
-                      : 'text-[#C2CCD9] hover:text-white'
+                      : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   <Zap className="w-3 h-3 text-[#38BDF8]" />
@@ -653,7 +653,7 @@ function AuditScannerContent() {
                   report.verifiedFindings.map((finding) => (
                     <div
                       key={finding.id}
-                      className="p-4 bg-[#20293A] border border-[#344056] rounded flex items-start gap-3.5 hover:border-[#384152] transition-colors"
+                      className="p-4 bg-[#14171D] border border-[#232730] rounded flex items-start gap-3.5 hover:border-[#384152] transition-colors"
                     >
                       {getStatusIcon(finding.status)}
                       <div className="flex-1">
@@ -665,11 +665,11 @@ function AuditScannerContent() {
                             Verified DOM Observation
                           </span>
                         </div>
-                        <p className="text-xs text-[#C2CCD9] mt-1 leading-relaxed">
+                        <p className="text-xs text-[#9CA3AF] mt-1 leading-relaxed">
                           {finding.description}
                         </p>
-                        <div className="mt-2 text-[11px] font-mono text-[#94A3B8]">
-                          <strong className="text-[#C2CCD9]">Evidence:</strong> {finding.evidence}
+                        <div className="mt-2 text-[11px] font-mono text-[#6B7280]">
+                          <strong className="text-[#9CA3AF]">Evidence:</strong> {finding.evidence}
                         </div>
                       </div>
                     </div>
@@ -680,7 +680,7 @@ function AuditScannerContent() {
                   report.hypotheses.map((hypo) => (
                     <div
                       key={hypo.id}
-                      className="p-4 bg-[#20293A] border border-amber-500/25 rounded flex items-start gap-3.5 hover:border-amber-500/40 transition-colors"
+                      className="p-4 bg-[#14171D] border border-amber-500/25 rounded flex items-start gap-3.5 hover:border-amber-500/40 transition-colors"
                     >
                       <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                       <div className="flex-1">
@@ -695,7 +695,7 @@ function AuditScannerContent() {
                         <p className="text-xs text-[#D1D5DB] mt-1 leading-relaxed">
                           {hypo.description}
                         </p>
-                        <div className="mt-2 text-[11px] font-mono text-[#C2CCD9]">
+                        <div className="mt-2 text-[11px] font-mono text-[#9CA3AF]">
                           <strong className="text-[#F59E0B]">Basis:</strong> {hypo.evidence}
                         </div>
                       </div>
@@ -706,7 +706,7 @@ function AuditScannerContent() {
           </div>
 
           {/* Actionable Recommendations & Implementation Roadmap */}
-          <div className="mt-12 pt-8 border-t border-[#344056]">
+          <div className="mt-12 pt-8 border-t border-[#232730]">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
                 <span className="text-xs font-mono uppercase font-bold text-[#38BDF8] tracking-wider block mb-1">
@@ -715,12 +715,12 @@ function AuditScannerContent() {
                 <h3 className="text-2xl font-bold text-white">
                   Actionable Operational Implementation Roadmap
                 </h3>
-                <p className="text-xs text-[#C2CCD9] mt-1">
+                <p className="text-xs text-[#9CA3AF] mt-1">
                   Every recommendation is grounded in verified audit evidence and mapped directly to Apex &amp; Core engineering services.
                 </p>
               </div>
 
-              <div className="text-xs font-mono text-[#94A3B8]">
+              <div className="text-xs font-mono text-[#6B7280]">
                 {report.recommendations.length} Prioritized Deployments
               </div>
             </div>
@@ -734,15 +734,15 @@ function AuditScannerContent() {
                 return (
                   <div
                     key={rec.id}
-                    className="p-6 bg-[#20293A] border border-[#344056] hover:border-[#384152] rounded-lg transition-all group"
+                    className="p-6 bg-[#14171D] border border-[#232730] hover:border-[#384152] rounded-lg transition-all group"
                   >
-                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#344056]">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#232730]">
                       <div>
                         <div className="flex items-center gap-2 mb-1.5">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase border ${badgeClass}`}>
                             {rec.priority} Priority
                           </span>
-                          <span className="text-xs font-mono text-[#94A3B8]">
+                          <span className="text-xs font-mono text-[#6B7280]">
                             Roadmap: ~{rec.implementationRoadmapDays} Days Deployment
                           </span>
                         </div>
@@ -753,14 +753,14 @@ function AuditScannerContent() {
 
                       {/* Estimated Impact Pills */}
                       <div className="flex items-center gap-3 shrink-0">
-                        <div className="px-3 py-1.5 rounded bg-[#1A2231] border border-[#344056] text-center">
-                          <div className="text-xs text-[#C2CCD9] font-mono">Hours Saved</div>
+                        <div className="px-3 py-1.5 rounded bg-[#101318] border border-[#232730] text-center">
+                          <div className="text-xs text-[#9CA3AF] font-mono">Hours Saved</div>
                           <div className="text-sm font-bold text-emerald-400 font-mono">
                             ~{rec.estimatedHoursSavedPerMonth}h/mo
                           </div>
                         </div>
-                        <div className="px-3 py-1.5 rounded bg-[#1A2231] border border-[#344056] text-center">
-                          <div className="text-xs text-[#C2CCD9] font-mono">Revenue Lift</div>
+                        <div className="px-3 py-1.5 rounded bg-[#101318] border border-[#232730] text-center">
+                          <div className="text-xs text-[#9CA3AF] font-mono">Revenue Lift</div>
                           <div className="text-sm font-bold text-[#38BDF8] font-mono">
                             +{rec.estimatedRevenueLiftPercent}%
                           </div>
@@ -773,14 +773,14 @@ function AuditScannerContent() {
                     </div>
 
                     {/* Technical Stack & Assumptions */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-[#2D384D]">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-[#1E232E]">
                       <div>
-                        <span className="text-[11px] font-mono uppercase text-[#94A3B8] block mb-1.5">
+                        <span className="text-[11px] font-mono uppercase text-[#6B7280] block mb-1.5">
                           Suggested Technical Stack:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {rec.technicalStack.map((tech, idx) => (
-                            <span key={idx} className="px-2 py-0.5 rounded bg-[#1A2231] border border-[#344056] text-[11px] font-mono text-[#D1D5DB]">
+                            <span key={idx} className="px-2 py-0.5 rounded bg-[#101318] border border-[#232730] text-[11px] font-mono text-[#D1D5DB]">
                               {tech}
                             </span>
                           ))}
@@ -788,18 +788,18 @@ function AuditScannerContent() {
                       </div>
 
                       <div>
-                        <span className="text-[11px] font-mono uppercase text-[#94A3B8] block mb-1.5">
+                        <span className="text-[11px] font-mono uppercase text-[#6B7280] block mb-1.5">
                           Calculated Assumption Baseline:
                         </span>
-                        <p className="text-[11px] font-mono text-[#C2CCD9]">
+                        <p className="text-[11px] font-mono text-[#9CA3AF]">
                           {rec.assumptions}
                         </p>
                       </div>
                     </div>
 
                     {/* Action Handoff */}
-                    <div className="mt-5 pt-4 border-t border-[#2D384D] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                      <div className="text-xs font-mono text-[#C2CCD9]">
+                    <div className="mt-5 pt-4 border-t border-[#1E232E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                      <div className="text-xs font-mono text-[#9CA3AF]">
                         Matching Apex Service: <span className="text-white font-semibold">{rec.apexServiceName}</span>
                       </div>
 
@@ -830,7 +830,7 @@ function AuditScannerContent() {
           </div>
 
           {/* Consultation Lead Box */}
-          <div className="mt-12 p-8 bg-gradient-to-r from-[#20293A] via-[#1A2231] to-[#20293A] border border-cyan-500/30 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mt-12 p-8 bg-gradient-to-r from-[#14171D] via-[#101318] to-[#14171D] border border-cyan-500/30 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <span className="text-xs font-mono uppercase font-bold text-cyan-400 mb-1 block">
                 Direct Engineering Handoff
@@ -838,7 +838,7 @@ function AuditScannerContent() {
               <h3 className="text-2xl font-bold text-white">
                 Turn this diagnostic into deployed software.
               </h3>
-              <p className="text-xs sm:text-sm text-[#C2CCD9] mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#9CA3AF] mt-2 leading-relaxed">
                 Apex &amp; Core engineers build and deliver the exact integrations recommended in this
                 audit. Schedule a technical scope call to review root architecture and sprint timelines.
               </p>
@@ -871,10 +871,10 @@ function AuditScannerContent() {
 
 export default function AuditScannerPage() {
   return (
-    <div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => {}} />
       <main className="flex-1 pt-28 sm:pt-32 pb-16 md:pb-24">
-        <Suspense fallback={<div className="text-center py-20 text-xs font-mono text-[#C2CCD9]">Loading Audit Scanner...</div>}>
+        <Suspense fallback={<div className="text-center py-20 text-xs font-mono text-[#9CA3AF]">Loading Audit Scanner...</div>}>
           <AuditScannerContent />
         </Suspense>
       </main>

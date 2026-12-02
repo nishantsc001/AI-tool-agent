@@ -76,18 +76,18 @@ export default function EngineeringChatWidget() {
     <div className="fixed bottom-6 right-6 z-50 font-sans print:hidden">
       {/* Expanded Chat Drawer / Popover */}
       {isOpen && (
-        <div className="mb-3 w-[22rem] sm:w-[24rem] max-w-[calc(100vw-2rem)] bg-[#20293A] border border-[#344056] rounded-lg shadow-2xl overflow-hidden flex flex-col transition-all duration-200">
+        <div className="mb-3 w-[22rem] sm:w-[24rem] max-w-[calc(100vw-2rem)] bg-[#14171D] border border-[#232730] rounded-lg shadow-2xl overflow-hidden flex flex-col transition-all duration-200">
           {/* Header */}
-          <div className="bg-[#1A2231] p-4 border-b border-[#344056] flex items-center justify-between">
+          <div className="bg-[#101318] p-4 border-b border-[#232730] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="relative w-8 h-8 rounded bg-[#181C24] border border-[#344056] flex items-center justify-center">
+              <div className="relative w-8 h-8 rounded bg-[#181C24] border border-[#232730] flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo-icon.svg"
                   alt="Apex & Core"
                   className="w-5 h-5 object-contain"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#10B981] border-2 border-[#1A2231]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#10B981] border-2 border-[#101318]" />
               </div>
               <div>
                 <div className="text-xs font-bold text-[#F3F4F6] flex items-center gap-1.5">
@@ -103,7 +103,7 @@ export default function EngineeringChatWidget() {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="w-7 h-7 rounded text-[#C2CCD9] hover:text-white hover:bg-[#1C2028] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-7 h-7 rounded text-[#9CA3AF] hover:text-white hover:bg-[#1C2028] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close Chat"
             >
               <X className="w-4 h-4" />
@@ -120,7 +120,7 @@ export default function EngineeringChatWidget() {
                 <div className="text-sm font-bold text-[#F3F4F6]">
                   Inquiry Dispatched Directly to Engineers
                 </div>
-                <p className="text-xs text-[#C2CCD9] max-w-xs mx-auto leading-relaxed">
+                <p className="text-xs text-[#9CA3AF] max-w-xs mx-auto leading-relaxed">
                   Thank you. A systems architect has received your brief and will connect via{' '}
                   <span className="text-[#34D399] font-medium">{emailOrPhone}</span> shortly.
                 </p>
@@ -138,14 +138,14 @@ export default function EngineeringChatWidget() {
               <>
                 {/* Instant Real-Time Channels */}
                 <div>
-                  <div className="text-[10px] font-semibold text-[#94A3B8] uppercase tracking-wider mb-2">
+                  <div className="text-[10px] font-semibold text-[#6B7280] uppercase tracking-wider mb-2">
                     Direct Communication Line
                   </div>
                   <div>
                     {/* US Direct Hotline */}
                     <a
                       href={`tel:${BRAND_INFO.phone}`}
-                      className="p-2.5 bg-[#1A2231] border border-[#10B981]/30 hover:border-[#10B981]/70 rounded flex items-center gap-2 text-left transition-colors group cursor-pointer"
+                      className="p-2.5 bg-[#101318] border border-[#10B981]/30 hover:border-[#10B981]/70 rounded flex items-center gap-2 text-left transition-colors group cursor-pointer"
                     >
                       <div className="w-6 h-6 rounded bg-[#10B981]/10 flex items-center justify-center text-[#10B981] shrink-0">
                         <PhoneCall className="w-3.5 h-3.5" />
@@ -154,7 +154,7 @@ export default function EngineeringChatWidget() {
                         <div className="text-[11px] font-bold text-[#F3F4F6] group-hover:text-[#10B981] transition-colors">
                           Live AI Demo &amp; Book
                         </div>
-                        <div className="text-[9px] text-[#C2CCD9] truncate">
+                        <div className="text-[9px] text-[#9CA3AF] truncate">
                           {BRAND_INFO.phoneDisplay}
                         </div>
                       </div>
@@ -163,8 +163,8 @@ export default function EngineeringChatWidget() {
                 </div>
 
                 {/* Direct Message Dispatch Form */}
-                <form onSubmit={handleSubmit} className="space-y-3 pt-2 border-t border-[#2D384D]">
-                  <div className="text-[10px] font-semibold text-[#94A3B8] uppercase tracking-wider">
+                <form onSubmit={handleSubmit} className="space-y-3 pt-2 border-t border-[#1E232E]">
+                  <div className="text-[10px] font-semibold text-[#6B7280] uppercase tracking-wider">
                     Or Leave a Direct Engineering Brief
                   </div>
 
@@ -178,7 +178,7 @@ export default function EngineeringChatWidget() {
                         className={`text-[10px] px-2 py-1 rounded transition-colors cursor-pointer border ${
                           selectedTopic === topic
                             ? 'bg-[#1E293B] border-[#3B82F6] text-[#60A5FA]'
-                            : 'bg-[#1A2231] border-[#344056] text-[#C2CCD9] hover:text-white hover:border-[#384152]'
+                            : 'bg-[#101318] border-[#232730] text-[#9CA3AF] hover:text-white hover:border-[#384152]'
                         }`}
                       >
                         {topic}
@@ -193,7 +193,7 @@ export default function EngineeringChatWidget() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={selectedTopic ? `Details for ${selectedTopic}...` : 'How can our systems team assist your organization?'}
-                      className="w-full bg-[#1A2231] border border-[#344056] focus:border-[#3B82F6] rounded p-2 text-xs text-[#F3F4F6] placeholder-[#94A3B8] outline-none resize-none"
+                      className="w-full bg-[#101318] border border-[#232730] focus:border-[#3B82F6] rounded p-2 text-xs text-[#F3F4F6] placeholder-[#6B7280] outline-none resize-none"
                     />
                   </div>
 
@@ -205,7 +205,7 @@ export default function EngineeringChatWidget() {
                       value={emailOrPhone}
                       onChange={(e) => setEmailOrPhone(e.target.value)}
                       placeholder="Your Work Email or Phone Number *"
-                      className="w-full bg-[#1A2231] border border-[#344056] focus:border-[#3B82F6] rounded px-2.5 py-2 text-xs text-[#F3F4F6] placeholder-[#94A3B8] outline-none"
+                      className="w-full bg-[#101318] border border-[#232730] focus:border-[#3B82F6] rounded px-2.5 py-2 text-xs text-[#F3F4F6] placeholder-[#6B7280] outline-none"
                     />
                   </div>
 
@@ -228,14 +228,14 @@ export default function EngineeringChatWidget() {
             )}
 
             {/* Security Badge Footer */}
-            <div className="pt-2 border-t border-[#2D384D] flex items-center justify-between text-[10px] text-[#94A3B8]">
+            <div className="pt-2 border-t border-[#1E232E] flex items-center justify-between text-[10px] text-[#6B7280]">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 text-[#10B981]" />
                 <span>Encrypted &amp; Confidential</span>
               </span>
               <a
                 href="/contact"
-                className="hover:text-white text-[#C2CCD9] transition-colors"
+                className="hover:text-white text-[#9CA3AF] transition-colors"
               >
                 Full Intake Form →
               </a>
@@ -248,7 +248,7 @@ export default function EngineeringChatWidget() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#20293A] hover:bg-[#1A1F27] border border-[#344056] hover:border-[#3B82F6] shadow-xl text-white transition-all cursor-pointer"
+        className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#14171D] hover:bg-[#1A1F27] border border-[#232730] hover:border-[#3B82F6] shadow-xl text-white transition-all cursor-pointer"
         aria-label="Open Live Engineering Chat Desk"
       >
         <div className="relative flex items-center justify-center">
@@ -261,13 +261,13 @@ export default function EngineeringChatWidget() {
           <div className="text-xs font-semibold text-[#F3F4F6] flex items-center gap-1.5">
             <span>Engineering Desk</span>
           </div>
-          <div className="text-[10px] text-[#C2CCD9] leading-none">
+          <div className="text-[10px] text-[#9CA3AF] leading-none">
             Direct Chat &amp; Intake
           </div>
         </div>
 
         {/* Unread / Status badge */}
-        <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-[#1A2231] border border-[#344056] text-[#10B981]">
+        <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-[#101318] border border-[#232730] text-[#10B981]">
           LIVE
         </span>
       </button>

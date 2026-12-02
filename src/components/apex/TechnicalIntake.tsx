@@ -116,17 +116,17 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
   ];
 
   return (
-    <section id="contact" className="py-12 sm:py-16 md:py-20 border-b border-[#344056] bg-[#161D2A]">
+    <section id="contact" className="py-12 sm:py-16 md:py-20 border-b border-[#232730] bg-[#0D0F12]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl pb-8 sm:pb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#20293A] border border-[#344056] text-xs font-medium text-[#3B82F6] mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#3B82F6] mb-3">
             <span>Direct Project Inquiry</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6]">
             Start a conversation with an engineer.
           </h2>
-          <p className="mt-3 text-base text-[#C2CCD9] leading-relaxed">
+          <p className="mt-3 text-base text-[#9CA3AF] leading-relaxed">
             Whether you need a custom web platform, 24/7 AI voice receptionist, or unified CRM
             pipelines, we are ready to discuss your requirements and provide honest guidance.
           </p>
@@ -136,15 +136,15 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Form Column */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 bg-[#20293A] border border-[#344056] rounded-sm">
-              <div className="p-4 bg-[#1A2231] border-l-2 border-[#3B82F6] rounded mb-6 text-xs text-[#D1D5DB] leading-relaxed">
+            <div className="p-6 sm:p-8 bg-[#14171D] border border-[#232730] rounded-sm">
+              <div className="p-4 bg-[#101318] border-l-2 border-[#3B82F6] rounded mb-6 text-xs text-[#D1D5DB] leading-relaxed">
                 <span className="font-semibold text-[#F3F4F6]">Engineering-Led Team:</span> You will
                 speak directly with a systems engineer who understands architecture, workflows, and
                 APIs. Zero aggressive sales pitches.
               </div>
 
               {submittedRef ? (
-                <div className="p-6 bg-[#1A2231] border border-[#10B981]/40 rounded space-y-4">
+                <div className="p-6 bg-[#101318] border border-[#10B981]/40 rounded space-y-4">
                   <div className="flex items-center gap-2 text-[#34D399] text-xs font-semibold">
                     <CheckCircle2 className="w-5 h-5" />
                     <span>INQUIRY RECEIVED SUCCESSFULLY</span>
@@ -154,7 +154,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                     Reference Number: #{submittedRef}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#C2CCD9] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                     Thank you, <strong className="text-white">{fullName}</strong>. A systems engineer
                     has received your requirements and will reach out via{' '}
                     <strong className="text-white">{workEmail}</strong> within 1 business day.
@@ -179,7 +179,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1.5">
+                      <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1.5">
                         Your Full Name *
                       </label>
                       <input
@@ -188,12 +188,12 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Dr. Marcus Vance"
-                        className="w-full px-3.5 py-2.5 bg-[#1A2231] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-[#101318] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1.5">
+                      <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1.5">
                         Work Email Address *
                       </label>
                       <input
@@ -202,14 +202,14 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                         value={workEmail}
                         onChange={(e) => setWorkEmail(e.target.value)}
                         placeholder="m.vance@dentalgroup.com"
-                        className="w-full px-3.5 py-2.5 bg-[#1A2231] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-[#101318] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1.5">
+                      <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1.5">
                         Company or Practice Name
                       </label>
                       <input
@@ -217,18 +217,18 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Apex Specialty Dental"
-                        className="w-full px-3.5 py-2.5 bg-[#1A2231] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-[#101318] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1.5">
+                      <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1.5">
                         Primary Service of Interest
                       </label>
                       <select
                         value={serviceOfInterest}
                         onChange={(e) => setServiceOfInterest(e.target.value)}
-                        className="w-full px-3 py-2.5 bg-[#1A2231] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
+                        className="w-full px-3 py-2.5 bg-[#101318] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors"
                       >
                         <option value="24/7 Autonomous Voice Telephony">24/7 Autonomous Voice Telephony</option>
                         <option value="Modern Web Platforms & Cloud Architecture">Modern Web Platforms &amp; Cloud Architecture</option>
@@ -240,7 +240,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#C2CCD9] uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1.5">
                       Tell Us About Your Project or Operational Bottleneck
                     </label>
                     <textarea
@@ -248,7 +248,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                       value={projectNotes}
                       onChange={(e) => setProjectNotes(e.target.value)}
                       placeholder="Share your current tools, approximate monthly lead or call volume, and what you would like to automate or build."
-                      className="w-full px-3.5 py-2.5 bg-[#1A2231] border border-[#344056] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors resize-none"
+                      className="w-full px-3.5 py-2.5 bg-[#101318] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
@@ -263,7 +263,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <div className="flex items-center justify-between text-xs text-[#94A3B8] pt-2">
+                  <div className="flex items-center justify-between text-xs text-[#6B7280] pt-2">
                     <span className="flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-[#10B981]" />
                       <span>Confidential &amp; Encrypted</span>
@@ -278,14 +278,14 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
           {/* Right Direct Communication Channels & Advisory Desk Image */}
           <div className="lg:col-span-5 space-y-4">
             {/* Visual Engineering Advisory Consultation Banner */}
-            <div className="relative rounded overflow-hidden border border-[#344056] h-48 bg-[#1A2231]">
+            <div className="relative rounded overflow-hidden border border-[#232730] h-48 bg-[#101318]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
                 alt="Engineering Advisory Consultation"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#20293A] via-[#20293A]/50 to-transparent p-4 flex flex-col justify-end">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-[#14171D]/50 to-transparent p-4 flex flex-col justify-end">
                 <span className="text-[11px] font-semibold text-[#34D399] uppercase">Direct Technical Desk</span>
                 <div className="text-sm font-bold text-white mt-0.5">
                   Senior Architects on Every Intake
@@ -294,7 +294,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
             </div>
 
             {/* Phone Call Card */}
-            <div className="p-5 bg-[#20293A] border border-[#10B981]/30 rounded-sm">
+            <div className="p-5 bg-[#14171D] border border-[#10B981]/30 rounded-sm">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded bg-[#10B981]/10 border border-[#10B981]/30 flex items-center justify-center text-[#10B981]">
@@ -319,22 +319,22 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                   Call Demo
                 </a>
               </div>
-              <p className="mt-2.5 text-xs text-[#C2CCD9] leading-relaxed">
+              <p className="mt-2.5 text-xs text-[#9CA3AF] leading-relaxed">
                 Call anytime to test our live AI voice receptionist, ask about working hours or
                 services, and book an appointment directly over the phone.
               </p>
             </div>
 
             {/* Social Media Channels Card */}
-            <div className="p-5 bg-[#20293A] border border-[#344056] rounded-sm">
-              <div className="text-xs text-[#C2CCD9] mb-3">Official Social Channels</div>
+            <div className="p-5 bg-[#14171D] border border-[#232730] rounded-sm">
+              <div className="text-xs text-[#9CA3AF] mb-3">Official Social Channels</div>
               <SocialLinks variant="pills" />
             </div>
           </div>
         </div>
 
         {/* Physical Engineering Headquarters & Client Delivery */}
-        <div className="mt-16 pt-12 border-t border-[#344056]">
+        <div className="mt-16 pt-12 border-t border-[#232730]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-xs font-semibold text-[#3B82F6] uppercase tracking-wider mb-1">
@@ -344,7 +344,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                 Location &amp; Global Client Delivery
               </h3>
             </div>
-            <p className="text-xs text-[#C2CCD9] max-w-md">
+            <p className="text-xs text-[#9CA3AF] max-w-md">
               Headquartered in DLF Phase-3, Gurgaon, Haryana, our systems group builds and manages production
               digital infrastructure for clients across India, North America, and Europe.
             </p>
@@ -354,18 +354,18 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
             {officesWithImages.map((office) => (
               <div
                 key={office.city}
-                className="bg-[#20293A] border border-[#344056] rounded-sm overflow-hidden flex flex-col justify-between hover:border-[#384152] transition-colors"
+                className="bg-[#14171D] border border-[#232730] rounded-sm overflow-hidden flex flex-col justify-between hover:border-[#384152] transition-colors"
               >
-                <div className="relative h-44 w-full bg-[#1A2231] overflow-hidden">
+                <div className="relative h-44 w-full bg-[#101318] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={office.imageUrl}
                     alt={`${office.city} Office`}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#20293A] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent" />
                   <div className="absolute top-3 left-3">
-                    <span className="px-2 py-0.5 rounded bg-[#161D2A]/85 backdrop-blur-md border border-[#344056] text-[10px] font-semibold text-[#34D399]">
+                    <span className="px-2 py-0.5 rounded bg-[#0D0F12]/85 backdrop-blur-md border border-[#232730] text-[10px] font-semibold text-[#34D399]">
                       {office.tag}
                     </span>
                   </div>
@@ -378,7 +378,7 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
                   <div className="text-xs text-[#D1D5DB] mt-1">
                     {office.address}
                   </div>
-                  <div className="text-[11px] text-[#94A3B8] mt-0.5">
+                  <div className="text-[11px] text-[#6B7280] mt-0.5">
                     {office.region}
                   </div>
                 </div>

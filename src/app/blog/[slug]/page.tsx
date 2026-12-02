@@ -39,7 +39,7 @@ export default async function BlogArticleDetailPage({ params }: PageProps) {
   }
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#161D2A] text-white p-12">Loading article...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0D0F12] text-white p-12">Loading article...</div>}>
       <BlogArticleClient article={article} />
     </Suspense>
   );

@@ -333,7 +333,7 @@ export default function TaskAgentsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#161D2A] text-foreground flex flex-col selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#0D0F12] text-foreground flex flex-col selection:bg-blue-600 selection:text-white">
       {/* Top App Header with Navigation Tabs */}
       <TaskAgentsHeader
         stats={stats}
@@ -379,7 +379,7 @@ export default function TaskAgentsPage() {
         {activeTab === 'board' && (
           <div className="space-y-6">
             {/* Quick Hero Banner */}
-            <div className="p-4 rounded-xl border border-[#344056] bg-gradient-to-r from-[#20293A] via-[#161B24] to-[#1A2231] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-4 rounded-xl border border-[#232730] bg-gradient-to-r from-[#14171D] via-[#161B24] to-[#101318] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
                   <Activity className="w-4 h-4 text-blue-400" />

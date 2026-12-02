@@ -18,7 +18,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const resolvedParams = await params;
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#161D2A] text-[#F3F4F6] p-8">Loading service details...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] p-8">Loading service details...</div>}>
       <ServiceDetailClient slug={resolvedParams.slug} />
     </Suspense>
   );
