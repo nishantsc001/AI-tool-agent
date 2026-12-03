@@ -23,7 +23,7 @@ const GREETING_DISMISS_KEY = 'apex_greeting_dismissed_v1';
  */
 export default function ApexAssistant() {
   const pathname = usePathname();
-  const isLightSurface = Boolean(pathname?.startsWith('/ai-receptionist'));
+  const isLightSurface = !pathname?.startsWith('/shorts-studio');
 
   const [isOpen, setIsOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);

@@ -275,7 +275,7 @@ export function useFloatingPosition({
   useEffect(() => {
     let settleTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const handleUpdate = () => {
+    const handleScroll = () => {
       if (paused) return;
       if (settleTimer) clearTimeout(settleTimer);
       settleTimer = setTimeout(() => {
@@ -283,11 +283,15 @@ export function useFloatingPosition({
       }, 140);
     };
 
-    window.addEventListener('scroll', handleUpdate, { passive: true });
-    window.addEventListener('resize', handleUpdate, { passive: true });
+    const handleResize = () => {
+      computeContextualPlacement();
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleUpdate);
-      window.removeEventListener('resize', handleUpdate);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
       if (settleTimer) clearTimeout(settleTimer);
     };
   }, [paused, computeContextualPlacement]);

@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0D0F12;
-  --foreground: #F3F4F6;
-  --surface: #14171D;
-  --surface-subtle: #101318;
-  --surface-hover: #1A1E26;
-  --border-hairline: #232730;
-  --border-strong: #333945;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --surface-hover: #E2E8F0;
+  --border-hairline: #E2E8F0;
+  --border-strong: #CBD5E1;
   --accent-cobalt: #2563EB;
   --accent-emerald: #059669;
   --font-sans: -apple-system, BlinkMacSystemFont, "Geist Sans", "Inter", "Segoe UI", Roboto, sans-serif;
@@ -17,7 +17,7 @@
 html {
   background-color: var(--background);
   color: var(--foreground);
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -33,7 +33,7 @@ body {
   selection-color: #ffffff;
 }
 
-/* Institutional hairline borders and surfaces */
+/* Institutional hairline borders and bright frosted surfaces */
 .border-hairline {
   border: 1px solid var(--border-hairline);
 }
@@ -55,19 +55,19 @@ body {
 }
 
 .bg-canvas {
-  background-color: #0D0F12;
+  background-color: #F8FAFC;
 }
 
 .bg-surface {
-  background-color: #14171D;
+  background-color: #FFFFFF;
 }
 
 .bg-surface-subtle {
-  background-color: #101318;
+  background-color: #F1F5F9;
 }
 
 .bg-surface-hover:hover {
-  background-color: #1A1E26;
+  background-color: #E2E8F0;
 }
 
 /* Monospace font utility */
@@ -76,26 +76,27 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Institutional button styles */
+/* Institutional button styles calibrated for bright daylight contrast */
 .btn-institutional-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #F3F4F6;
-  color: #0D0F12;
-  font-weight: 500;
+  background-color: #059669;
+  color: #FFFFFF;
+  font-weight: 600;
   font-size: 0.875rem;
   padding: 0.625rem 1.25rem;
-  border: 1px solid #F3F4F6;
-  border-radius: 2px;
-  transition: all 120ms ease;
+  border: 1px solid #059669;
+  border-radius: 6px;
+  transition: all 140ms ease;
+  box-shadow: 0 4px 14px -3px rgba(5, 150, 105, 0.35);
 }
 .btn-institutional-primary:hover {
-  background-color: #FFFFFF;
-  border-color: #FFFFFF;
-  color: #000000;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  background-color: #047857;
+  border-color: #047857;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px -3px rgba(5, 150, 105, 0.45);
 }
 
 .btn-institutional-secondary {
@@ -103,19 +104,19 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: transparent;
-  color: #E5E7EB;
-  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #0F172A;
+  font-weight: 600;
   font-size: 0.875rem;
   padding: 0.625rem 1.25rem;
-  border: 1px solid #232730;
-  border-radius: 2px;
-  transition: all 120ms ease;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  transition: all 140ms ease;
 }
 .btn-institutional-secondary:hover {
-  background-color: #14171D;
-  border-color: #3B4252;
-  color: #FFFFFF;
+  background-color: #FFFFFF;
+  border-color: #94A3B8;
+  color: #0F172A;
 }
 
 .btn-institutional-cobalt {
@@ -125,12 +126,12 @@ body {
   gap: 0.5rem;
   background-color: #2563EB;
   color: #FFFFFF;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.875rem;
   padding: 0.625rem 1.25rem;
   border: 1px solid #2563EB;
-  border-radius: 2px;
-  transition: all 120ms ease;
+  border-radius: 6px;
+  transition: all 140ms ease;
 }
 .btn-institutional-cobalt:hover {
   background-color: #1D4ED8;
@@ -147,38 +148,38 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.2rem 0.55rem;
-  border-radius: 2px;
-  background-color: #12151B;
-  border: 1px solid #232730;
-  color: #9CA3AF;
+  border-radius: 4px;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #475569;
 }
 
 .tech-tag-active {
-  background-color: rgba(5, 150, 105, 0.08);
-  border-color: rgba(5, 150, 105, 0.35);
-  color: #34D399;
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #047857;
 }
 
 .tech-tag-cobalt {
-  background-color: rgba(37, 99, 235, 0.08);
-  border-color: rgba(37, 99, 235, 0.35);
-  color: #60A5FA;
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1D4ED8;
 }
 
-/* Understated custom scrollbars */
+/* Clean custom scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0F12;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232730;
-  border-radius: 1px;
+  background: #CBD5E1;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background: #94A3B8;
 }
 
 /* Announcement Bar Infinite Marquee & Animated Gradient */
@@ -219,7 +220,7 @@ body {
   animation: vibrantGradientFlow 12s ease infinite;
 }
 
-/* APEX Intelligent Floating Assistant Subtle Motion */
+/* APEX Assistant & Ambient Background AI Graphics Motion */
 @keyframes apexGentleFloat {
   0%, 100% {
     transform: translateY(0px);
@@ -292,6 +293,33 @@ body {
   }
 }
 
+@keyframes apexSvgFlow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes apexBarPulse {
+  0%, 100% {
+    transform: scaleY(0.75);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes apexDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .apex-float {
     animation: apexGentleFloat 4.6s ease-in-out infinite;
@@ -316,5 +344,15 @@ body {
   }
   .apex-slow-glitch {
     animation: apexSlowGlitch 8.5s ease-in-out infinite;
+  }
+  .apex-svg-flow {
+    animation: apexSvgFlow 3.4s linear infinite;
+  }
+  .apex-bar-pulse {
+    transform-origin: bottom;
+    animation: apexBarPulse 2.8s ease-in-out infinite;
+  }
+  .apex-drift-slow {
+    animation: apexDriftSlow 9s ease-in-out infinite;
   }
 }

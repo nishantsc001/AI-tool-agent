@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import ApexAssistant from "@/components/apex/ApexAssistant";
+import AmbientAiBackdrop from "@/components/apex/AmbientAiBackdrop";
 import DemoAccessProvider from "@/components/apex/DemoAccessProvider";
 import "./globals.css";
 
@@ -74,16 +75,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] antialiased selection:bg-[#2563EB] selection:text-white">
+      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#2563EB] selection:text-white relative">
         <DemoAccessProvider>
-          {children}
+          <AmbientAiBackdrop />
+          <div className="relative z-10 min-h-screen flex flex-col">
+            {children}
+          </div>
           <Suspense fallback={null}>
             <ApexAssistant />
           </Suspense>

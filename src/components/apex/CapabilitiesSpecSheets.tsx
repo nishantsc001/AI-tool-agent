@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { SERVICES, ServiceItem } from '@/data/apexData';
-import { ArrowRight, CheckCircle2, Globe, PhoneCall, Database, TrendingUp, ExternalLink } from 'lucide-react';
+import { SERVICES } from '@/data/apexData';
+import { ArrowRight, CheckCircle2, Globe, PhoneCall, Database, TrendingUp } from 'lucide-react';
 
 interface CapabilitiesProps {
   onSelectService: (serviceTitle: string) => void;
@@ -13,28 +13,28 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
   const getIcon = (id: string) => {
     switch (id) {
       case 'web-platforms':
-        return <Globe className="w-5 h-5 text-[#3B82F6]" />;
+        return <Globe className="w-5 h-5 text-[#2563EB]" />;
       case 'voice-telephony':
-        return <PhoneCall className="w-5 h-5 text-[#10B981]" />;
+        return <PhoneCall className="w-5 h-5 text-[#059669]" />;
       case 'crm-database':
-        return <Database className="w-5 h-5 text-[#8B5CF6]" />;
+        return <Database className="w-5 h-5 text-[#7C3AED]" />;
       default:
-        return <TrendingUp className="w-5 h-5 text-[#F59E0B]" />;
+        return <TrendingUp className="w-5 h-5 text-[#D97706]" />;
     }
   };
 
   return (
-    <section id="services" className="py-12 sm:py-16 md:py-20 border-b border-[#232730] bg-[#0D0F12]">
+    <section id="services" className="py-12 sm:py-16 md:py-20 border-b border-slate-200/80 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl pb-8 sm:pb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14171D] border border-[#232730] text-xs font-medium text-[#60A5FA] mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-[#2563EB] mb-3">
             <span>Core Engineering Services</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6]">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
             Architected for reliability, speed, and real business impact.
           </h2>
-          <p className="mt-3 text-base text-[#9CA3AF] leading-relaxed">
+          <p className="mt-3 text-base text-[#475569] leading-relaxed">
             We don’t build throwaway prototypes or lock you into proprietary black boxes. Every
             system is engineered on modern open stacks with clean documentation and complete code
             handover.
@@ -46,52 +46,47 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
           {SERVICES.map((service) => (
             <div
               key={service.id}
-              className="bg-[#14171D] border border-[#232730] rounded-sm overflow-hidden flex flex-col justify-between hover:border-[#384152] transition-colors group"
+              className="bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-blue-300 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.06)] transition-all group"
             >
               <div>
-                {/* Real Photography Banner for each Service */}
-                <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#101318]">
+                <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={service.imageUrl}
                     alt={service.imageAlt}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14171D] via-[#14171D]/40 to-transparent" />
-                  
-                  {/* Category Pill on Image */}
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#0D0F12]/80 backdrop-blur-md border border-[#232730] text-xs font-medium text-[#F3F4F6]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/25 to-transparent" />
+
+                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md border border-slate-200 text-xs font-semibold text-[#0F172A] shadow-2xs">
                     {getIcon(service.id)}
                     <span>{service.category}</span>
                   </div>
                 </div>
 
-                {/* Content Area */}
                 <div className="p-6 sm:p-7">
-                  <h3 className="text-xl font-bold text-[#F3F4F6]">
+                  <h3 className="text-xl font-bold text-[#0F172A]">
                     {service.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                  <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
                     {service.description}
                   </p>
 
-                  {/* Bullet Benefits */}
                   <div className="mt-5 space-y-2">
                     {service.benefits.map((benefit, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-[#D1D5DB]">
-                        <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-[#334155]">
+                        <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                         <span>{benefit}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Technology Tags */}
-                  <div className="mt-5 pt-4 border-t border-[#1E232E] flex flex-wrap gap-1.5">
+                  <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
                     {service.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 bg-[#101318] border border-[#232730] text-[11px] text-[#9CA3AF] rounded"
+                        className="px-2.5 py-0.5 bg-slate-100 border border-slate-200 text-[11px] font-medium text-[#475569] rounded-md"
                       >
                         {tech}
                       </span>
@@ -100,24 +95,23 @@ export default function CapabilitiesSpecSheets({ onSelectService }: Capabilities
                 </div>
               </div>
 
-              {/* Card Footer / Action */}
-              <div className="p-6 sm:px-7 sm:pb-7 pt-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[#1E232E]/60 mt-4">
-                <div className="text-xs text-[#34D399] font-medium">
+              <div className="p-6 sm:px-7 sm:pb-7 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-slate-100 mt-2">
+                <div className="text-xs text-[#059669] font-semibold">
                   {service.typicalOutcome}
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 shrink-0">
                   <Link
                     href={`/services/${service.id}`}
-                    className="text-xs font-medium text-[#9CA3AF] hover:text-white transition-colors"
+                    className="text-xs font-medium text-[#64748B] hover:text-[#0F172A] transition-colors"
                   >
                     View Specs
                   </Link>
-                  <span className="text-[#333945]">•</span>
+                  <span className="text-slate-300">•</span>
                   <button
                     type="button"
                     onClick={() => onSelectService(service.title)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F4F6] hover:text-[#3B82F6] transition-colors cursor-pointer group-hover:translate-x-0.5"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors cursor-pointer group-hover:translate-x-0.5"
                   >
                     <span>Inquire Now</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -24,7 +24,7 @@ interface PricingSectionProps {
  * the customer provides their Name, valid Email ID, and optional Company Name.
  */
 export default function PricingSection({
-  variant = 'dark',
+  variant = 'light',
   onSelectPlan,
   sourceTag,
 }: PricingSectionProps) {

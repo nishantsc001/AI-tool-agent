@@ -16,12 +16,12 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-transparent text-[#0F172A] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       <Navbar onOpenConsultationModal={() => handleOpenModal('Pricing & Package Review')} />
 
       <main className="flex-1 pt-[84px] sm:pt-24 flex flex-col justify-center">
         <PricingSection
-          variant="dark"
+          variant="light"
           sourceTag="pricing-page-gate"
           onSelectPlan={(plan) => handleOpenModal(plan)}
         />

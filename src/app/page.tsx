@@ -60,32 +60,32 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0F12] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-transparent text-[#0F172A] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white">
       {/* Navigation Header with Logo */}
       <Navbar onOpenConsultationModal={() => handleOpenModal()} />
 
       <main className="flex-1">
-        {/* Hero Section with Architectural Banner Image */}
+        {/* Hero Section with Bright Frosted Showcase */}
         <Hero
           onOpenConsultationModal={() => handleOpenModal()}
           onScrollToServices={handleScrollToServices}
           onScrollToProcess={handleScrollToProcess}
         />
 
-        {/* Core Services Section with Real Photographic Cards */}
+        {/* Core Services Section */}
         <CapabilitiesSpecSheets onSelectService={handleSelectService} />
 
-        {/* Our Engineering Process with Team Collaboration Photo */}
+        {/* Our Engineering Process */}
         <DiagnosticProtocol onOpenConsultationModal={() => handleOpenModal('Engineering Process & Scope Review')} />
 
-        {/* Real-World Case Studies with Photography & Verified Outcomes */}
+        {/* Real-World Case Studies */}
         <CaseHistories onOpenConsultationModal={() => handleOpenModal('Case Study Technical Review')} />
 
         {/* Interactive Project & ROI Estimator */}
         <FeasibilityDiagnostic onSelectConfiguration={handleEstimatorSelect} />
 
         {/* Gated Package Pricing Matrix */}
-        <PricingSection variant="dark" onSelectPlan={(plan) => handleOpenModal(plan)} />
+        <PricingSection variant="light" onSelectPlan={(plan) => handleOpenModal(plan)} />
 
         {/* Direct Contact & Project Consultation Section */}
         <TechnicalIntake initialConfig={contactConfig} />

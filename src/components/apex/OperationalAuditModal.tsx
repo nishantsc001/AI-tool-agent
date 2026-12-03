@@ -76,26 +76,26 @@ export default function OperationalAuditModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-xl bg-[#0D0F12] border border-[#232730] shadow-2xl p-6 sm:p-8 z-10 font-sans rounded-sm">
+      <div className="relative w-full max-w-xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 z-10 font-sans rounded-2xl text-[#0F172A]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#232730]">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded bg-[#14171D] border border-[#232730] p-1">
+            <div className="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 p-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo-icon.svg" alt="Apex & Core Logo" className="w-full h-full object-contain" />
             </div>
-            <span className="text-sm font-bold text-[#F3F4F6]">
+            <span className="text-sm font-bold text-[#0F172A]">
               Schedule a Technical Consultation
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 border border-[#232730] text-[#9CA3AF] hover:text-[#F3F4F6] rounded transition-colors"
+            className="p-1.5 border border-slate-200 text-slate-500 hover:text-slate-900 rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -103,18 +103,18 @@ export default function OperationalAuditModal({
 
         {isConfirmed ? (
           <div className="py-6 space-y-4">
-            <div className="flex items-center gap-2 text-[#34D399] text-sm font-semibold">
+            <div className="flex items-center gap-2 text-[#059669] text-sm font-semibold">
               <CheckCircle2 className="w-5 h-5" />
               <span>CONSULTATION SCHEDULED SUCCESSFULLY</span>
             </div>
 
-            <h3 className="text-xl font-bold text-[#F3F4F6]">
+            <h3 className="text-xl font-bold text-[#0F172A]">
               Meeting Confirmed for {preferredWindow}
             </h3>
 
-            <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
               A calendar invitation and Google Meet link have been sent to{' '}
-              <strong className="text-white">{workEmail || 'your email'}</strong>. You will speak
+              <strong className="text-[#0F172A]">{workEmail || 'your email'}</strong>. You will speak
               directly with a senior systems engineer.
             </p>
 
@@ -122,7 +122,7 @@ export default function OperationalAuditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="btn-institutional-primary text-xs px-5 py-2"
+                className="btn-institutional-primary text-xs px-5 py-2 cursor-pointer"
               >
                 Done
               </button>
@@ -130,13 +130,13 @@ export default function OperationalAuditModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div className="p-3 bg-[#14171D] border-l-2 border-[#3B82F6] rounded text-xs text-[#9CA3AF]">
+            <div className="p-3 bg-blue-50/70 border-l-2 border-[#2563EB] rounded text-xs text-[#475569]">
               Direct 30-minute session with a systems engineer. No sales pitch, just honest technical review.
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#475569] uppercase mb-1">
                   Full Name *
                 </label>
                 <input
@@ -145,12 +145,12 @@ export default function OperationalAuditModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Elena Rostova"
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs text-[#0F172A] rounded-lg focus:bg-white focus:border-[#2563EB] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#475569] uppercase mb-1">
                   Work Email *
                 </label>
                 <input
@@ -159,14 +159,14 @@ export default function OperationalAuditModal({
                   value={workEmail}
                   onChange={(e) => setWorkEmail(e.target.value)}
                   placeholder="e.rostova@sunpeak.com"
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs text-[#0F172A] rounded-lg focus:bg-white focus:border-[#2563EB] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#475569] uppercase mb-1">
                   Company Name
                 </label>
                 <input
@@ -174,18 +174,18 @@ export default function OperationalAuditModal({
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="SunPeak Infrastructure"
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs text-[#0F172A] rounded-lg focus:bg-white focus:border-[#2563EB] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+                <label className="block text-xs font-semibold text-[#475569] uppercase mb-1">
                   Primary Discussion Area
                 </label>
                 <select
                   value={targetFocus}
                   onChange={(e) => setTargetFocus(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs text-[#0F172A] rounded-lg focus:bg-white focus:border-[#2563EB] focus:outline-none"
                 >
                   <option value="24/7 Autonomous Voice Telephony">24/7 Autonomous Voice Telephony</option>
                   <option value="Modern Web Platforms & Cloud Architecture">Modern Web Platforms &amp; Cloud</option>
@@ -197,13 +197,13 @@ export default function OperationalAuditModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#9CA3AF] uppercase mb-1">
+              <label className="block text-xs font-semibold text-[#475569] uppercase mb-1">
                 Preferred Time Window
               </label>
               <select
                 value={preferredWindow}
                 onChange={(e) => setPreferredWindow(e.target.value)}
-                className="w-full px-3 py-2 bg-[#14171D] border border-[#232730] text-xs text-[#F3F4F6] rounded focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs text-[#0F172A] rounded-lg focus:bg-white focus:border-[#2563EB] focus:outline-none"
               >
                 <option value="Tomorrow, 10:00 AM PST">Tomorrow, 10:00 AM PST</option>
                 <option value="Tomorrow, 02:00 PM PST">Tomorrow, 02:00 PM PST</option>
@@ -217,7 +217,7 @@ export default function OperationalAuditModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full btn-institutional-primary text-xs py-2.5"
+                className="w-full btn-institutional-primary text-xs py-2.5 cursor-pointer"
               >
                 <span>
                   {isSubmitting ? 'Confirming Window...' : 'Schedule Technical Consultation'}
@@ -226,15 +226,15 @@ export default function OperationalAuditModal({
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B7280]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B]">
               <span className="flex items-center gap-1">
-                <Lock className="w-3 h-3 text-[#10B981]" />
+                <Lock className="w-3 h-3 text-[#059669]" />
                 <span>NDA &amp; Confidentiality Protected</span>
               </span>
               {isUnlocked ? (
                 <a
                   href={`tel:${BRAND_INFO.phone}`}
-                  className="text-[#10B981] hover:underline font-medium"
+                  className="text-[#059669] hover:underline font-medium"
                 >
                   Call Live AI Demo &amp; Book 24/7: {BRAND_INFO.phoneDisplay}
                 </a>
@@ -245,7 +245,7 @@ export default function OperationalAuditModal({
                     onClose();
                     openDemoModal('consultation-modal-footer');
                   }}
-                  className="text-[#10B981] hover:underline font-medium cursor-pointer"
+                  className="text-[#059669] hover:underline font-medium cursor-pointer"
                 >
                   Unlock 24/7 Live AI Demo Line →
                 </button>

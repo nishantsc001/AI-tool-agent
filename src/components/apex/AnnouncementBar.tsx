@@ -67,45 +67,45 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
     {
       id: 'lead-growth',
       badge: 'UP TO +30% LEADS',
-      badgeClass: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25',
+      badgeClass: 'text-emerald-700 bg-emerald-50 border-emerald-200',
       icon: TrendingUp,
-      iconColor: 'text-emerald-400',
+      iconColor: 'text-emerald-600',
       text: 'Up to 30% more qualified patient & client leads captured with automated response architecture',
       cta: 'View System',
     },
     {
       id: 'voice-agents',
       badge: 'LIVE AI DEMO',
-      badgeClass: 'text-blue-400 bg-blue-500/10 border-blue-500/25',
+      badgeClass: 'text-blue-700 bg-blue-50 border-blue-200',
       icon: PhoneCall,
-      iconColor: 'text-blue-400',
+      iconColor: 'text-blue-600',
       text: 'Test our 24/7 AI Voice Receptionist live — unlock instant demo call access & live appointment booking',
       cta: 'Unlock AI Demo',
     },
     {
       id: 'web-conversion',
       badge: 'HIGH-CONVERTING WEB',
-      badgeClass: 'text-amber-400 bg-amber-500/10 border-amber-500/25',
+      badgeClass: 'text-amber-700 bg-amber-50 border-amber-200',
       icon: Globe,
-      iconColor: 'text-amber-400',
+      iconColor: 'text-amber-600',
       text: 'How engineered headless architecture & sub-second page speeds lift visitor conversion rates by 2.4x',
       cta: 'Case Study',
     },
     {
       id: 'daily-protocol',
       badge: 'SPECIAL PROTOCOL',
-      badgeClass: 'text-purple-400 bg-purple-500/10 border-purple-500/25',
+      badgeClass: 'text-violet-700 bg-violet-50 border-violet-200',
       icon: Zap,
-      iconColor: 'text-purple-400',
+      iconColor: 'text-violet-600',
       text: currentOffer,
       cta: 'Claim Offer',
     },
     {
       id: 'ad-attribution',
       badge: 'CAPI & ADS ATTRIBUTION',
-      badgeClass: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/25',
+      badgeClass: 'text-cyan-700 bg-cyan-50 border-cyan-200',
       icon: ShieldCheck,
-      iconColor: 'text-cyan-400',
+      iconColor: 'text-cyan-600',
       text: 'Closed-loop Meta CAPI & database sync drops customer acquisition CPA by up to 44%',
       cta: 'Explore Setup',
     },
@@ -116,11 +116,11 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
       role="banner"
       aria-label="Institutional Technical & Daily Announcements"
       onClick={handleClickBar}
-      className="relative w-full h-[28px] sm:h-[30px] bg-[#07090D] text-zinc-300 overflow-hidden border-b border-[#1E232E] cursor-pointer select-none transition-colors duration-200 pause-on-hover hover:bg-[#0B0E14] group"
+      className="relative w-full h-[28px] sm:h-[30px] bg-gradient-to-r from-[#EFF6FF] via-[#ECFDF5] to-[#F5F3FF] text-slate-700 overflow-hidden border-b border-slate-200/80 cursor-pointer select-none transition-colors duration-200 pause-on-hover group"
     >
       {/* Edge gradient fade masks for seamless horizontal flow */}
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#07090D] via-[#07090D]/80 to-transparent z-10" />
-      <div className="pointer-events-none absolute right-7 sm:right-10 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#07090D] via-[#07090D]/80 to-transparent z-10" />
+      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#EFF6FF] via-[#EFF6FF]/80 to-transparent z-10" />
+      <div className="pointer-events-none absolute right-7 sm:right-10 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#F5F3FF] via-[#F5F3FF]/80 to-transparent z-10" />
 
       {/* Scrolling Track (2 identical sets for seamless continuous marquee loop) */}
       <div
@@ -138,7 +138,7 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
               >
                 {/* Monospaced Technical Micro-Badge */}
                 <span
-                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] font-mono text-[9.5px] font-semibold tracking-wider uppercase border ${item.badgeClass}`}
+                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] font-mono text-[9.5px] font-semibold tracking-wider uppercase border ${item.badgeClass}`}
                 >
                   <Icon className="w-2.5 h-2.5 shrink-0" />
                   <span>{item.badge}</span>
@@ -147,19 +147,19 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
                 {/* Announcement Headline / Stat */}
                 <span
                   suppressHydrationWarning
-                  className="text-[11px] sm:text-[11.5px] font-medium text-zinc-200 tracking-tight whitespace-nowrap group-hover:text-white transition-colors"
+                  className="text-[11px] sm:text-[11.5px] font-medium text-slate-700 tracking-tight whitespace-nowrap group-hover:text-slate-950 transition-colors"
                 >
                   {item.text}
                 </span>
 
                 {/* Micro Action Pill */}
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[2px] bg-[#141820] hover:bg-[#1F2736] text-[10px] font-mono text-zinc-300 hover:text-white border border-[#232730] transition-colors whitespace-nowrap ml-1">
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[3px] bg-white hover:bg-slate-50 text-[10px] font-mono text-slate-700 border border-slate-200 transition-colors whitespace-nowrap ml-1">
                   <span>{item.cta}</span>
-                  <ArrowRight className="w-2.5 h-2.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-2.5 h-2.5 text-slate-500 group-hover:translate-x-0.5 transition-transform" />
                 </span>
 
                 {/* Geometric Hairline Separator */}
-                <span className="text-[#3A4252] text-[10px] font-serif px-2 opacity-70">
+                <span className="text-slate-400 text-[10px] font-serif px-2 opacity-70">
                   ✦
                 </span>
               </div>
@@ -178,7 +178,7 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
               >
                 {/* Monospaced Technical Micro-Badge */}
                 <span
-                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] font-mono text-[9.5px] font-semibold tracking-wider uppercase border ${item.badgeClass}`}
+                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] font-mono text-[9.5px] font-semibold tracking-wider uppercase border ${item.badgeClass}`}
                 >
                   <Icon className="w-2.5 h-2.5 shrink-0" />
                   <span>{item.badge}</span>
@@ -187,19 +187,19 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
                 {/* Announcement Headline / Stat */}
                 <span
                   suppressHydrationWarning
-                  className="text-[11px] sm:text-[11.5px] font-medium text-zinc-200 tracking-tight whitespace-nowrap group-hover:text-white transition-colors"
+                  className="text-[11px] sm:text-[11.5px] font-medium text-slate-700 tracking-tight whitespace-nowrap group-hover:text-slate-950 transition-colors"
                 >
                   {item.text}
                 </span>
 
                 {/* Micro Action Pill */}
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[2px] bg-[#141820] hover:bg-[#1F2736] text-[10px] font-mono text-zinc-300 hover:text-white border border-[#232730] transition-colors whitespace-nowrap ml-1">
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-[3px] bg-white hover:bg-slate-50 text-[10px] font-mono text-slate-700 border border-slate-200 transition-colors whitespace-nowrap ml-1">
                   <span>{item.cta}</span>
-                  <ArrowRight className="w-2.5 h-2.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-2.5 h-2.5 text-slate-500 group-hover:translate-x-0.5 transition-transform" />
                 </span>
 
                 {/* Geometric Hairline Separator */}
-                <span className="text-[#3A4252] text-[10px] font-serif px-2 opacity-70">
+                <span className="text-slate-400 text-[10px] font-serif px-2 opacity-70">
                   ✦
                 </span>
               </div>
@@ -209,11 +209,11 @@ export default function AnnouncementBar({ onOpenConsultationModal }: Announcemen
       </div>
 
       {/* Subtle Dismiss Button (Pinned cleanly to far right) */}
-      <div className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 flex items-center pl-1 bg-[#07090D]/90 backdrop-blur-xs">
+      <div className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 flex items-center pl-1 bg-white/80 backdrop-blur-xs rounded">
         <button
           type="button"
           onClick={handleDismiss}
-          className="w-4.5 h-4.5 rounded-[2px] bg-transparent hover:bg-[#1E232E] text-zinc-400 hover:text-white flex items-center justify-center transition-colors border border-transparent hover:border-[#2D3748] focus:outline-none focus:ring-1 focus:ring-zinc-500"
+          className="w-4.5 h-4.5 rounded-[3px] bg-transparent hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors border border-transparent focus:outline-none focus:ring-1 focus:ring-slate-400"
           title="Dismiss announcement bar"
           aria-label="Close announcement bar"
         >
