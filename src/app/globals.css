@@ -218,3 +218,67 @@ body {
   background-size: 250% 250%;
   animation: vibrantGradientFlow 12s ease infinite;
 }
+
+/* APEX Intelligent Floating Assistant Subtle Motion */
+@keyframes apexGentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes apexSparklePulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.16) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes apexBubbleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apexTypingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .apex-float {
+    animation: apexGentleFloat 4.6s ease-in-out infinite;
+  }
+  .apex-sparkle {
+    animation: apexSparklePulse 3.2s ease-in-out infinite;
+  }
+  .apex-msg-enter {
+    animation: apexBubbleEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .apex-dot-1 {
+    animation: apexTypingBounce 1.2s ease-in-out infinite;
+  }
+  .apex-dot-2 {
+    animation: apexTypingBounce 1.2s ease-in-out 0.16s infinite;
+  }
+  .apex-dot-3 {
+    animation: apexTypingBounce 1.2s ease-in-out 0.32s infinite;
+  }
+}

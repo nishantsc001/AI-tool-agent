@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import EngineeringChatWidget from "@/components/apex/EngineeringChatWidget";
+import ApexAssistant from "@/components/apex/ApexAssistant";
 import DemoAccessProvider from "@/components/apex/DemoAccessProvider";
 import "./globals.css";
 
@@ -85,7 +85,7 @@ export default function RootLayout({
         <DemoAccessProvider>
           {children}
           <Suspense fallback={null}>
-            <EngineeringChatWidget />
+            <ApexAssistant />
           </Suspense>
         </DemoAccessProvider>
       </body>
