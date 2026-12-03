@@ -199,9 +199,7 @@ export default function ApexAssistant() {
         className={`fixed z-50 transition-all duration-300 ${
           isMobile
             ? 'inset-x-3 bottom-3 flex justify-center'
-            : isRightHalf
-            ? 'right-6 bottom-6'
-            : 'left-6 bottom-6'
+            : `${isRightHalf ? 'right-6' : 'left-6'} ${isBottomHalf ? 'bottom-6' : 'top-24'}`
         } ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
       >
         <ApexChatWindow
