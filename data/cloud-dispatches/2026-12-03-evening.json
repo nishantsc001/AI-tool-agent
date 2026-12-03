@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-03T20:26:28.309Z",
+  "postIndex": 1,
+  "bundle": {
+    "slot": "evening",
+    "theme": "Zero-Touch Dentrix & Calendar Sync",
+    "linkedin": {
+      "comment": "Your front desk spends 2.5 hours every single day returning voicemails and playing calendar tag.\n\nThat is 12+ hours a week lost before staff even greet walk-in patients.\n\nWith autonomous calendar synchronization:\n▸ Inbound patient calls answered in under 500ms\n▸ Live availability checked inside Dentrix, Athena, or Google Calendar\n▸ Instant SMS confirmation dispatched with digital intake forms\n\nRead the full clinical architecture breakdown:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#MedicalPractice #DentalOps #WorkflowAutomation #HealthTech",
+      "title": "Eliminating Front-Desk Voicemail Burnout with AI",
+      "description": "How automated calendar synchronization restores 2.5 hours per day to clinical staff.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Your front desk spends 2.5 hours every single day returning voicemails and playing calendar tag.\n\nThat is 12+ hours a week lost before staff even greet walk-in patients.\n\nWith autonomous calendar synchronization:\n▸ Inbound patient calls answered in under 500ms\n▸ Live availability checked inside Dentrix, Athena, or Google Calendar\n▸ Instant SMS confirmation dispatched with digital intake forms\n\nRead the full clinical architecture breakdown:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#MedicalPractice #DentalOps #WorkflowAutomation #HealthTech",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Your front desk spends 2.5 hours every single day returning voicemails and playing calendar tag.\n\nThat is 12+ hours a week lost before staff even greet walk-in patients.\n\nWith autonomous calendar synchronization:\n▸ Inbound patient calls answered in under 500ms\n▸ Live availability checked inside Dentrix, Athena, or Google Calendar\n▸ Instant SMS confirmation dispatched with digital intake forms\n\nRead the full clinical architecture breakdown:\n\n#MedicalPractice #DentalOps #WorkflowAutomation #HealthTech\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
