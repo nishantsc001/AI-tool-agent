@@ -91,7 +91,7 @@ export default function Hero({
                     <div className="leading-tight">
                       <div className="text-sm font-extrabold tracking-tight text-[#0F172A]">APEX &amp; CORE</div>
                       <div className="text-[9px] font-semibold tracking-[0.16em] text-[#64748B] uppercase">
-                        Systems &amp; Advisory
+                        Systems &amp; AI
                       </div>
                     </div>
                   </div>

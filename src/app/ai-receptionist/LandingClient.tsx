@@ -165,7 +165,7 @@ export default function LandingClient() {
                 APEX &amp; CORE
               </div>
               <div className="text-[9px] font-semibold tracking-[0.18em] text-[#64748B] uppercase">
-                Systems &amp; Advisory
+                Systems &amp; AI
               </div>
             </div>
           </Link>
