@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import ApexAssistant from "@/components/apex/ApexAssistant";
 import AmbientAiBackdrop from "@/components/apex/AmbientAiBackdrop";
 import DemoAccessProvider from "@/components/apex/DemoAccessProvider";
@@ -92,6 +93,7 @@ export default function RootLayout({
             <ApexAssistant />
           </Suspense>
         </DemoAccessProvider>
+        <Analytics />
       </body>
     </html>
   );
