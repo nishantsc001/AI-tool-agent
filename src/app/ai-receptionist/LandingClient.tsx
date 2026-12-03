@@ -151,16 +151,16 @@ function LivePhoneSystemBackdrop({ activeStep }: { activeStep: number }) {
           {/* Top Phone Speaker Notch & Signal */}
           <div className="flex items-center justify-between mb-6">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100/90 text-[11px] font-mono font-semibold text-emerald-700">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>LIVE CALL</span>
             </span>
             <div className="w-16 h-2 rounded-full bg-slate-200" />
             <span className="text-[11px] font-mono text-slate-500">00:18</span>
           </div>
 
-          {/* Pulsing Incoming Ring Circles & Phone Emblem */}
+          {/* Incoming Ring Circles & Phone Emblem */}
           <div className="relative flex items-center justify-center my-6 h-36">
-            <span className="absolute w-36 h-36 rounded-full border border-emerald-300/70 animate-ping" />
+            <span className="absolute w-36 h-36 rounded-full border border-emerald-300/70" />
             <span className="absolute w-28 h-28 rounded-full bg-emerald-100/70 border border-emerald-300/80" />
             <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg">
               <PhoneIncoming className="w-7 h-7" />
@@ -211,7 +211,7 @@ function LivePhoneSystemBackdrop({ activeStep }: { activeStep: number }) {
         <div className="rounded-3xl bg-white/85 border border-sky-200/90 shadow-[0_20px_50px_-12px_rgba(37,99,235,0.16)] p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Radio className="w-4 h-4 text-blue-600 animate-pulse" />
+              <Radio className="w-4 h-4 text-blue-600" />
               <span className="text-xs font-mono font-bold text-slate-700">
                 CLOUD PHONE ROUTER
               </span>
@@ -353,7 +353,7 @@ export default function LandingClient() {
               onClick={() => openDemoModal('ai-receptionist-header')}
               className="h-11 px-4 rounded-lg bg-[#059669] hover:bg-[#047857] text-xs sm:text-sm font-semibold text-white transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 shadow-sm cursor-pointer"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-200 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-200" />
               <PhoneCall className="w-4 h-4 shrink-0" />
               <span>Call AI Demo</span>
             </button>
@@ -366,7 +366,7 @@ export default function LandingClient() {
         <section className="py-14 sm:py-20 border-b border-slate-200/70 relative overflow-hidden">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/95 border border-emerald-200 text-xs font-semibold text-emerald-700 mb-6 shadow-xs backdrop-blur-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>24/7 AI Voice Receptionist • Live Phone System</span>
             </div>
 
@@ -596,7 +596,7 @@ export default function LandingClient() {
                   <div>
                     <div className="text-xs font-bold text-[#0F172A] flex items-center gap-2">
                       <span>Live AI Call Engine</span>
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
                     </div>
                     <div className="text-[11px] font-mono text-[#64748B]">{scenario.latency}</div>
                   </div>
@@ -653,7 +653,7 @@ export default function LandingClient() {
                         ) : (
                           <span
                             className={`w-2 h-2 rounded-full ${
-                              isCurrent ? 'bg-emerald-500 animate-pulse' : 'bg-slate-300'
+                              isCurrent ? 'bg-emerald-500' : 'bg-slate-300'
                             }`}
                           />
                         )}
