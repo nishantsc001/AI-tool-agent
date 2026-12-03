@@ -78,9 +78,82 @@ export default function EngineeringChatWidget() {
     <div className="fixed bottom-6 right-6 z-50 font-sans print:hidden">
       {/* Expanded Chat Drawer / Popover */}
       {isOpen && (
-        <div className="mb-3 w-[22rem] sm:w-[24rem] max-w-[calc(100vw-2rem)] bg-[#14171D] border border-[#232730] rounded-lg shadow-2xl overflow-hidden flex flex-col transition-all duration-200">
+        <div className="relative mb-3 w-[22rem] sm:w-[24rem] max-w-[calc(100vw-2rem)] bg-[#14171D] border border-[#232730] rounded-lg shadow-2xl overflow-hidden flex flex-col transition-all duration-200">
+          {/* Mild Animated Background Graphic */}
+          <div
+            className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0"
+            aria-hidden="true"
+          >
+            {/* Soft slow-breathing ambient color washes */}
+            <div className="absolute -top-12 -right-10 w-44 h-44 rounded-full bg-[#10B981]/14 blur-2xl animate-[pulse_6s_ease-in-out_infinite]" />
+            <div className="absolute -bottom-14 -left-10 w-48 h-48 rounded-full bg-[#3B82F6]/14 blur-2xl animate-[pulse_8s_ease-in-out_infinite]" />
+
+            {/* Subtle technical dot-grid texture */}
+            <div
+              className="absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  'radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px)',
+                backgroundSize: '18px 18px',
+              }}
+            />
+
+            {/* Mild flowing signal waves & telemetry nodes */}
+            <svg
+              viewBox="0 0 360 440"
+              className="absolute inset-0 w-full h-full opacity-30"
+              fill="none"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M-20 140 C 80 110, 180 190, 380 130"
+                stroke="#3B82F6"
+                strokeWidth="1.25"
+                strokeDasharray="6 8"
+              >
+                <animate
+                  attributeName="stroke-dashoffset"
+                  from="0"
+                  to="-56"
+                  dur="9s"
+                  repeatCount="indefinite"
+                />
+              </path>
+              <path
+                d="M-20 310 C 110 270, 230 350, 380 285"
+                stroke="#10B981"
+                strokeWidth="1.25"
+                strokeDasharray="5 9"
+              >
+                <animate
+                  attributeName="stroke-dashoffset"
+                  from="0"
+                  to="56"
+                  dur="11s"
+                  repeatCount="indefinite"
+                />
+              </path>
+              <circle cx="290" cy="150" r="3" fill="#10B981" fillOpacity="0.65">
+                <animate
+                  attributeName="opacity"
+                  values="0.25;0.85;0.25"
+                  dur="4s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <circle cx="72" cy="296" r="3" fill="#3B82F6" fillOpacity="0.65">
+                <animate
+                  attributeName="opacity"
+                  values="0.8;0.2;0.8"
+                  dur="5s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+            </svg>
+          </div>
+
           {/* Header */}
-          <div className="bg-[#101318] p-4 border-b border-[#232730] flex items-center justify-between">
+          <div className="relative z-10 bg-[#101318]/90 backdrop-blur-xs p-4 border-b border-[#232730] flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="relative w-8 h-8 rounded bg-[#181C24] border border-[#232730] flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -113,7 +186,7 @@ export default function EngineeringChatWidget() {
           </div>
 
           {/* Body */}
-          <div className="p-4 space-y-4 max-h-[28rem] overflow-y-auto text-xs">
+          <div className="relative z-10 p-4 space-y-4 max-h-[28rem] overflow-y-auto text-xs">
             {submitted ? (
               <div className="py-6 text-center space-y-3">
                 <div className="w-12 h-12 mx-auto rounded-full bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center text-[#10B981]">
