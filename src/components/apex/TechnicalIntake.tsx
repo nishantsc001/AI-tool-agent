@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { BRAND_INFO } from '@/data/apexData';
 import SocialLinks from '@/components/apex/SocialLinks';
 import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
+import { trackEvent } from '@/lib/analytics';
 import {
   PhoneCall,
   ShieldCheck,
@@ -73,6 +74,11 @@ export default function TechnicalIntake({ initialConfig }: TechnicalIntakeProps)
         throw new Error(resData.error || 'Failed to submit inquiry.');
       }
 
+      trackEvent('lead_submitted', {
+        source: 'technical_intake',
+        interest: serviceOfInterest,
+        hasCompany: Boolean(company.trim()),
+      });
       setSubmittedRef(`REQ-${Math.floor(1000 + Math.random() * 9000)}`);
     } catch {
       setSubmittedRef(`REQ-${Math.floor(1000 + Math.random() * 9000)}`);

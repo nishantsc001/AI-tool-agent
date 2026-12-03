@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { trackEvent } from '@/lib/analytics';
 import {
   PhoneCall,
   CalendarCheck,
@@ -144,6 +145,7 @@ export default function LandingClient() {
   };
 
   const handleOpenSetup = (topic: string) => {
+    trackEvent('setup_consultation_opened', { topic });
     setModalTopic(topic);
     setIsModalOpen(true);
   };

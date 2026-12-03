@@ -16,6 +16,7 @@ import {
 import { BRAND_INFO } from '@/data/apexData';
 import { useDemoAccess } from './DemoAccessProvider';
 import type { AssistantAction } from '@/app/api/apex/chat/route';
+import { trackEvent } from '@/lib/analytics';
 
 export interface ChatMessage {
   id: string;
@@ -92,6 +93,11 @@ export default function ApexChatWindow({
     const clean = rawText.trim();
     if (!clean || isTyping) return;
 
+    trackEvent('apex_chat_message_sent', {
+      path: pathname || '/',
+      unlocked: isUnlocked,
+    });
+
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
       role: 'user',
@@ -152,6 +158,10 @@ export default function ApexChatWindow({
   };
 
   const handleActionClick = (action: AssistantAction) => {
+    trackEvent('apex_assistant_cta', {
+      action: action.type,
+      unlocked: isUnlocked,
+    });
     if (action.type === 'open-demo') {
       if (isUnlocked) {
         window.location.href = `tel:${BRAND_INFO.phone}`;
@@ -205,6 +215,11 @@ export default function ApexChatWindow({
       }
 
       setShowTeamForm(false);
+      trackEvent('lead_submitted', {
+        source: 'apex_assistant',
+        path: pathname || '/',
+        hasCompany: Boolean(leadCompany.trim()),
+      });
       setLeadName('');
       setLeadEmail('');
       setLeadCompany('');

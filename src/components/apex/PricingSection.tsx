@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PRICING_TIERS, PRICING_ADDONS } from '@/data/apexData';
 import { useDemoAccess } from './DemoAccessProvider';
+import { trackEvent } from '@/lib/analytics';
 
 interface PricingSectionProps {
   variant?: 'dark' | 'light';
@@ -333,7 +334,14 @@ export default function PricingSection({
 
                   <button
                     type="button"
-                    onClick={() => onSelectPlan?.(`${tier.name} (${tier.monthlyPrice})`)}
+                    onClick={() => {
+                      trackEvent('pricing_plan_selected', {
+                        plan: tier.name,
+                        price: tier.monthlyPrice,
+                        kind: 'tier',
+                      });
+                      onSelectPlan?.(`${tier.name} (${tier.monthlyPrice})`);
+                    }}
                     className={`mt-6 w-full min-h-[46px] px-4 py-3 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                       tier.highlighted
                         ? isLight
@@ -392,7 +400,14 @@ export default function PricingSection({
                     </div>
                     <button
                       type="button"
-                      onClick={() => onSelectPlan?.(`Add-On: ${addon.name} (${addon.price})`)}
+                      onClick={() => {
+                        trackEvent('pricing_plan_selected', {
+                          plan: addon.name,
+                          price: addon.price,
+                          kind: 'addon',
+                        });
+                        onSelectPlan?.(`Add-On: ${addon.name} (${addon.price})`);
+                      }}
                       className={`mt-3 text-left text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer ${
                         isLight ? 'text-blue-600 hover:underline' : 'text-[#60A5FA] hover:underline'
                       }`}

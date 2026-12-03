@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { X, ArrowRight, CheckCircle2, Lock } from 'lucide-react';
 import { BRAND_INFO } from '@/data/apexData';
 import { useDemoAccess } from '@/components/apex/DemoAccessProvider';
+import { trackEvent } from '@/lib/analytics';
 
 interface OperationalAuditModalProps {
   isOpen: boolean;
@@ -64,6 +65,11 @@ export default function OperationalAuditModal({
           source: 'Consultation & Setup Modal',
           notes: `[FOCUS]: ${targetFocus} | [PREFERRED_WINDOW]: ${preferredWindow}`,
         }),
+      });
+      trackEvent('lead_submitted', {
+        source: 'consultation_modal',
+        focus: targetFocus,
+        hasCompany: Boolean(company.trim()),
       });
     } catch {
       // keep confirmation responsive if offline

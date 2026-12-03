@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, Sparkles, PhoneCall, CheckCircle2, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 interface BookDemoModalProps {
   isOpen: boolean;
@@ -26,6 +27,11 @@ export default function BookDemoModal({ isOpen, onClose, defaultIndustry }: Book
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('submitting');
+    trackEvent('lead_submitted', {
+      source: 'book_demo_modal',
+      actionType: formData.actionType,
+      industry: formData.industry,
+    });
 
     setTimeout(() => {
       setStatus('success');

@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { BRAND_INFO } from '@/data/apexData';
+import { trackEvent } from '@/lib/analytics';
 
 interface UnlockedLead {
   name: string;
@@ -91,6 +92,7 @@ export default function DemoAccessProvider({
     if (source) setSourceContext(source);
     setErrorMsg('');
     setIsOpen(true);
+    trackEvent('gate_modal_opened', { source: source || 'unknown' });
   }, []);
 
   useEffect(() => {
@@ -167,6 +169,10 @@ export default function DemoAccessProvider({
 
         setUnlockedLead(leadData);
         setIsUnlocked(true);
+        trackEvent('pricing_demo_unlocked', {
+          source,
+          hasCompany: Boolean(cleanCompany),
+        });
         try {
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify(leadData));
         } catch {

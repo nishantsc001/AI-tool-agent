@@ -7,6 +7,7 @@ import Navbar from '@/components/apex/Navbar';
 import Footer from '@/components/apex/Footer';
 import OperationalAuditModal from '@/components/apex/OperationalAuditModal';
 import { BusinessAuditReport, AuditFinding, AuditRecommendation } from '@/lib/types/audit';
+import { trackEvent } from '@/lib/analytics';
 import {
   Globe,
   Sparkles,
@@ -137,6 +138,10 @@ function AuditScannerContent() {
     }, 900);
 
     try {
+      trackEvent('audit_scan_started', {
+        mode: runMode,
+        preset: runMode === 'demo' ? (presetId || selectedPresetId) : 'live',
+      });
       const payload = {
         url: urlToScan || (runMode === 'demo' ? 'https://apexdentalclinic.com' : urlInput),
         mode: runMode,

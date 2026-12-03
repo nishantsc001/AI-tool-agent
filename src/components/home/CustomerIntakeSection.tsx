@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Mail, PhoneCall, MessageSquare, MapPin, CheckCircle2, ArrowRight, ShieldCheck, Sparkles, Send, Clock, Building, Globe2 } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 export default function CustomerIntakeSection() {
   const [formData, setFormData] = useState({
@@ -56,6 +57,13 @@ export default function CustomerIntakeSection() {
       });
 
       const data = await res.json();
+      if (res.ok) {
+        trackEvent('lead_submitted', {
+          source: 'customer_intake',
+          industry: formData.industry,
+          productCount: formData.productsNeeded.length,
+        });
+      }
       setLeadReference(data?.data?.id || `LEAD-${Date.now().toString().slice(-4)}`);
       setStatus('success');
     } catch {

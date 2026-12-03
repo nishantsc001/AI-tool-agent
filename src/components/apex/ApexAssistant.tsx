@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 import { useFloatingPosition, AssistantContextZone } from './useFloatingPosition';
 import ApexChatWindow from './ApexChatWindow';
+import { trackEvent } from '@/lib/analytics';
 
 const CONTEXT_GREETINGS: Record<Exclude<AssistantContextZone, null>, string> = {
   pricing: 'Questions about pricing plans or unlocking rates?',
@@ -82,6 +83,10 @@ export default function ApexAssistant() {
   const handleOpenChat = () => {
     setGreetingVisible(false);
     setIsOpen(true);
+    trackEvent('apex_assistant_opened', {
+      context: activeContext || 'general',
+      path: pathname || '/',
+    });
   };
 
   const iconStyle: React.CSSProperties = coords
