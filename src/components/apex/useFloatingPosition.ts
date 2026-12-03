@@ -1,6 +1,8 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+
+export type AssistantContextZone = 'pricing' | 'demo' | 'estimator' | 'contact' | null;
 
 export interface FloatingCoords {
   left: number;
@@ -9,96 +11,12 @@ export interface FloatingCoords {
 
 export interface FloatingPositionState {
   coords: FloatingCoords | null;
+  activeContext: AssistantContextZone;
   isRightHalf: boolean;
   isBottomHalf: boolean;
   isMobile: boolean;
   reducedMotion: boolean;
 }
-
-interface CandidateZone {
-  id: string;
-  side: 'left' | 'right';
-  band: 'top' | 'mid' | 'bottom';
-  compute: (vw: number, vh: number, cw: number, ch: number) => FloatingCoords;
-}
-
-const DESKTOP_ZONES: CandidateZone[] = [
-  {
-    id: 'bottom-right',
-    side: 'right',
-    band: 'bottom',
-    compute: (vw, vh, cw, ch) => ({ left: vw - cw - 24, top: vh - ch - 24 }),
-  },
-  {
-    id: 'bottom-left',
-    side: 'left',
-    band: 'bottom',
-    compute: (_vw, vh, _cw, ch) => ({ left: 24, top: vh - ch - 24 }),
-  },
-  {
-    id: 'upper-left',
-    side: 'left',
-    band: 'top',
-    compute: (_vw, _vh, _cw) => ({ left: 24, top: 96 }),
-  },
-  {
-    id: 'upper-right',
-    side: 'right',
-    band: 'top',
-    compute: (vw, _vh, cw) => ({ left: vw - cw - 24, top: 96 }),
-  },
-  {
-    id: 'mid-right',
-    side: 'right',
-    band: 'mid',
-    compute: (vw, vh, cw, ch) => ({ left: vw - cw - 24, top: Math.round(vh * 0.56 - ch / 2) }),
-  },
-  {
-    id: 'mid-left',
-    side: 'left',
-    band: 'mid',
-    compute: (_vw, vh, _cw, ch) => ({ left: 24, top: Math.round(vh * 0.56 - ch / 2) }),
-  },
-];
-
-const MOBILE_ZONES: CandidateZone[] = [
-  {
-    id: 'mobile-bottom-right',
-    side: 'right',
-    band: 'bottom',
-    compute: (vw, vh, cw, ch) => ({ left: vw - cw - 14, top: vh - ch - 16 }),
-  },
-  {
-    id: 'mobile-bottom-left',
-    side: 'left',
-    band: 'bottom',
-    compute: (_vw, vh, _cw, ch) => ({ left: 14, top: vh - ch - 16 }),
-  },
-  {
-    id: 'mobile-mid-left',
-    side: 'left',
-    band: 'mid',
-    compute: (_vw, vh, _cw, ch) => ({ left: 14, top: Math.round(vh * 0.42 - ch / 2) }),
-  },
-  {
-    id: 'mobile-mid-right',
-    side: 'right',
-    band: 'mid',
-    compute: (vw, vh, cw, ch) => ({ left: vw - cw - 14, top: Math.round(vh * 0.42 - ch / 2) }),
-  },
-  {
-    id: 'mobile-top-left',
-    side: 'left',
-    band: 'top',
-    compute: (_vw, _vh, _cw) => ({ left: 14, top: 82 }),
-  },
-  {
-    id: 'mobile-top-right',
-    side: 'right',
-    band: 'top',
-    compute: (vw, _vh, cw) => ({ left: vw - cw - 14, top: 82 }),
-  },
-];
 
 function clampCoords(
   coords: FloatingCoords,
@@ -108,7 +26,7 @@ function clampCoords(
   ch: number,
   isMobile: boolean
 ): FloatingCoords {
-  const margin = isMobile ? 12 : 20;
+  const margin = isMobile ? 16 : 24;
   const topSafe = isMobile ? 76 : 88;
   const maxLeft = Math.max(margin, vw - cw - margin);
   const maxTop = Math.max(topSafe, vh - ch - margin);
@@ -120,8 +38,8 @@ function clampCoords(
 }
 
 /**
- * Computes weighted pixel overlap between a candidate capsule rect and important
- * interactive, heading, or text elements in the viewport so APEX avoids covering content.
+ * Measures pixel overlap against interactive, heading, and leaf text elements
+ * so the icon stays completely clear of website content.
  */
 function measureCollisionScore(
   candidate: FloatingCoords,
@@ -150,9 +68,8 @@ function measureCollisionScore(
     if (el.closest('[aria-hidden="true"]')) continue;
 
     const tag = el.tagName;
-    // Skip container divs; only evaluate leaf text divs (e.g. stat numbers like "0" or "24 / 7")
-    if (tag === 'DIV') {
-      if (el.children.length > 0 || !el.textContent?.trim()) continue;
+    if (tag === 'DIV' && (el.children.length > 0 || !el.textContent?.trim())) {
+      continue;
     }
 
     const r = el.getBoundingClientRect();
@@ -178,33 +95,40 @@ function measureCollisionScore(
   return totalScore;
 }
 
+function classifyElementContext(el: Element): AssistantContextZone {
+  const attr = el.getAttribute('data-apex-context');
+  if (attr === 'pricing' || attr === 'demo' || attr === 'estimator' || attr === 'contact') {
+    return attr;
+  }
+  if (el.id === 'pricing') return 'pricing';
+  if (el.id === 'live-demo') return 'demo';
+  if (el.id === 'estimator') return 'estimator';
+  if (el.id === 'contact') return 'contact';
+  return null;
+}
+
 /**
- * Isolated viewport-safe roaming & scroll-reactive position engine for the APEX capsule.
- * - Moves smoothly left<->right and bottom<->top as visitors scroll without obscuring content.
- * - Also drifts calmly every 13.5-18s while idle.
- * - Pauses on hover, focus, or active chat, and honors prefers-reduced-motion.
+ * Contextual viewport-safe position engine for the floating logo button.
+ * - Rests calmly at the bottom-right corner by default (zero distracting roaming).
+ * - Only moves cleanly near relevant sections (pricing, live demo, estimator, contact)
+ *   when the visitor reaches them, avoiding overlap with visible content.
  */
 export function useFloatingPosition({
-  capsuleWidth = 128,
-  capsuleHeight = 46,
+  capsuleWidth = 56,
+  capsuleHeight = 56,
   paused = false,
 }: {
   capsuleWidth?: number;
   capsuleHeight?: number;
   paused?: boolean;
 }): FloatingPositionState {
-  const [zoneIndex, setZoneIndex] = useState(0);
   const [coords, setCoords] = useState<FloatingCoords | null>(null);
+  const [activeContext, setActiveContext] = useState<AssistantContextZone>(null);
   const [viewport, setViewport] = useState({ vw: 1280, vh: 800 });
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const zoneIndexRef = useRef(0);
-  const lastScrollYRef = useRef(0);
-  const lastMoveTimeRef = useRef(0);
-
   const isMobile = viewport.vw < 768;
 
-  // Track reduced-motion user preference
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -214,154 +138,174 @@ export function useFloatingPosition({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  const resolveCoordsForZone = useCallback(
-    (idx: number, vw: number, vh: number) => {
-      const mobile = vw < 768;
-      const zones = mobile ? MOBILE_ZONES : DESKTOP_ZONES;
-      const safeIdx = ((idx % zones.length) + zones.length) % zones.length;
-      return clampCoords(
-        zones[safeIdx].compute(vw, vh, capsuleWidth, capsuleHeight),
-        vw,
-        vh,
-        capsuleWidth,
-        capsuleHeight,
-        mobile
-      );
-    },
-    [capsuleWidth, capsuleHeight]
-  );
+  const computeContextualPlacement = useCallback(() => {
+    if (typeof window === 'undefined') return;
 
-  const pickBestNextZone = useCallback(
-    (vw: number, vh: number, preferAxisFlip: boolean) => {
-      const mobile = vw < 768;
-      const zones = mobile ? MOBILE_ZONES : DESKTOP_ZONES;
-      const currentIdx = zoneIndexRef.current % zones.length;
-      const currentZone = zones[currentIdx];
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const mobile = vw < 768;
+    setViewport({ vw, vh });
 
-      let bestIdx = (currentIdx + 1) % zones.length;
-      let bestRank = Number.POSITIVE_INFINITY;
+    const margin = mobile ? 16 : 24;
+    const defaultRest = clampCoords(
+      { left: vw - capsuleWidth - margin, top: vh - capsuleHeight - margin },
+      vw,
+      vh,
+      capsuleWidth,
+      capsuleHeight,
+      mobile
+    );
 
-      for (let offset = 1; offset <= zones.length; offset++) {
-        const candidateIdx = (currentIdx + offset) % zones.length;
-        // Skip staying put unless everything else overlaps heavily
-        if (candidateIdx === currentIdx) continue;
+    if (reducedMotion) {
+      setActiveContext(null);
+      setCoords(defaultRest);
+      return;
+    }
 
-        const z = zones[candidateIdx];
-        const candidateCoords = resolveCoordsForZone(candidateIdx, vw, vh);
-        const collision = measureCollisionScore(candidateCoords, capsuleWidth, capsuleHeight, vw, vh);
+    // Check high-intent segments currently centered in the viewport
+    const targets = document.querySelectorAll(
+      '#pricing, #live-demo, #estimator, #contact, [data-apex-context]'
+    );
 
-        // Reward switching horizontal side (left <-> right) and vertical band (bottom <-> top)
-        // among unobstructed candidates without ever outranking zero-collision positions.
-        let directionalPenalty = 0;
-        if (preferAxisFlip) {
-          if (z.side === currentZone.side) directionalPenalty += 120;
-          if (z.band === currentZone.band) directionalPenalty += 80;
-        }
+    let activeEl: Element | null = null;
+    let detectedZone: AssistantContextZone = null;
+    const focalCenter = vh * 0.52;
+    let bestCenterDist = Number.POSITIVE_INFINITY;
 
-        const rank = collision + directionalPenalty;
-        if (rank < bestRank) {
-          bestRank = rank;
-          bestIdx = candidateIdx;
+    for (let i = 0; i < targets.length; i++) {
+      const el = targets[i];
+      const rect = el.getBoundingClientRect();
+      // Only consider active if section occupies the focal area of the viewport
+      if (rect.top < vh * 0.68 && rect.bottom > vh * 0.28) {
+        const elMid = (Math.max(rect.top, 0) + Math.min(rect.bottom, vh)) / 2;
+        const dist = Math.abs(elMid - focalCenter);
+        if (dist < bestCenterDist) {
+          bestCenterDist = dist;
+          activeEl = el;
+          detectedZone = classifyElementContext(el);
         }
       }
+    }
 
-      return bestIdx;
-    },
-    [capsuleWidth, capsuleHeight, resolveCoordsForZone]
-  );
+    setActiveContext(detectedZone);
 
-  // Sync on initial mount and window resize
+    if (!activeEl || !detectedZone) {
+      setCoords(defaultRest);
+      return;
+    }
+
+    const activeRect = activeEl.getBoundingClientRect();
+
+    // Candidate anchors positioned near the active segment without obscuring its content
+    const candidates: FloatingCoords[] = mobile
+      ? [
+          // On mobile, choose between bottom-right and bottom-left based on zero/minimal overlap
+          clampCoords(
+            { left: vw - capsuleWidth - 16, top: vh - capsuleHeight - 16 },
+            vw,
+            vh,
+            capsuleWidth,
+            capsuleHeight,
+            true
+          ),
+          clampCoords(
+            { left: 16, top: vh - capsuleHeight - 16 },
+            vw,
+            vh,
+            capsuleWidth,
+            capsuleHeight,
+            true
+          ),
+        ]
+      : [
+          // Desktop: glide gently near the vertical center of the active section on right/left outer margin
+          clampCoords(
+            {
+              left: vw - capsuleWidth - 28,
+              top: Math.round(
+                Math.min(
+                  Math.max((activeRect.top + activeRect.bottom) / 2 - capsuleHeight / 2, vh * 0.42),
+                  vh - capsuleHeight - 28
+                )
+              ),
+            },
+            vw,
+            vh,
+            capsuleWidth,
+            capsuleHeight,
+            false
+          ),
+          clampCoords(
+            {
+              left: 28,
+              top: Math.round(
+                Math.min(
+                  Math.max((activeRect.top + activeRect.bottom) / 2 - capsuleHeight / 2, vh * 0.42),
+                  vh - capsuleHeight - 28
+                )
+              ),
+            },
+            vw,
+            vh,
+            capsuleWidth,
+            capsuleHeight,
+            false
+          ),
+          defaultRest,
+        ];
+
+    let chosen = candidates[0];
+    let lowestScore = Number.POSITIVE_INFINITY;
+
+    for (const candidate of candidates) {
+      const score = measureCollisionScore(candidate, capsuleWidth, capsuleHeight, vw, vh);
+      if (score < lowestScore) {
+        lowestScore = score;
+        chosen = candidate;
+      }
+    }
+
+    setCoords(chosen);
+  }, [capsuleWidth, capsuleHeight, reducedMotion]);
+
   useEffect(() => {
-    const updateViewport = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      setViewport({ vw, vh });
-      lastScrollYRef.current = window.scrollY;
-      setCoords(resolveCoordsForZone(zoneIndexRef.current, vw, vh));
-    };
-    updateViewport();
-    window.addEventListener('resize', updateViewport, { passive: true });
-    return () => window.removeEventListener('resize', updateViewport);
-  }, [resolveCoordsForZone]);
+    computeContextualPlacement();
+  }, [computeContextualPlacement]);
 
-  // Scroll-reactive smart repositioning: shifts left<->right or bottom<->top on scroll
-  // and immediately escapes if scrolled page content comes underneath the capsule.
   useEffect(() => {
-    if (paused || reducedMotion) return;
-
     let settleTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const evaluateScrollMove = (isSettled: boolean) => {
-      const now = Date.now();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const currentScrollY = window.scrollY;
-      const scrollDelta = Math.abs(currentScrollY - lastScrollYRef.current);
-
-      const currentCoords = resolveCoordsForZone(zoneIndexRef.current, vw, vh);
-      const currentCollision = measureCollisionScore(
-        currentCoords,
-        capsuleWidth,
-        capsuleHeight,
-        vw,
-        vh
-      );
-
-      // Move if scrolled significantly (~220px), settled after scrolling >=110px,
-      // or if newly scrolled content now collides underneath the capsule (>=40px scroll).
-      const shouldRelocate =
-        scrollDelta >= 220 ||
-        (isSettled && scrollDelta >= 110) ||
-        (scrollDelta >= 40 && currentCollision > 1200);
-
-      if (!shouldRelocate) return;
-      if (now - lastMoveTimeRef.current < 850 && currentCollision <= 1200) return;
-
-      const nextIdx = pickBestNextZone(vw, vh, true);
-      lastScrollYRef.current = currentScrollY;
-      lastMoveTimeRef.current = now;
-      zoneIndexRef.current = nextIdx;
-      setZoneIndex(nextIdx);
-      setCoords(resolveCoordsForZone(nextIdx, vw, vh));
-    };
-
-    const handleScroll = () => {
-      evaluateScrollMove(false);
+    const handleUpdate = () => {
+      if (paused) return;
       if (settleTimer) clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => evaluateScrollMove(true), 180);
+      settleTimer = setTimeout(() => {
+        computeContextualPlacement();
+      }, 140);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleUpdate, { passive: true });
+    window.addEventListener('resize', handleUpdate, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', handleUpdate);
+      window.removeEventListener('resize', handleUpdate);
       if (settleTimer) clearTimeout(settleTimer);
     };
-  }, [paused, reducedMotion, resolveCoordsForZone, pickBestNextZone, capsuleWidth, capsuleHeight]);
-
-  // Calm autonomous drift every 13.5-18s while visitor is reading without scrolling
-  useEffect(() => {
-    if (paused || reducedMotion) return;
-
-    const delayMs = 13500 + Math.floor(Math.random() * 4500);
-    const timer = setTimeout(() => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const nextIdx = pickBestNextZone(vw, vh, true);
-
-      lastMoveTimeRef.current = Date.now();
-      zoneIndexRef.current = nextIdx;
-      setZoneIndex(nextIdx);
-      setCoords(resolveCoordsForZone(nextIdx, vw, vh));
-    }, delayMs);
-
-    return () => clearTimeout(timer);
-  }, [zoneIndex, paused, reducedMotion, resolveCoordsForZone, pickBestNextZone]);
+  }, [paused, computeContextualPlacement]);
 
   const resolvedCoords =
-    coords || resolveCoordsForZone(0, viewport.vw, viewport.vh);
+    coords ||
+    clampCoords(
+      { left: viewport.vw - capsuleWidth - 24, top: viewport.vh - capsuleHeight - 24 },
+      viewport.vw,
+      viewport.vh,
+      capsuleWidth,
+      capsuleHeight,
+      isMobile
+    );
 
   return {
     coords: coords ? resolvedCoords : null,
+    activeContext,
     isRightHalf: resolvedCoords.left + capsuleWidth / 2 >= viewport.vw / 2,
     isBottomHalf: resolvedCoords.top + capsuleHeight / 2 >= viewport.vh / 2,
     isMobile,

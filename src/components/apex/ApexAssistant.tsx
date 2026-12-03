@@ -3,21 +3,23 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
-import { useFloatingPosition } from './useFloatingPosition';
+import { useFloatingPosition, AssistantContextZone } from './useFloatingPosition';
 import ApexChatWindow from './ApexChatWindow';
 
-const GREETINGS = [
-  'Need help choosing the right AI receptionist?',
-  'Want to see how automatic appointment booking works?',
-  'Curious how your business can answer calls 24/7?',
-];
+const CONTEXT_GREETINGS: Record<Exclude<AssistantContextZone, null>, string> = {
+  pricing: 'Questions about pricing plans or unlocking rates?',
+  demo: 'Want to see how the 24/7 AI receptionist answers live?',
+  estimator: 'Need help estimating your call or ROI savings?',
+  contact: 'Prefer instant answers here instead of filling a form?',
+};
 
 const GREETING_DISMISS_KEY = 'apex_greeting_dismissed_v1';
 
 /**
- * APEX — Intelligent Floating Website Assistant.
- * Renders a futuristic moving capsule (`✦ APEX ●`), non-intrusive speech greetings,
- * and an interactive AI chat panel matched to both light (/ai-receptionist) and dark site surfaces.
+ * APEX — Floating Website Logo Chat Icon & Assistant.
+ * Renders only the glowing website logo emblem (no label text) with a calm slow-interval
+ * glitch pulse, and moves near high-intent segments (pricing, demo, estimator, contact)
+ * only when the visitor is viewing them.
  */
 export default function ApexAssistant() {
   const pathname = usePathname();
@@ -28,13 +30,12 @@ export default function ApexAssistant() {
   const [isFocused, setIsFocused] = useState(false);
 
   const [greetingVisible, setGreetingVisible] = useState(false);
-  const [greetingIndex, setGreetingIndex] = useState(0);
   const [greetingsDismissed, setGreetingsDismissed] = useState(false);
 
-  const { coords, isRightHalf, isBottomHalf, isMobile, reducedMotion } =
+  const { coords, activeContext, isRightHalf, isBottomHalf, isMobile, reducedMotion } =
     useFloatingPosition({
-      capsuleWidth: 128,
-      capsuleHeight: 46,
+      capsuleWidth: 56,
+      capsuleHeight: 56,
       paused: isOpen || isHovered || isFocused,
     });
 
@@ -49,29 +50,20 @@ export default function ApexAssistant() {
     }
   }, []);
 
-  // Occasionally surface intelligent greeting bubbles when idle & not dismissed
+  // Show contextual speech bubble only when visitor reaches pricing, demo, estimator, or contact
   useEffect(() => {
-    if (greetingsDismissed || isOpen || pathname?.startsWith('/shorts-studio')) {
+    if (greetingsDismissed || isOpen || !activeContext || pathname?.startsWith('/shorts-studio')) {
       setGreetingVisible(false);
       return;
     }
 
-    const initialTimer = setTimeout(() => {
+    const timer = setTimeout(() => {
       setGreetingVisible(true);
-    }, 4500);
+    }, 900);
 
-    const cycleTimer = setInterval(() => {
-      setGreetingIndex((prev) => (prev + 1) % GREETINGS.length);
-      setGreetingVisible(true);
-    }, 28000);
+    return () => clearTimeout(timer);
+  }, [activeContext, greetingsDismissed, isOpen, pathname]);
 
-    return () => {
-      clearTimeout(initialTimer);
-      clearInterval(cycleTimer);
-    };
-  }, [greetingsDismissed, isOpen, pathname]);
-
-  // Keep full-screen video editor clear
   if (pathname?.startsWith('/shorts-studio')) {
     return null;
   }
@@ -92,14 +84,13 @@ export default function ApexAssistant() {
     setIsOpen(true);
   };
 
-  // Fallback safe corner during SSR before client viewport measurement
-  const capsuleStyle: React.CSSProperties = coords
+  const iconStyle: React.CSSProperties = coords
     ? {
         left: `${coords.left}px`,
         top: `${coords.top}px`,
         transition: reducedMotion
           ? 'none'
-          : 'left 1.15s cubic-bezier(0.22, 1, 0.36, 1), top 1.15s cubic-bezier(0.22, 1, 0.36, 1)',
+          : 'left 0.9s cubic-bezier(0.22, 1, 0.36, 1), top 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
       }
     : {
         right: '24px',
@@ -111,29 +102,29 @@ export default function ApexAssistant() {
 
   return (
     <div data-apex-assistant="true" className="print:hidden font-sans">
-      {/* Moving Floating Capsule & Speech Bubble Container */}
+      {/* Glowing Website Logo Chat Icon */}
       {!isOpen && (
         <div
-          style={capsuleStyle}
+          style={iconStyle}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           className="fixed z-50 select-none"
         >
-          {/* Occasional Intelligent Greeting Speech Bubble */}
-          {greetingVisible && !greetingsDismissed && (
+          {/* Contextual Prompt Only Inside Relevant Sections (Pricing / Demo / Estimator / Contact) */}
+          {greetingVisible && !greetingsDismissed && activeContext && (
             <div
               onClick={handleOpenChat}
               role="status"
-              className={`absolute ${bubbleAlignY} ${bubbleAlignX} w-60 sm:w-64 p-3 pr-7 rounded-2xl border backdrop-blur-xl cursor-pointer transition-all duration-300 apex-msg-enter ${
+              className={`absolute ${bubbleAlignY} ${bubbleAlignX} w-56 sm:w-64 p-3 pr-7 rounded-2xl border backdrop-blur-xl cursor-pointer transition-all duration-300 apex-msg-enter ${
                 isLightSurface
                   ? 'bg-white/95 border-blue-200/90 text-[#0F172A] shadow-[0_12px_32px_-8px_rgba(37,99,235,0.2)]'
                   : 'bg-[#111622]/95 border-[#2E3A54] text-[#F1F5F9] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65),0_0_20px_rgba(56,189,248,0.16)]'
               }`}
             >
               <p className="text-[11px] sm:text-xs font-medium leading-snug">
-                {GREETINGS[greetingIndex]}
+                {CONTEXT_GREETINGS[activeContext]}
               </p>
               <button
                 type="button"
@@ -150,47 +141,51 @@ export default function ApexAssistant() {
             </div>
           )}
 
-          {/* Futuristic Glass Capsule: ✦ APEX ● */}
-          <div className={isHovered || reducedMotion ? '' : 'apex-float'}>
-            <button
-              type="button"
-              onClick={handleOpenChat}
-              aria-label="Open APEX AI Assistant"
-              title="Ask APEX — AI Receptionist & Automation Guide"
-              className={`group relative flex items-center justify-center gap-2.5 h-[46px] px-4 rounded-full border backdrop-blur-xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
-                isLightSurface
-                  ? 'bg-white/88 hover:bg-white border-blue-300/80 hover:border-cyan-500/80 text-[#0F172A] shadow-[0_10px_28px_-6px_rgba(37,99,235,0.28),0_0_18px_rgba(139,92,246,0.16)] hover:shadow-[0_14px_34px_-6px_rgba(6,182,212,0.35),0_0_24px_rgba(139,92,246,0.28)]'
-                  : 'bg-[#101521]/88 hover:bg-[#141B2B]/95 border-[#38BDF8]/45 hover:border-[#8B5CF6]/70 text-[#F8FAFC] shadow-[0_10px_30px_-6px_rgba(0,0,0,0.65),0_0_22px_rgba(59,130,246,0.32)] hover:shadow-[0_12px_36px_-6px_rgba(6,182,212,0.45),0_0_28px_rgba(139,92,246,0.38)]'
+          {/* Logo-Only Glowing Chat Trigger with Slow-Interval Subtle Glitch */}
+          <button
+            type="button"
+            onClick={handleOpenChat}
+            aria-label="Open APEX AI Assistant"
+            title="Chat with APEX AI Assistant"
+            className={`group relative flex items-center justify-center w-14 h-14 rounded-full border backdrop-blur-xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
+              isLightSurface
+                ? 'bg-white/92 hover:bg-white border-blue-300/80 hover:border-cyan-500 shadow-[0_8px_28px_rgba(37,99,235,0.28),0_0_18px_rgba(139,92,246,0.2)] hover:shadow-[0_10px_34px_rgba(6,182,212,0.4),0_0_24px_rgba(139,92,246,0.3)]'
+                : 'bg-[#14171D]/92 hover:bg-[#1A202C] border-[#3B82F6]/60 hover:border-[#34D399] shadow-[0_0_24px_rgba(59,130,246,0.45)] hover:shadow-[0_0_32px_rgba(16,185,129,0.55)]'
+            }`}
+          >
+            {/* Slow Breathing Glow Halo */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#3B82F6]/45 via-[#06B6D4]/35 to-[#8B5CF6]/45 blur-md ${
+                reducedMotion ? 'opacity-80' : 'apex-slow-glow'
               }`}
+            />
+
+            {/* Website Logo Emblem Only + Slow-Interval Subtle Glitch */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-icon.svg"
+              alt="Apex & Core Assistant"
+              className={`relative z-10 w-8 h-8 object-contain transition-transform duration-300 group-hover:scale-105 ${
+                reducedMotion ? '' : 'apex-slow-glitch'
+              }`}
+            />
+
+            {/* Tiny Online Status Dot (No Text) */}
+            <span
+              aria-hidden="true"
+              className={`absolute top-0 right-0 z-20 flex h-3 w-3`}
             >
-              {/* Soft Blue / Cyan / Purple Glow Halo */}
+              {!reducedMotion && (
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-70" />
+              )}
               <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-[#3B82F6]/30 via-[#06B6D4]/25 to-[#8B5CF6]/30 blur-md opacity-75 group-hover:opacity-100 transition-opacity"
+                className={`relative inline-flex rounded-full h-3 w-3 bg-[#10B981] ring-2 ${
+                  isLightSurface ? 'ring-white' : 'ring-[#0D0F12]'
+                }`}
               />
-
-              {/* Animated AI Sparkle */}
-              <span
-                aria-hidden="true"
-                className="relative z-10 text-sm leading-none bg-gradient-to-tr from-[#3B82F6] via-[#06B6D4] to-[#8B5CF6] bg-clip-text text-transparent font-bold apex-sparkle"
-              >
-                ✦
-              </span>
-
-              {/* Clean Brand Label */}
-              <span className="relative z-10 text-xs font-extrabold tracking-[0.16em]">
-                APEX
-              </span>
-
-              {/* Live Green Online Dot */}
-              <span className="relative z-10 flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                {!reducedMotion && (
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-                )}
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981]" />
-              </span>
-            </button>
-          </div>
+            </span>
+          </button>
         </div>
       )}
 
