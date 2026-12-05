@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-05T10:02:16.028Z",
+  "postIndex": 4,
+  "bundle": {
+    "slot": "morning",
+    "theme": "Server-Side Meta CAPI vs Client Pixels",
+    "linkedin": {
+      "comment": "Standard browser pixels now miss up to 40% of your actual Meta conversion events.\n\nBetween iOS privacy limits and ad blockers, your ad account ends up training on clicks instead of signed revenue.\n\nServer-Side Conversions API (CAPI) closes the loop:\n▸ 100% first-party signal delivery bypassing browser blockers\n▸ Offline CRM deal matching weeks after the initial click\n▸ Lower CAC by feeding real contract value back to the ad auction\n\nSee how we engineer attribution infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#MetaAds #CAPI #ROAS #PerformanceMarketing #AdAttribution",
+      "title": "Why Server-Side Meta CAPI is Essential for B2B",
+      "description": "Bypass browser ad blockers and feed verified offline CRM revenue back to Meta.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Standard browser pixels now miss up to 40% of your actual Meta conversion events.\n\nBetween iOS privacy limits and ad blockers, your ad account ends up training on clicks instead of signed revenue.\n\nServer-Side Conversions API (CAPI) closes the loop:\n▸ 100% first-party signal delivery bypassing browser blockers\n▸ Offline CRM deal matching weeks after the initial click\n▸ Lower CAC by feeding real contract value back to the ad auction\n\nSee how we engineer attribution infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#MetaAds #CAPI #ROAS #PerformanceMarketing #AdAttribution",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Standard browser pixels now miss up to 40% of your actual Meta conversion events.\n\nBetween iOS privacy limits and ad blockers, your ad account ends up training on clicks instead of signed revenue.\n\nServer-Side Conversions API (CAPI) closes the loop:\n▸ 100% first-party signal delivery bypassing browser blockers\n▸ Offline CRM deal matching weeks after the initial click\n▸ Lower CAC by feeding real contract value back to the ad auction\n\nSee how we engineer attribution infrastructure:\n\n#MetaAds #CAPI #ROAS #PerformanceMarketing #AdAttribution\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
