@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-05T19:12:28.600Z",
+  "postIndex": 5,
+  "bundle": {
+    "slot": "evening",
+    "theme": "Closed-Loop Ad Attribution Guide",
+    "linkedin": {
+      "comment": "Attribution is not just an analytics chart. It is how you stop paying for tire-kickers.\n\nWhen your CRM automatically signals Meta which campaign produced a $25,000 signed contract, the algorithm stops bidding on low-intent clicks.\n\nRead our complete server-side attribution blueprint:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DataEngineering #AdTech #CAC #ROASOptimization",
+      "title": "Closed-Loop Ad Attribution Engineering Guide",
+      "description": "How server-to-server data pipelines connect ad spend directly to closed revenue.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Attribution is not just an analytics chart. It is how you stop paying for tire-kickers.\n\nWhen your CRM automatically signals Meta which campaign produced a $25,000 signed contract, the algorithm stops bidding on low-intent clicks.\n\nRead our complete server-side attribution blueprint:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DataEngineering #AdTech #CAC #ROASOptimization",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Attribution is not just an analytics chart. It is how you stop paying for tire-kickers.\n\nWhen your CRM automatically signals Meta which campaign produced a $25,000 signed contract, the algorithm stops bidding on low-intent clicks.\n\nRead our complete server-side attribution blueprint:\n\n#DataEngineering #AdTech #CAC #ROASOptimization\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
