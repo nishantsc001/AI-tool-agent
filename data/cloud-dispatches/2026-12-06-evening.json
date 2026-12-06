@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-06T19:08:30.999Z",
+  "postIndex": 7,
+  "bundle": {
+    "slot": "evening",
+    "theme": "Engineering Journal: Speed & Conversion",
+    "linkedin": {
+      "comment": "A 1-second delay on mobile cut conversions by up to 20%—yet most agencies still ship bloated templates.\n\nSub-second page transitions, instant lead capture hooks, and clean architecture are no longer optional for high-ticket service brands.\n\nRead the full breakdown on our Engineering Journal:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#WebEngineering #Nextjs #CRO #SoftwareArchitecture",
+      "title": "5 Signs Your Website Is Repelling Clients (Article)",
+      "description": "Read the in-depth architectural breakdown on page speed and mobile conversion.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "A 1-second delay on mobile cut conversions by up to 20%—yet most agencies still ship bloated templates.\n\nSub-second page transitions, instant lead capture hooks, and clean architecture are no longer optional for high-ticket service brands.\n\nRead the full breakdown on our Engineering Journal:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#WebEngineering #Nextjs #CRO #SoftwareArchitecture",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "A 1-second delay on mobile cut conversions by up to 20%—yet most agencies still ship bloated templates.\n\nSub-second page transitions, instant lead capture hooks, and clean architecture are no longer optional for high-ticket service brands.\n\nRead the full breakdown on our Engineering Journal:\n\n#WebEngineering #Nextjs #CRO #SoftwareArchitecture\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
