@@ -1,24 +1,24 @@
 {
-  "istTimestamp": "2026-12-11T00:15:15.384Z",
-  "postIndex": 14,
+  "istTimestamp": "2026-12-11T11:35:46.105Z",
+  "postIndex": 16,
   "bundle": {
     "slot": "morning",
-    "theme": "2:14 AM Emergency Dental Call Booking",
+    "theme": "Stop Renting Black-Box Agency Software",
     "linkedin": {
-      "comment": "At 2:14 AM on a Sunday, a patient with a cracked molar called a 5-location dental group.\n\nNo receptionist was at the desk—yet a surgical consult was verified, insurance details captured, and the 9:30 AM chair slot locked in Dentrix.\n\nThat is the Apex Specialty Dental deployment:\n▸ Missed emergency calls dropped from 38% to <0.5%\n▸ $71,400/month in surgical pipeline recovered\n▸ Average call answer speed: under 1.5 seconds\n\nSee the verified clinical case study:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\nWhat happens when an emergency dental patient calls your clinic at 10 PM?\n\n#Dentistry #DentalPracticeGrowth #AIReceptionist #DentalOps",
-      "title": "How a 5-Location Dental Group Recovered $71.4k/mo in Surgical Calls",
-      "description": "Verified Dentrix-integrated AI voice triage case study with <0.5% missed emergency calls.",
+      "comment": "Stop paying monthly \"platform retainers\" where an agency holds your website, workflows, and customer data hostage.\n\nWhen you leave a black-box vendor, your automation vanishes overnight.\n\nEvery Apex & Core build includes:\n▸ 100% client-owned GitHub repository & Terraform infra\n▸ Zero proprietary lock-in or per-seat software markup\n▸ Full OpenTelemetry logging and documentation handover\n\nSee how we engineer client-owned digital infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\nShould businesses ever sign up for software pipelines they do not own?\n\n#SoftwareEngineering #TechOwnership #SaaS #CTO",
+      "title": "Why 100% Code Ownership Beats Black-Box Agency Retainers",
+      "description": "Build production websites and automation pipelines with full repository and cloud ownership.",
       "url": "https://apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
     },
     "facebook": {
-      "message": "At 2:14 AM on a Sunday, a patient with a cracked molar called a 5-location dental group.\n\nNo receptionist was at the desk—yet a surgical consult was verified, insurance details captured, and the 9:30 AM chair slot locked in Dentrix.\n\nThat is the Apex Specialty Dental deployment:\n▸ Missed emergency calls dropped from 38% to <0.5%\n▸ $71,400/month in surgical pipeline recovered\n▸ Average call answer speed: under 1.5 seconds\n\nSee the verified clinical case study:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\nWhat happens when an emergency dental patient calls your clinic at 10 PM?\n\n#Dentistry #DentalPracticeGrowth #AIReceptionist #DentalOps",
+      "message": "Stop paying monthly \"platform retainers\" where an agency holds your website, workflows, and customer data hostage.\n\nWhen you leave a black-box vendor, your automation vanishes overnight.\n\nEvery Apex & Core build includes:\n▸ 100% client-owned GitHub repository & Terraform infra\n▸ Zero proprietary lock-in or per-seat software markup\n▸ Full OpenTelemetry logging and documentation handover\n\nSee how we engineer client-owned digital infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\nShould businesses ever sign up for software pipelines they do not own?\n\n#SoftwareEngineering #TechOwnership #SaaS #CTO",
       "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
     },
     "instagram": {
-      "caption": "At 2:14 AM on a Sunday, a patient with a cracked molar called a 5-location dental group.\n\nNo receptionist was at the desk—yet a surgical consult was verified, insurance details captured, and the 9:30 AM chair slot locked in Dentrix.\n\nThat is the Apex Specialty Dental deployment:\n▸ Missed emergency calls dropped from 38% to <0.5%\n▸ $71,400/month in surgical pipeline recovered\n▸ Average call answer speed: under 1.5 seconds\n\nSee the verified clinical case study:\n\nWhat happens when an emergency dental patient calls your clinic at 10 PM?\n\n#Dentistry #DentalPracticeGrowth #AIReceptionist #DentalOps\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1080&q=80"
+      "caption": "Stop paying monthly \"platform retainers\" where an agency holds your website, workflows, and customer data hostage.\n\nWhen you leave a black-box vendor, your automation vanishes overnight.\n\nEvery Apex & Core build includes:\n▸ 100% client-owned GitHub repository & Terraform infra\n▸ Zero proprietary lock-in or per-seat software markup\n▸ Full OpenTelemetry logging and documentation handover\n\nSee how we engineer client-owned digital infrastructure:\n\nShould businesses ever sign up for software pipelines they do not own?\n\n#SoftwareEngineering #TechOwnership #SaaS #CTO\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1080&q=80"
     }
   }
 }
