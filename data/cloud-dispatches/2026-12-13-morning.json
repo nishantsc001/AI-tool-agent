@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-13T00:16:04.923Z",
+  "postIndex": 18,
+  "bundle": {
+    "slot": "morning",
+    "theme": "HIPAA-Ready Clinical Voice Automation",
+    "linkedin": {
+      "comment": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI",
+      "title": "Engineering HIPAA-Aligned AI Receptionists for Clinics",
+      "description": "Zero-trust voice telephony and clinical scheduling built for multi-location medical practices.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
