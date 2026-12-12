@@ -1,24 +1,24 @@
 {
-  "istTimestamp": "2026-12-12T01:29:26.927Z",
-  "postIndex": 16,
+  "istTimestamp": "2026-12-12T11:33:58.202Z",
+  "postIndex": 18,
   "bundle": {
     "slot": "morning",
-    "theme": "Stop Renting Black-Box Agency Software",
+    "theme": "HIPAA-Ready Clinical Voice Automation",
     "linkedin": {
-      "comment": "Stop paying monthly \"platform retainers\" where an agency holds your website, workflows, and customer data hostage.\n\nWhen you leave a black-box vendor, your automation vanishes overnight.\n\nEvery Apex & Core build includes:\n▸ 100% client-owned GitHub repository & Terraform infra\n▸ Zero proprietary lock-in or per-seat software markup\n▸ Full OpenTelemetry logging and documentation handover\n\nSee how we engineer client-owned digital infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\nShould businesses ever sign up for software pipelines they do not own?\n\n#SoftwareEngineering #TechOwnership #SaaS #CTO",
-      "title": "Why 100% Code Ownership Beats Black-Box Agency Retainers",
-      "description": "Build production websites and automation pipelines with full repository and cloud ownership.",
+      "comment": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI",
+      "title": "Engineering HIPAA-Aligned AI Receptionists for Clinics",
+      "description": "Zero-trust voice telephony and clinical scheduling built for multi-location medical practices.",
       "url": "https://apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
     },
     "facebook": {
-      "message": "Stop paying monthly \"platform retainers\" where an agency holds your website, workflows, and customer data hostage.\n\nWhen you leave a black-box vendor, your automation vanishes overnight.\n\nEvery Apex & Core build includes:\n▸ 100% client-owned GitHub repository & Terraform infra\n▸ Zero proprietary lock-in or per-seat software markup\n▸ Full OpenTelemetry logging and documentation handover\n\nSee how we engineer client-owned digital infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\nShould businesses ever sign up for software pipelines they do not own?\n\n#SoftwareEngineering #TechOwnership #SaaS #CTO",
+      "message": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI",
       "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
     },
     "instagram": {
-      "caption": "Stop paying monthly \"platform retainers\" where an agency holds your website, workflows, and customer data hostage.\n\nWhen you leave a black-box vendor, your automation vanishes overnight.\n\nEvery Apex & Core build includes:\n▸ 100% client-owned GitHub repository & Terraform infra\n▸ Zero proprietary lock-in or per-seat software markup\n▸ Full OpenTelemetry logging and documentation handover\n\nSee how we engineer client-owned digital infrastructure:\n\nShould businesses ever sign up for software pipelines they do not own?\n\n#SoftwareEngineering #TechOwnership #SaaS #CTO\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1080&q=80"
+      "caption": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1080&q=80"
     }
   }
 }
