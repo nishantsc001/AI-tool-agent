@@ -1,24 +1,24 @@
 {
-  "istTimestamp": "2026-12-13T00:16:04.923Z",
-  "postIndex": 18,
+  "istTimestamp": "2026-12-13T10:20:46.660Z",
+  "postIndex": 20,
   "bundle": {
     "slot": "morning",
-    "theme": "HIPAA-Ready Clinical Voice Automation",
+    "theme": "Why Fragile Zapier Spaghetti Drops High-Ticket Leads",
     "linkedin": {
-      "comment": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI",
-      "title": "Engineering HIPAA-Aligned AI Receptionists for Clinics",
-      "description": "Zero-trust voice telephony and clinical scheduling built for multi-location medical practices.",
+      "comment": "A single 502 timeout between your ad form and your CRM can quietly kill a $15,000 deal—and nobody notices until month-end.\n\nProduction revenue pipelines cannot rely on hope:\n▸ Unique idempotency keys prevent duplicate contacts\n▸ Exponential backoff retry buffers survive API outages\n▸ Dead-letter alerts flag anomalies immediately\n\nInspect how we engineer rock-solid CRM pipelines:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DataEngineering #Webhooks #RevOps #SoftwareArchitecture",
+      "title": "Idempotent CRM Pipelines That Never Drop a Lead",
+      "description": "Replace fragile point-and-click hacks with retry-buffered, deterministic CRM sync.",
       "url": "https://apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
     },
     "facebook": {
-      "message": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI",
+      "message": "A single 502 timeout between your ad form and your CRM can quietly kill a $15,000 deal—and nobody notices until month-end.\n\nProduction revenue pipelines cannot rely on hope:\n▸ Unique idempotency keys prevent duplicate contacts\n▸ Exponential backoff retry buffers survive API outages\n▸ Dead-letter alerts flag anomalies immediately\n\nInspect how we engineer rock-solid CRM pipelines:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DataEngineering #Webhooks #RevOps #SoftwareArchitecture",
       "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
     },
     "instagram": {
-      "caption": "Consumer AI wrappers cannot touch patient names, symptoms, or insurance verification without creating severe HIPAA risk.\n\nHealthcare & multi-location dental groups require zero-trust engineering from day one:\n▸ AES-256 encryption at rest & signed webhook verification\n▸ HIPAA BAA architecture before clinical database touchpoints\n▸ Deterministic state & audit-ready call transcripts\n\nLearn how we build compliant voice infrastructure:\n\n#HIPAA #HealthTech #DentalIT #CyberSecurity #VoiceAI\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
-      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1080&q=80"
+      "caption": "A single 502 timeout between your ad form and your CRM can quietly kill a $15,000 deal—and nobody notices until month-end.\n\nProduction revenue pipelines cannot rely on hope:\n▸ Unique idempotency keys prevent duplicate contacts\n▸ Exponential backoff retry buffers survive API outages\n▸ Dead-letter alerts flag anomalies immediately\n\nInspect how we engineer rock-solid CRM pipelines:\n\n#DataEngineering #Webhooks #RevOps #SoftwareArchitecture\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1080&q=80"
     }
   }
 }
