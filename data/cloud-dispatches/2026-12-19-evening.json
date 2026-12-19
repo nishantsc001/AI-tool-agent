@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-19T15:02:47.421Z",
+  "postIndex": 3,
+  "bundle": {
+    "slot": "evening",
+    "theme": "CRM Bi-directional Sync",
+    "linkedin": {
+      "comment": "Most B2B lead pipelines silently break at the database boundary.\n\nLeads sit trapped in Meta Ad Manager, text threads live on rep phones, and HubSpot records stay three weeks out of date.\n\nAt Apex & Core, we engineer bi-directional CRM pipelines where every call transcript, SMS thread, and stage change syncs in real time with idempotent retries.\n\nExplore our CRM & database engineering architecture:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#CRM #HubSpot #Salesforce #DataPipelines #SystemsEngineering",
+      "title": "Fixing the Broken CRM & Ad Lead Pipeline",
+      "description": "Bi-directional synchronization connecting ad forms, SMS threads, and sales pipelines.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Most B2B lead pipelines silently break at the database boundary.\n\nLeads sit trapped in Meta Ad Manager, text threads live on rep phones, and HubSpot records stay three weeks out of date.\n\nAt Apex & Core, we engineer bi-directional CRM pipelines where every call transcript, SMS thread, and stage change syncs in real time with idempotent retries.\n\nExplore our CRM & database engineering architecture:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#CRM #HubSpot #Salesforce #DataPipelines #SystemsEngineering",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Most B2B lead pipelines silently break at the database boundary.\n\nLeads sit trapped in Meta Ad Manager, text threads live on rep phones, and HubSpot records stay three weeks out of date.\n\nAt Apex & Core, we engineer bi-directional CRM pipelines where every call transcript, SMS thread, and stage change syncs in real time with idempotent retries.\n\nExplore our CRM & database engineering architecture:\n\n#CRM #HubSpot #Salesforce #DataPipelines #SystemsEngineering\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
