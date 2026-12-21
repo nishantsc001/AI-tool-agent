@@ -85,9 +85,6 @@ npm run start
 ## 📞 Direct Contacts & Location Presence
 
 * **Business Email**: [nishantsc0@proton.me](mailto:nishantsc0@proton.me)
-* **US Direct Line**: [+1 (650) 491-3377](tel:+16504913377)
-* **WhatsApp & Global**: [+91 88251 22097](https://wa.me/918825122097)
-* **Offices**: USA (New York / San Francisco) • India (Bengaluru)
 
 ---
 
