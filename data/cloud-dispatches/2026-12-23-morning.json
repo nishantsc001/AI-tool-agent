@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-23T01:05:31.217Z",
+  "postIndex": 8,
+  "bundle": {
+    "slot": "morning",
+    "theme": "Autonomous Document OCR for Operations",
+    "linkedin": {
+      "comment": "Manually re-keying commercial specs, patient intake packets, and supplier invoices costs teams 15+ hours every week per staff member.\n\nWith multimodal OCR and strict JSON schema validation:\n▸ PDFs and scans parse automatically via webhook or upload\n▸ Structured fields extract with confidence thresholds\n▸ Low-confidence rows route straight to a fast human review queue\n\nExplore our production AI tools in the Solutions Lab:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DocumentAI #OCR #EnterpriseAutomation #Operations",
+      "title": "Autonomous Document Processing for Commercial Operations",
+      "description": "Extract clean structured schemas from contracts, invoices, and commercial specs.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Manually re-keying commercial specs, patient intake packets, and supplier invoices costs teams 15+ hours every week per staff member.\n\nWith multimodal OCR and strict JSON schema validation:\n▸ PDFs and scans parse automatically via webhook or upload\n▸ Structured fields extract with confidence thresholds\n▸ Low-confidence rows route straight to a fast human review queue\n\nExplore our production AI tools in the Solutions Lab:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#DocumentAI #OCR #EnterpriseAutomation #Operations",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Manually re-keying commercial specs, patient intake packets, and supplier invoices costs teams 15+ hours every week per staff member.\n\nWith multimodal OCR and strict JSON schema validation:\n▸ PDFs and scans parse automatically via webhook or upload\n▸ Structured fields extract with confidence thresholds\n▸ Low-confidence rows route straight to a fast human review queue\n\nExplore our production AI tools in the Solutions Lab:\n\n#DocumentAI #OCR #EnterpriseAutomation #Operations\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
