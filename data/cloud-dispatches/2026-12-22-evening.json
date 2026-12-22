@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-22T16:09:10.681Z",
+  "postIndex": 9,
+  "bundle": {
+    "slot": "evening",
+    "theme": "SunPeak Solar Case Study: 38-Second Response",
+    "linkedin": {
+      "comment": "Commercial solar bids used to sit in SunPeak's sales queue for over 4 hours—long enough for buyers to call three competitors.\n\nWe engineered an automated 38-second outbound verification call paired with server-side Meta CAPI attribution:\n▸ Speed-to-lead: 4+ hours → 38 seconds\n▸ Customer Acquisition Cost: dropped 44% in 60 days\n▸ Lead-to-show rate: +141%\n\nInspect the full case study:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#SolarEnergy #CleanTech #SpeedToLead #Automation",
+      "title": "SunPeak Commercial Infrastructure Case Study",
+      "description": "How 38-second automated lead response cut Customer Acquisition Cost by 44%.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Commercial solar bids used to sit in SunPeak's sales queue for over 4 hours—long enough for buyers to call three competitors.\n\nWe engineered an automated 38-second outbound verification call paired with server-side Meta CAPI attribution:\n▸ Speed-to-lead: 4+ hours → 38 seconds\n▸ Customer Acquisition Cost: dropped 44% in 60 days\n▸ Lead-to-show rate: +141%\n\nInspect the full case study:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#SolarEnergy #CleanTech #SpeedToLead #Automation",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Commercial solar bids used to sit in SunPeak's sales queue for over 4 hours—long enough for buyers to call three competitors.\n\nWe engineered an automated 38-second outbound verification call paired with server-side Meta CAPI attribution:\n▸ Speed-to-lead: 4+ hours → 38 seconds\n▸ Customer Acquisition Cost: dropped 44% in 60 days\n▸ Lead-to-show rate: +141%\n\nInspect the full case study:\n\n#SolarEnergy #CleanTech #SpeedToLead #Automation\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
