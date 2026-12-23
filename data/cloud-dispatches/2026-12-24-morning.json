@@ -1,0 +1,24 @@
+{
+  "istTimestamp": "2026-12-24T00:46:03.135Z",
+  "postIndex": 10,
+  "bundle": {
+    "slot": "morning",
+    "theme": "Zero-Hallucination Enterprise AI Support",
+    "linkedin": {
+      "comment": "Stop deploying generic chatbots that invent pricing or promise fake SLA guarantees.\n\nOne hallucinated answer can cost far more than a missed ticket.\n\nInside our SupportMesh architecture:\n▸ Strict retrieval grounded exclusively in verified company docs\n▸ Citation metadata attached to every response\n▸ Instant human handoff whenever confidence drops below threshold\n\nExplore our production AI systems:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#EnterpriseAI #CustomerSupport #RAG #SystemsEngineering",
+      "title": "Deploying Enterprise AI Support Without Hallucinations",
+      "description": "Knowledge-grounded AI support systems with confidence gates and human escalation.",
+      "url": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1200&q=80"
+    },
+    "facebook": {
+      "message": "Stop deploying generic chatbots that invent pricing or promise fake SLA guarantees.\n\nOne hallucinated answer can cost far more than a missed ticket.\n\nInside our SupportMesh architecture:\n▸ Strict retrieval grounded exclusively in verified company docs\n▸ Citation metadata attached to every response\n▸ Instant human handoff whenever confidence drops below threshold\n\nExplore our production AI systems:\nhttps://apex-core-eta.vercel.app/ai-receptionist\n\n#EnterpriseAI #CustomerSupport #RAG #SystemsEngineering",
+      "linkUrl": "https://apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1200&q=80"
+    },
+    "instagram": {
+      "caption": "Stop deploying generic chatbots that invent pricing or promise fake SLA guarantees.\n\nOne hallucinated answer can cost far more than a missed ticket.\n\nInside our SupportMesh architecture:\n▸ Strict retrieval grounded exclusively in verified company docs\n▸ Citation metadata attached to every response\n▸ Instant human handoff whenever confidence drops below threshold\n\nExplore our production AI systems:\n\n#EnterpriseAI #CustomerSupport #RAG #SystemsEngineering\n\n🔗 Explore free tools & audits via link in bio: apex-core-eta.vercel.app/ai-receptionist",
+      "imageUrl": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1080&q=80"
+    }
+  }
+}
